@@ -1,0 +1,423 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions" targetNamespace="urn:portfolio:tender-workflow">
+  <bpmn:process id="Process" name="AS-IS — участие в закупке" isExecutable="false">
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Tender" name="Тендерный отдел">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Intake</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Relevant</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Filtered</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Detail</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Viable</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Unfit</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Entity</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Prepare</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Documents</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Package</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SubmitDecision</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>NotSubmitted</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Submit</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Trade</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Win</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>OtherOutcome</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Sales" name="Продажи">
+        <bpmn:flowNodeRef>Decision</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Participate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Refused</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Price</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Fulfilment" name="Исполнение">
+        <bpmn:flowNodeRef>Close</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Complete</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Поток или ручной вход">
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Intake" name="П1. Первичная фильтрация">
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Relevant" name="На разбор?">
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Filtered" name="Отсеяна на входе">
+      <bpmn:incoming>F3</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Detail" name="П2. Изучить документацию">
+      <bpmn:incoming>F4</bpmn:incoming>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Viable" name="Условия выполнимы?">
+      <bpmn:incoming>F5</bpmn:incoming>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Unfit" name="Отказ после анализа">
+      <bpmn:incoming>F6</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Decision" name="П3. Решить вопрос об участии">
+      <bpmn:incoming>F7</bpmn:incoming>
+      <bpmn:outgoing>F8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Participate" name="Участвуем?">
+      <bpmn:incoming>F8</bpmn:incoming>
+      <bpmn:outgoing>F9</bpmn:outgoing>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Refused" name="Не участвуем">
+      <bpmn:incoming>F9</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Entity" name="П11. Подтвердить участника">
+      <bpmn:incoming>F10</bpmn:incoming>
+      <bpmn:outgoing>F11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:parallelGateway id="Prepare" name="">
+      <bpmn:incoming>F11</bpmn:incoming>
+      <bpmn:outgoing>F12</bpmn:outgoing>
+      <bpmn:outgoing>F13</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:task id="Documents" name="П4. Подготовить пакет документов">
+      <bpmn:incoming>F12</bpmn:incoming>
+      <bpmn:outgoing>F14</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Price" name="П5. Согласовать коммерческие условия">
+      <bpmn:incoming>F13</bpmn:incoming>
+      <bpmn:outgoing>F15</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:parallelGateway id="Package" name="">
+      <bpmn:incoming>F14</bpmn:incoming>
+      <bpmn:incoming>F15</bpmn:incoming>
+      <bpmn:outgoing>F16</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:exclusiveGateway id="SubmitDecision" name="Подаём?">
+      <bpmn:incoming>F16</bpmn:incoming>
+      <bpmn:outgoing>F17</bpmn:outgoing>
+      <bpmn:outgoing>F18</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="NotSubmitted" name="Подача отменена">
+      <bpmn:incoming>F17</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Submit" name="П6. Подать заявку">
+      <bpmn:incoming>F18</bpmn:incoming>
+      <bpmn:outgoing>F19</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Trade" name="П7. Зафиксировать итог торгов">
+      <bpmn:incoming>F19</bpmn:incoming>
+      <bpmn:outgoing>F20</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Win" name="Победа?">
+      <bpmn:incoming>F20</bpmn:incoming>
+      <bpmn:outgoing>F21</bpmn:outgoing>
+      <bpmn:outgoing>F22</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Close" name="П8. Контракт, исполнение и закрытие">
+      <bpmn:incoming>F21</bpmn:incoming>
+      <bpmn:outgoing>F23</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Complete" name="Контракт закрыт">
+      <bpmn:incoming>F23</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="OtherOutcome" name="Прочий исход">
+      <bpmn:incoming>F22</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F1" sourceRef="Start" targetRef="Intake" />
+    <bpmn:sequenceFlow id="F2" sourceRef="Intake" targetRef="Relevant" />
+    <bpmn:sequenceFlow id="F3" sourceRef="Relevant" targetRef="Filtered" name="Нет" />
+    <bpmn:sequenceFlow id="F4" sourceRef="Relevant" targetRef="Detail" name="Да" />
+    <bpmn:sequenceFlow id="F5" sourceRef="Detail" targetRef="Viable" />
+    <bpmn:sequenceFlow id="F6" sourceRef="Viable" targetRef="Unfit" name="Нет" />
+    <bpmn:sequenceFlow id="F7" sourceRef="Viable" targetRef="Decision" name="Да" />
+    <bpmn:sequenceFlow id="F8" sourceRef="Decision" targetRef="Participate" />
+    <bpmn:sequenceFlow id="F9" sourceRef="Participate" targetRef="Refused" name="Нет" />
+    <bpmn:sequenceFlow id="F10" sourceRef="Participate" targetRef="Entity" name="Да" />
+    <bpmn:sequenceFlow id="F11" sourceRef="Entity" targetRef="Prepare" />
+    <bpmn:sequenceFlow id="F12" sourceRef="Prepare" targetRef="Documents" />
+    <bpmn:sequenceFlow id="F13" sourceRef="Prepare" targetRef="Price" />
+    <bpmn:sequenceFlow id="F14" sourceRef="Documents" targetRef="Package" />
+    <bpmn:sequenceFlow id="F15" sourceRef="Price" targetRef="Package" />
+    <bpmn:sequenceFlow id="F16" sourceRef="Package" targetRef="SubmitDecision" />
+    <bpmn:sequenceFlow id="F17" sourceRef="SubmitDecision" targetRef="NotSubmitted" name="Нет" />
+    <bpmn:sequenceFlow id="F18" sourceRef="SubmitDecision" targetRef="Submit" name="Да" />
+    <bpmn:sequenceFlow id="F19" sourceRef="Submit" targetRef="Trade" />
+    <bpmn:sequenceFlow id="F20" sourceRef="Trade" targetRef="Win" />
+    <bpmn:sequenceFlow id="F21" sourceRef="Win" targetRef="Close" name="Да" />
+    <bpmn:sequenceFlow id="F22" sourceRef="Win" targetRef="OtherOutcome" name="Нет" />
+    <bpmn:sequenceFlow id="F23" sourceRef="Close" targetRef="Complete" />
+    <bpmn:textAnnotation id="Exceptions">
+      <bpmn:text>П9. Разъяснения и претензии — условные ветки при анализе, подготовке и разборе результата</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Guarantees">
+      <bpmn:text>П10. Обеспечение заявки и контракта — два отдельных условия готовности</bpmn:text>
+    </bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmn:collaboration id="Collaboration">
+    <bpmn:participant id="Participant" name="AS-IS — участие в закупке" processRef="Process" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="Participant_di" bpmnElement="Participant" isHorizontal="true" bioc:stroke="#354b61" bioc:fill="#f0f5fa">
+        <dc:Bounds x="20" y="32" width="1690" height="600" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Tender_di" bpmnElement="Tender" isHorizontal="true" bioc:stroke="#7890a6" bioc:fill="#ffffff">
+        <dc:Bounds x="50" y="32" width="1660" height="368" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sales_di" bpmnElement="Sales" isHorizontal="true" bioc:stroke="#7890a6" bioc:fill="#ffffff">
+        <dc:Bounds x="50" y="400" width="1660" height="127" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Fulfilment_di" bpmnElement="Fulfilment" isHorizontal="true" bioc:stroke="#7890a6" bioc:fill="#ffffff">
+        <dc:Bounds x="50" y="527" width="1660" height="105" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start" bioc:stroke="#2f6d5e" bioc:fill="#e5f6ef">
+        <dc:Bounds x="85" y="100" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="63" y="143" width="82" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Intake_di" bpmnElement="Intake" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="145" y="88" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Relevant_di" bpmnElement="Relevant" isMarkerVisible="true" bioc:stroke="#6a541c" bioc:fill="#fff4d8">
+        <dc:Bounds x="296" y="93" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="290" y="151" width="66" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Filtered_di" bpmnElement="Filtered" bioc:stroke="#385972" bioc:fill="#eff5fa">
+        <dc:Bounds x="385" y="49" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="425" y="51" width="101" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Detail_di" bpmnElement="Detail" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="385" y="88" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Viable_di" bpmnElement="Viable" isMarkerVisible="true" bioc:stroke="#6a541c" bioc:fill="#fff4d8">
+        <dc:Bounds x="538" y="93" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="481" y="152" width="116" height="22" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Unfit_di" bpmnElement="Unfit" bioc:stroke="#385972" bioc:fill="#eff5fa">
+        <dc:Bounds x="628" y="49" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="674" y="51" width="116" height="22" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Decision_di" bpmnElement="Decision" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="627" y="425" width="143" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Participate_di" bpmnElement="Participate" isMarkerVisible="true" bioc:stroke="#6a541c" bioc:fill="#fff4d8">
+        <dc:Bounds x="797" y="430" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="785" y="488" width="74" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Refused_di" bpmnElement="Refused" bioc:stroke="#385972" bioc:fill="#eff5fa">
+        <dc:Bounds x="897" y="437" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="868" y="482" width="92" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Entity_di" bpmnElement="Entity" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="882" y="197" width="149" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Prepare_di" bpmnElement="Prepare" bioc:stroke="#35586d" bioc:fill="#eaf3fb">
+        <dc:Bounds x="1052" y="204" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Documents_di" bpmnElement="Documents" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="1130" y="197" width="152" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Price_di" bpmnElement="Price" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="1130" y="425" width="152" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Package_di" bpmnElement="Package" bioc:stroke="#35586d" bioc:fill="#eaf3fb">
+        <dc:Bounds x="1320" y="204" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubmitDecision_di" bpmnElement="SubmitDecision" isMarkerVisible="true" bioc:stroke="#6a541c" bioc:fill="#fff4d8">
+        <dc:Bounds x="1397" y="204" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1386" y="262" width="73" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="NotSubmitted_di" bpmnElement="NotSubmitted" bioc:stroke="#385972" bioc:fill="#eff5fa">
+        <dc:Bounds x="1490" y="107" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1531" y="111" width="130" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Submit_di" bpmnElement="Submit" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="1490" y="197" width="147" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Trade_di" bpmnElement="Trade" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="1490" y="301" width="147" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Win_di" bpmnElement="Win" isMarkerVisible="true" bioc:stroke="#6a541c" bioc:fill="#fff4d8">
+        <dc:Bounds x="1397" y="307" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1288" y="293" width="85" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Close_di" bpmnElement="Close" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="1485" y="548" width="148" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Complete_di" bpmnElement="Complete" bioc:stroke="#385972" bioc:fill="#eff5fa">
+        <dc:Bounds x="1660" y="561" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1623" y="610" width="94" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="OtherOutcome_di" bpmnElement="OtherOutcome" bioc:stroke="#385972" bioc:fill="#eff5fa">
+        <dc:Bounds x="1540" y="264" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1585" y="274" width="107" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F1_di" bpmnElement="F1">
+        <di:waypoint x="121" y="118" />
+        <di:waypoint x="145" y="118" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F2_di" bpmnElement="F2">
+        <di:waypoint x="275" y="118" />
+        <di:waypoint x="296" y="118" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F3_di" bpmnElement="F3">
+        <di:waypoint x="321" y="93" />
+        <di:waypoint x="321" y="67" />
+        <di:waypoint x="385" y="67" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="343" y="47" width="28" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F4_di" bpmnElement="F4">
+        <di:waypoint x="346" y="118" />
+        <di:waypoint x="385" y="118" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="352" y="99" width="26" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F5_di" bpmnElement="F5">
+        <di:waypoint x="515" y="118" />
+        <di:waypoint x="538" y="118" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F6_di" bpmnElement="F6">
+        <di:waypoint x="563" y="93" />
+        <di:waypoint x="563" y="67" />
+        <di:waypoint x="628" y="67" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="584" y="47" width="28" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F7_di" bpmnElement="F7">
+        <di:waypoint x="588" y="118" />
+        <di:waypoint x="604" y="118" />
+        <di:waypoint x="604" y="455" />
+        <di:waypoint x="627" y="455" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="611" y="167" width="27" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F8_di" bpmnElement="F8">
+        <di:waypoint x="770" y="455" />
+        <di:waypoint x="797" y="455" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F9_di" bpmnElement="F9">
+        <di:waypoint x="847" y="455" />
+        <di:waypoint x="897" y="455" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="860" y="437" width="28" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F10_di" bpmnElement="F10">
+        <di:waypoint x="822" y="430" />
+        <di:waypoint x="822" y="229" />
+        <di:waypoint x="882" y="229" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="842" y="210" width="25" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F11_di" bpmnElement="F11">
+        <di:waypoint x="1031" y="229" />
+        <di:waypoint x="1052" y="229" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F12_di" bpmnElement="F12">
+        <di:waypoint x="1102" y="229" />
+        <di:waypoint x="1130" y="229" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F13_di" bpmnElement="F13">
+        <di:waypoint x="1077" y="254" />
+        <di:waypoint x="1077" y="455" />
+        <di:waypoint x="1130" y="455" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F14_di" bpmnElement="F14">
+        <di:waypoint x="1282" y="229" />
+        <di:waypoint x="1320" y="229" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F15_di" bpmnElement="F15">
+        <di:waypoint x="1282" y="455" />
+        <di:waypoint x="1379" y="455" />
+        <di:waypoint x="1379" y="273" />
+        <di:waypoint x="1345" y="273" />
+        <di:waypoint x="1345" y="254" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F16_di" bpmnElement="F16">
+        <di:waypoint x="1370" y="229" />
+        <di:waypoint x="1397" y="229" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F17_di" bpmnElement="F17">
+        <di:waypoint x="1422" y="204" />
+        <di:waypoint x="1422" y="125" />
+        <di:waypoint x="1490" y="125" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1451" y="106" width="28" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F18_di" bpmnElement="F18">
+        <di:waypoint x="1447" y="229" />
+        <di:waypoint x="1490" y="229" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1457" y="210" width="25" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F19_di" bpmnElement="F19">
+        <di:waypoint x="1637" y="229" />
+        <di:waypoint x="1667" y="229" />
+        <di:waypoint x="1667" y="332" />
+        <di:waypoint x="1637" y="332" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F20_di" bpmnElement="F20">
+        <di:waypoint x="1490" y="332" />
+        <di:waypoint x="1447" y="332" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F21_di" bpmnElement="F21">
+        <di:waypoint x="1422" y="357" />
+        <di:waypoint x="1422" y="579" />
+        <di:waypoint x="1485" y="579" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1446" y="560" width="25" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F22_di" bpmnElement="F22">
+        <di:waypoint x="1422" y="307" />
+        <di:waypoint x="1422" y="282" />
+        <di:waypoint x="1540" y="282" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1466" y="263" width="27" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F23_di" bpmnElement="F23">
+        <di:waypoint x="1633" y="579" />
+        <di:waypoint x="1660" y="579" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Exceptions_di" bpmnElement="Exceptions">
+        <dc:Bounds x="822" y="52" width="220" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Guarantees_di" bpmnElement="Guarantees">
+        <dc:Bounds x="1118" y="52" width="218" height="75" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
