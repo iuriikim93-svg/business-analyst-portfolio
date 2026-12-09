@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions" targetNamespace="urn:portfolio:crm-ownership">
+  <bpmn:process id="Process" name="AS-IS" isExecutable="false">
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Support" name="Поддержка">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Create</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Sales" name="Продажи">
+        <bpmn:flowNodeRef>Duplicate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Save</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Split</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Systems" name="CRM и обмен">
+        <bpmn:flowNodeRef>SyncFirst</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SyncSecond</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Route</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Обращение клиента">
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Create" name="Создать исходный контакт в CRM">
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:serviceTask id="SyncFirst" name="Передать контакт в учётную систему">
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:task id="Duplicate" name="Создать ещё один контакт при оформлении">
+      <bpmn:incoming>F3</bpmn:incoming>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Save" name="Сохранить контакт после предупреждения">
+      <bpmn:incoming>F4</bpmn:incoming>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:serviceTask id="SyncSecond" name="Создать вторую карточку в CRM">
+      <bpmn:incoming>F5</bpmn:incoming>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Route" name="Связать новый звонок с первым контактом">
+      <bpmn:incoming>F6</bpmn:incoming>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Split" name="История разошлась по карточкам">
+      <bpmn:incoming>F7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F1" sourceRef="Start" targetRef="Create" />
+    <bpmn:sequenceFlow id="F2" sourceRef="Create" targetRef="SyncFirst" />
+    <bpmn:sequenceFlow id="F3" sourceRef="SyncFirst" targetRef="Duplicate" />
+    <bpmn:sequenceFlow id="F4" sourceRef="Duplicate" targetRef="Save" />
+    <bpmn:sequenceFlow id="F5" sourceRef="Save" targetRef="SyncSecond" />
+    <bpmn:sequenceFlow id="F6" sourceRef="SyncSecond" targetRef="Route" />
+    <bpmn:sequenceFlow id="F7" sourceRef="Route" targetRef="Split" />
+  </bpmn:process>
+  <bpmn:collaboration id="Collaboration">
+    <bpmn:participant id="Participant" name="AS-IS" processRef="Process" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="Participant_di" bpmnElement="Participant" isHorizontal="true" bioc:stroke="#354b61" bioc:fill="#f0f5fa">
+        <dc:Bounds x="20" y="32" width="1270" height="405" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Support_di" bpmnElement="Support" isHorizontal="true" bioc:stroke="#7890a6" bioc:fill="#ffffff">
+        <dc:Bounds x="50" y="32" width="1240" height="134" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sales_di" bpmnElement="Sales" isHorizontal="true" bioc:stroke="#7890a6" bioc:fill="#ffffff">
+        <dc:Bounds x="50" y="166" width="1240" height="136" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Systems_di" bpmnElement="Systems" isHorizontal="true" bioc:stroke="#7890a6" bioc:fill="#ffffff">
+        <dc:Bounds x="50" y="302" width="1240" height="135" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start" bioc:stroke="#2f6d5e" bioc:fill="#e5f6ef">
+        <dc:Bounds x="89" y="84" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="68" y="128" width="78" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Create_di" bpmnElement="Create" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="155" y="72" width="152" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SyncFirst_di" bpmnElement="SyncFirst" bioc:stroke="#5a4785" bioc:fill="#f1ebfa">
+        <dc:Bounds x="326" y="333" width="159" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Duplicate_di" bpmnElement="Duplicate" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="508" y="202" width="158" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Save_di" bpmnElement="Save" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="699" y="202" width="161" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SyncSecond_di" bpmnElement="SyncSecond" bioc:stroke="#5a4785" bioc:fill="#f1ebfa">
+        <dc:Bounds x="880" y="333" width="151" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Route_di" bpmnElement="Route" bioc:stroke="#5a4785" bioc:fill="#f1ebfa">
+        <dc:Bounds x="1060" y="333" width="151" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Split_di" bpmnElement="Split" bioc:stroke="#385972" bioc:fill="#eff5fa">
+        <dc:Bounds x="1118" y="217" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1070" y="183" width="132" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F1_di" bpmnElement="F1">
+        <di:waypoint x="125" y="102" />
+        <di:waypoint x="155" y="102" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F2_di" bpmnElement="F2">
+        <di:waypoint x="231" y="132" />
+        <di:waypoint x="231" y="369" />
+        <di:waypoint x="326" y="369" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F3_di" bpmnElement="F3">
+        <di:waypoint x="485" y="369" />
+        <di:waypoint x="587" y="369" />
+        <di:waypoint x="587" y="262" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F4_di" bpmnElement="F4">
+        <di:waypoint x="666" y="232" />
+        <di:waypoint x="699" y="232" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F5_di" bpmnElement="F5">
+        <di:waypoint x="779" y="262" />
+        <di:waypoint x="779" y="369" />
+        <di:waypoint x="880" y="369" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F6_di" bpmnElement="F6">
+        <di:waypoint x="1031" y="369" />
+        <di:waypoint x="1060" y="369" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F7_di" bpmnElement="F7">
+        <di:waypoint x="1136" y="333" />
+        <di:waypoint x="1136" y="253" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

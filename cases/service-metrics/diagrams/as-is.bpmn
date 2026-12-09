@@ -1,0 +1,136 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions" targetNamespace="urn:portfolio:service-metrics">
+  <bpmn:process id="Process" name="AS-IS" isExecutable="false">
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Analyst" name="Специалист поддержки">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Period</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sla</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Csat</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Charts</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Ready</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Desk" name="Сервис-деск">
+        <bpmn:flowNodeRef>Export</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Ratings</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Очередной выпуск">
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Period" name="Задать период выгрузки SLA">
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:serviceTask id="Export" name="Подготовить выгрузку SLA">
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:task id="Sla" name="Скачать выгрузку и собрать сводную SLA">
+      <bpmn:incoming>F3</bpmn:incoming>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:serviceTask id="Ratings" name="Показать оценки по заявкам">
+      <bpmn:incoming>F4</bpmn:incoming>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:task id="Csat" name="Перенести оценки и посчитать CSAT">
+      <bpmn:incoming>F5</bpmn:incoming>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Charts" name="Собрать диаграммы и сверить отчёт">
+      <bpmn:incoming>F6</bpmn:incoming>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Ready" name="Отчёт готов">
+      <bpmn:incoming>F7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F1" sourceRef="Start" targetRef="Period" />
+    <bpmn:sequenceFlow id="F2" sourceRef="Period" targetRef="Export" />
+    <bpmn:sequenceFlow id="F3" sourceRef="Export" targetRef="Sla" />
+    <bpmn:sequenceFlow id="F4" sourceRef="Sla" targetRef="Ratings" />
+    <bpmn:sequenceFlow id="F5" sourceRef="Ratings" targetRef="Csat" />
+    <bpmn:sequenceFlow id="F6" sourceRef="Csat" targetRef="Charts" />
+    <bpmn:sequenceFlow id="F7" sourceRef="Charts" targetRef="Ready" />
+  </bpmn:process>
+  <bpmn:collaboration id="Collaboration">
+    <bpmn:participant id="Participant" name="AS-IS" processRef="Process" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="Participant_di" bpmnElement="Participant" isHorizontal="true" bioc:stroke="#354b61" bioc:fill="#f0f5fa">
+        <dc:Bounds x="20" y="32" width="1320" height="369" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Analyst_di" bpmnElement="Analyst" isHorizontal="true" bioc:stroke="#7890a6" bioc:fill="#ffffff">
+        <dc:Bounds x="50" y="32" width="1290" height="195" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Desk_di" bpmnElement="Desk" isHorizontal="true" bioc:stroke="#7890a6" bioc:fill="#ffffff">
+        <dc:Bounds x="50" y="227" width="1290" height="174" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start" bioc:stroke="#2f6d5e" bioc:fill="#e5f6ef">
+        <dc:Bounds x="89" y="93" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="69" y="137" width="77" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Period_di" bpmnElement="Period" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="153" y="81" width="149" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Export_di" bpmnElement="Export" bioc:stroke="#5a4785" bioc:fill="#f1ebfa">
+        <dc:Bounds x="334" y="269" width="151" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sla_di" bpmnElement="Sla" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="511" y="81" width="156" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ratings_di" bpmnElement="Ratings" bioc:stroke="#5a4785" bioc:fill="#f1ebfa">
+        <dc:Bounds x="695" y="269" width="151" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Csat_di" bpmnElement="Csat" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="877" y="81" width="150" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Charts_di" bpmnElement="Charts" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="1055" y="81" width="146" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ready_di" bpmnElement="Ready" bioc:stroke="#385972" bioc:fill="#eff5fa">
+        <dc:Bounds x="1250" y="93" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1227" y="137" width="83" height="22" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F1_di" bpmnElement="F1">
+        <di:waypoint x="125" y="111" />
+        <di:waypoint x="153" y="111" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F2_di" bpmnElement="F2">
+        <di:waypoint x="228" y="141" />
+        <di:waypoint x="228" y="305" />
+        <di:waypoint x="334" y="305" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F3_di" bpmnElement="F3">
+        <di:waypoint x="485" y="305" />
+        <di:waypoint x="498" y="305" />
+        <di:waypoint x="498" y="111" />
+        <di:waypoint x="511" y="111" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F4_di" bpmnElement="F4">
+        <di:waypoint x="589" y="141" />
+        <di:waypoint x="589" y="305" />
+        <di:waypoint x="695" y="305" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F5_di" bpmnElement="F5">
+        <di:waypoint x="846" y="305" />
+        <di:waypoint x="861" y="305" />
+        <di:waypoint x="861" y="111" />
+        <di:waypoint x="877" y="111" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F6_di" bpmnElement="F6">
+        <di:waypoint x="1027" y="111" />
+        <di:waypoint x="1055" y="111" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F7_di" bpmnElement="F7">
+        <di:waypoint x="1201" y="111" />
+        <di:waypoint x="1250" y="111" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

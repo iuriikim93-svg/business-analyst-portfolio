@@ -1,0 +1,266 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions" targetNamespace="urn:portfolio:crm-ownership">
+  <bpmn:process id="Process" name="TO-BE" isExecutable="false">
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Support" name="Поддержка">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Search</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Match</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Clarify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Reuse</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Create</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Merge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Link</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Commercial</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Notify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Close</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SupportDone</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Sales" name="Продажи">
+        <bpmn:flowNodeRef>FollowUp</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>UseSynced</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SalesDone</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Обращение клиента">
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Search" name="Найти контакт в CRM">
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:incoming>F4</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Match" name="Результат поиска">
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Clarify" name="Уточнить данные">
+      <bpmn:incoming>F3</bpmn:incoming>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Reuse" name="Выбрать существующий контакт">
+      <bpmn:incoming>F5</bpmn:incoming>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Create" name="Завести контакт">
+      <bpmn:incoming>F6</bpmn:incoming>
+      <bpmn:outgoing>F8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Merge" name="">
+      <bpmn:incoming>F7</bpmn:incoming>
+      <bpmn:incoming>F8</bpmn:incoming>
+      <bpmn:outgoing>F9</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Link" name="Проверить владельца и привязать лид">
+      <bpmn:incoming>F9</bpmn:incoming>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Commercial" name="Коммерческий запрос?">
+      <bpmn:incoming>F10</bpmn:incoming>
+      <bpmn:outgoing>F11</bpmn:outgoing>
+      <bpmn:outgoing>F12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Notify" name="Уведомить владельца и закрыть лид">
+      <bpmn:incoming>F11</bpmn:incoming>
+      <bpmn:outgoing>F14</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Close" name="Закрыть лид с итогом поддержки">
+      <bpmn:incoming>F12</bpmn:incoming>
+      <bpmn:outgoing>F13</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="SupportDone" name="Обращение обработано">
+      <bpmn:incoming>F13</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="FollowUp" name="Отработать запрос из карточки">
+      <bpmn:incoming>F14</bpmn:incoming>
+      <bpmn:outgoing>F15</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="UseSynced" name="Выбрать связанный контакт при оформлении">
+      <bpmn:incoming>F15</bpmn:incoming>
+      <bpmn:outgoing>F16</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="SalesDone" name="Контакт сохранён">
+      <bpmn:incoming>F16</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F1" sourceRef="Start" targetRef="Search" />
+    <bpmn:sequenceFlow id="F2" sourceRef="Search" targetRef="Match" />
+    <bpmn:sequenceFlow id="F3" sourceRef="Match" targetRef="Clarify" name="Неясно" />
+    <bpmn:sequenceFlow id="F4" sourceRef="Clarify" targetRef="Search" />
+    <bpmn:sequenceFlow id="F5" sourceRef="Match" targetRef="Reuse" name="Найден" />
+    <bpmn:sequenceFlow id="F6" sourceRef="Match" targetRef="Create" name="Новый" />
+    <bpmn:sequenceFlow id="F7" sourceRef="Reuse" targetRef="Merge" />
+    <bpmn:sequenceFlow id="F8" sourceRef="Create" targetRef="Merge" />
+    <bpmn:sequenceFlow id="F9" sourceRef="Merge" targetRef="Link" />
+    <bpmn:sequenceFlow id="F10" sourceRef="Link" targetRef="Commercial" />
+    <bpmn:sequenceFlow id="F11" sourceRef="Commercial" targetRef="Notify" name="Да" />
+    <bpmn:sequenceFlow id="F12" sourceRef="Commercial" targetRef="Close" name="Нет" />
+    <bpmn:sequenceFlow id="F13" sourceRef="Close" targetRef="SupportDone" />
+    <bpmn:sequenceFlow id="F14" sourceRef="Notify" targetRef="FollowUp" />
+    <bpmn:sequenceFlow id="F15" sourceRef="FollowUp" targetRef="UseSynced" />
+    <bpmn:sequenceFlow id="F16" sourceRef="UseSynced" targetRef="SalesDone" />
+  </bpmn:process>
+  <bpmn:collaboration id="Collaboration">
+    <bpmn:participant id="Participant" name="TO-BE" processRef="Process" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="Participant_di" bpmnElement="Participant" isHorizontal="true" bioc:stroke="#354b61" bioc:fill="#f0f5fa">
+        <dc:Bounds x="20" y="22" width="1390" height="460" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Support_di" bpmnElement="Support" isHorizontal="true" bioc:stroke="#7890a6" bioc:fill="#ffffff">
+        <dc:Bounds x="50" y="22" width="1360" height="302" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sales_di" bpmnElement="Sales" isHorizontal="true" bioc:stroke="#7890a6" bioc:fill="#ffffff">
+        <dc:Bounds x="50" y="324" width="1360" height="158" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start" bioc:stroke="#2f6d5e" bioc:fill="#e5f6ef">
+        <dc:Bounds x="89" y="119" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="69" y="163" width="76" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Search_di" bpmnElement="Search" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="149" y="107" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Match_di" bpmnElement="Match" isMarkerVisible="true" bioc:stroke="#6a541c" bioc:fill="#fff4d8">
+        <dc:Bounds x="318" y="112" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="232" y="173" width="109" height="23" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Clarify_di" bpmnElement="Clarify" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="410" y="45" width="154" height="43" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Reuse_di" bpmnElement="Reuse" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="410" y="107" width="154" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Create_di" bpmnElement="Create" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="410" y="213" width="154" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Merge_di" bpmnElement="Merge" isMarkerVisible="true" bioc:stroke="#6a541c" bioc:fill="#fff4d8">
+        <dc:Bounds x="599" y="112" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Link_di" bpmnElement="Link" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="673" y="107" width="166" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Commercial_di" bpmnElement="Commercial" isMarkerVisible="true" bioc:stroke="#6a541c" bioc:fill="#fff4d8">
+        <dc:Bounds x="864" y="112" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="830" y="75" width="120" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Notify_di" bpmnElement="Notify" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="948" y="107" width="158" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Close_di" bpmnElement="Close" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="713" y="213" width="143" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SupportDone_di" bpmnElement="SupportDone" bioc:stroke="#385972" bioc:fill="#eff5fa">
+        <dc:Bounds x="665" y="277" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="545" y="281" width="115" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FollowUp_di" bpmnElement="FollowUp" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="948" y="367" width="158" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UseSynced_di" bpmnElement="UseSynced" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="1137" y="367" width="160" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SalesDone_di" bpmnElement="SalesDone" bioc:stroke="#385972" bioc:fill="#eff5fa">
+        <dc:Bounds x="1341" y="379" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1314" y="425" width="93" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F1_di" bpmnElement="F1">
+        <di:waypoint x="125" y="137" />
+        <di:waypoint x="149" y="137" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F2_di" bpmnElement="F2">
+        <di:waypoint x="294" y="137" />
+        <di:waypoint x="318" y="137" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F3_di" bpmnElement="F3">
+        <di:waypoint x="343" y="112" />
+        <di:waypoint x="343" y="66" />
+        <di:waypoint x="410" y="66" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="359" y="47" width="42" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F4_di" bpmnElement="F4">
+        <di:waypoint x="487" y="45" />
+        <di:waypoint x="487" y="34" />
+        <di:waypoint x="221" y="34" />
+        <di:waypoint x="221" y="107" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F5_di" bpmnElement="F5">
+        <di:waypoint x="368" y="137" />
+        <di:waypoint x="410" y="137" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="369" y="119" width="40" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F6_di" bpmnElement="F6">
+        <di:waypoint x="343" y="162" />
+        <di:waypoint x="343" y="243" />
+        <di:waypoint x="410" y="243" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="365" y="224" width="36" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F7_di" bpmnElement="F7">
+        <di:waypoint x="564" y="137" />
+        <di:waypoint x="599" y="137" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F8_di" bpmnElement="F8">
+        <di:waypoint x="564" y="243" />
+        <di:waypoint x="624" y="243" />
+        <di:waypoint x="624" y="162" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F9_di" bpmnElement="F9">
+        <di:waypoint x="649" y="137" />
+        <di:waypoint x="673" y="137" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F10_di" bpmnElement="F10">
+        <di:waypoint x="839" y="137" />
+        <di:waypoint x="864" y="137" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F11_di" bpmnElement="F11">
+        <di:waypoint x="914" y="137" />
+        <di:waypoint x="948" y="137" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="920" y="117" width="25" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F12_di" bpmnElement="F12">
+        <di:waypoint x="889" y="162" />
+        <di:waypoint x="889" y="243" />
+        <di:waypoint x="856" y="243" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="895" y="213" width="27" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F13_di" bpmnElement="F13">
+        <di:waypoint x="785" y="273" />
+        <di:waypoint x="785" y="295" />
+        <di:waypoint x="701" y="295" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F14_di" bpmnElement="F14">
+        <di:waypoint x="1027" y="167" />
+        <di:waypoint x="1027" y="367" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F15_di" bpmnElement="F15">
+        <di:waypoint x="1106" y="397" />
+        <di:waypoint x="1137" y="397" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F16_di" bpmnElement="F16">
+        <di:waypoint x="1297" y="397" />
+        <di:waypoint x="1341" y="397" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
