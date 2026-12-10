@@ -1,0 +1,228 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions" targetNamespace="urn:portfolio:inbound-routing">
+  <bpmn:process id="Process" name="AS-IS" isExecutable="false">
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Switch" name="АТС">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Menu</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>MenuContinued</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>MenuLoss</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Queue</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QueueContinued</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>QueueLoss</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Dial</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Answered</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>DialLoss</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Group" name="Принимающая группа">
+        <bpmn:flowNodeRef>Pickup</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Done</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Общий вход">
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Menu" name="Воспроизвести голосовое меню">
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="MenuContinued" name="Звонок продолжился?">
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="MenuLoss" name="Завершился в меню">
+      <bpmn:incoming>F3</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Queue" name="Ожидание в очереди">
+      <bpmn:incoming>F4</bpmn:incoming>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="QueueContinued" name="Начался дозвон?">
+      <bpmn:incoming>F5</bpmn:incoming>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="QueueLoss" name="Завершился в очереди">
+      <bpmn:incoming>F6</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Dial" name="Выполнить попытки дозвона">
+      <bpmn:incoming>F7</bpmn:incoming>
+      <bpmn:outgoing>F8</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Answered" name="Есть ответ на маршруте?">
+      <bpmn:incoming>F8</bpmn:incoming>
+      <bpmn:outgoing>F9</bpmn:outgoing>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="DialLoss" name="Завершился на дозвоне">
+      <bpmn:incoming>F9</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Pickup" name="Принять разговор">
+      <bpmn:incoming>F10</bpmn:incoming>
+      <bpmn:outgoing>F11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Done" name="Ответ получен">
+      <bpmn:incoming>F11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F1" sourceRef="Start" targetRef="Menu" />
+    <bpmn:sequenceFlow id="F2" sourceRef="Menu" targetRef="MenuContinued" />
+    <bpmn:sequenceFlow id="F3" sourceRef="MenuContinued" targetRef="MenuLoss" name="Нет" />
+    <bpmn:sequenceFlow id="F4" sourceRef="MenuContinued" targetRef="Queue" name="Да" />
+    <bpmn:sequenceFlow id="F5" sourceRef="Queue" targetRef="QueueContinued" />
+    <bpmn:sequenceFlow id="F6" sourceRef="QueueContinued" targetRef="QueueLoss" name="Нет" />
+    <bpmn:sequenceFlow id="F7" sourceRef="QueueContinued" targetRef="Dial" name="Да" />
+    <bpmn:sequenceFlow id="F8" sourceRef="Dial" targetRef="Answered" />
+    <bpmn:sequenceFlow id="F9" sourceRef="Answered" targetRef="DialLoss" name="Нет" />
+    <bpmn:sequenceFlow id="F10" sourceRef="Answered" targetRef="Pickup" name="Да" />
+    <bpmn:sequenceFlow id="F11" sourceRef="Pickup" targetRef="Done" />
+    <bpmn:textAnnotation id="ObservedStage">
+      <bpmn:text>В журнале виден этап завершения. При переводе ответ проверяется по всем плечам обращения.</bpmn:text>
+    </bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmn:collaboration id="Collaboration">
+    <bpmn:participant id="Participant" name="AS-IS" processRef="Process" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="Participant_di" bpmnElement="Participant" isHorizontal="true" bioc:stroke="#354b61" bioc:fill="#f0f5fa">
+        <dc:Bounds x="20" y="32" width="1320" height="421" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Switch_di" bpmnElement="Switch" isHorizontal="true" bioc:stroke="#7890a6" bioc:fill="#ffffff">
+        <dc:Bounds x="50" y="32" width="1290" height="259" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Group_di" bpmnElement="Group" isHorizontal="true" bioc:stroke="#7890a6" bioc:fill="#ffffff">
+        <dc:Bounds x="50" y="291" width="1290" height="162" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start" bioc:stroke="#2f6d5e" bioc:fill="#e5f6ef">
+        <dc:Bounds x="90" y="163" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="70" y="207" width="77" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Menu_di" bpmnElement="Menu" bioc:stroke="#5a4785" bioc:fill="#f1ebfa">
+        <dc:Bounds x="151" y="145" width="145" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="MenuContinued_di" bpmnElement="MenuContinued" isMarkerVisible="true" bioc:stroke="#6a541c" bioc:fill="#fff4d8">
+        <dc:Bounds x="324" y="156" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="293" y="215" width="113" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="MenuLoss_di" bpmnElement="MenuLoss" bioc:stroke="#385972" bioc:fill="#eff5fa">
+        <dc:Bounds x="422" y="83" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="466" y="92" width="113" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Queue_di" bpmnElement="Queue" bioc:stroke="#5a4785" bioc:fill="#f1ebfa">
+        <dc:Bounds x="422" y="145" width="145" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QueueContinued_di" bpmnElement="QueueContinued" isMarkerVisible="true" bioc:stroke="#6a541c" bioc:fill="#fff4d8">
+        <dc:Bounds x="596" y="156" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="574" y="215" width="95" height="22" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="QueueLoss_di" bpmnElement="QueueLoss" bioc:stroke="#385972" bioc:fill="#eff5fa">
+        <dc:Bounds x="694" y="83" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="738" y="92" width="128" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Dial_di" bpmnElement="Dial" bioc:stroke="#5a4785" bioc:fill="#f1ebfa">
+        <dc:Bounds x="694" y="145" width="155" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Answered_di" bpmnElement="Answered" isMarkerVisible="true" bioc:stroke="#6a541c" bioc:fill="#fff4d8">
+        <dc:Bounds x="878" y="156" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="851" y="215" width="114" height="22" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DialLoss_di" bpmnElement="DialLoss" bioc:stroke="#385972" bioc:fill="#eff5fa">
+        <dc:Bounds x="976" y="83" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1020" y="92" width="134" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pickup_di" bpmnElement="Pickup" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="1000" y="340" width="151" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Done_di" bpmnElement="Done" bioc:stroke="#385972" bioc:fill="#eff5fa">
+        <dc:Bounds x="1214" y="353" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1189" y="397" width="86" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F1_di" bpmnElement="F1">
+        <di:waypoint x="126" y="181" />
+        <di:waypoint x="151" y="181" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F2_di" bpmnElement="F2">
+        <di:waypoint x="296" y="181" />
+        <di:waypoint x="324" y="181" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F3_di" bpmnElement="F3">
+        <di:waypoint x="349" y="156" />
+        <di:waypoint x="349" y="101" />
+        <di:waypoint x="422" y="101" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="370" y="82" width="27" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F4_di" bpmnElement="F4">
+        <di:waypoint x="374" y="181" />
+        <di:waypoint x="422" y="181" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="382" y="162" width="28" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F5_di" bpmnElement="F5">
+        <di:waypoint x="567" y="181" />
+        <di:waypoint x="596" y="181" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F6_di" bpmnElement="F6">
+        <di:waypoint x="621" y="156" />
+        <di:waypoint x="621" y="101" />
+        <di:waypoint x="694" y="101" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="642" y="82" width="27" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F7_di" bpmnElement="F7">
+        <di:waypoint x="646" y="181" />
+        <di:waypoint x="694" y="181" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="654" y="162" width="28" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F8_di" bpmnElement="F8">
+        <di:waypoint x="849" y="181" />
+        <di:waypoint x="878" y="181" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F9_di" bpmnElement="F9">
+        <di:waypoint x="903" y="156" />
+        <di:waypoint x="903" y="101" />
+        <di:waypoint x="976" y="101" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="924" y="82" width="27" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F10_di" bpmnElement="F10">
+        <di:waypoint x="928" y="181" />
+        <di:waypoint x="1076" y="181" />
+        <di:waypoint x="1076" y="340" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="947" y="162" width="27" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F11_di" bpmnElement="F11">
+        <di:waypoint x="1151" y="371" />
+        <di:waypoint x="1214" y="371" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ObservedStage_di" bpmnElement="ObservedStage">
+        <dc:Bounds x="1130" y="153" width="177" height="105" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
