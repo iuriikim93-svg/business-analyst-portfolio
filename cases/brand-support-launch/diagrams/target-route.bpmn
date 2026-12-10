@@ -1,0 +1,234 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions" targetNamespace="urn:portfolio:brand-support-launch">
+  <bpmn:process id="Process" name="Целевой маршрут" isExecutable="false">
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Client" name="Клиент">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Entry</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Read</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Solved</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SelfService</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Write</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Leave</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Pending</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Platform" name="Линия поддержки">
+        <bpmn:flowNodeRef>Register</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>OnDuty</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Form</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Operator" name="Оператор">
+        <bpmn:flowNodeRef>Answer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Done</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Вопрос по продукту">
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Entry" name="Открыть страницу или сообщество">
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Read" name="Посмотреть инструкцию">
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Solved" name="Материал помог?">
+      <bpmn:incoming>F3</bpmn:incoming>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="SelfService" name="Вопрос решён">
+      <bpmn:incoming>F4</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Write" name="Написать через виджет или бот">
+      <bpmn:incoming>F5</bpmn:incoming>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:serviceTask id="Register" name="Направить в линию бренда">
+      <bpmn:incoming>F6</bpmn:incoming>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="OnDuty" name="Оператор доступен?">
+      <bpmn:incoming>F7</bpmn:incoming>
+      <bpmn:outgoing>F8</bpmn:outgoing>
+      <bpmn:outgoing>F9</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Form" name="Предложить форму обратной связи">
+      <bpmn:incoming>F9</bpmn:incoming>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:task id="Leave" name="Оставить запрос для ответа позже">
+      <bpmn:incoming>F10</bpmn:incoming>
+      <bpmn:outgoing>F11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Pending" name="Запрос сохранён">
+      <bpmn:incoming>F11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Answer" name="Ответить и дать инструкцию">
+      <bpmn:incoming>F8</bpmn:incoming>
+      <bpmn:outgoing>F12</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Done" name="Ответ передан">
+      <bpmn:incoming>F12</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F1" sourceRef="Start" targetRef="Entry" />
+    <bpmn:sequenceFlow id="F2" sourceRef="Entry" targetRef="Read" />
+    <bpmn:sequenceFlow id="F3" sourceRef="Read" targetRef="Solved" />
+    <bpmn:sequenceFlow id="F4" sourceRef="Solved" targetRef="SelfService" name="Да" />
+    <bpmn:sequenceFlow id="F5" sourceRef="Solved" targetRef="Write" name="Нет" />
+    <bpmn:sequenceFlow id="F6" sourceRef="Write" targetRef="Register" />
+    <bpmn:sequenceFlow id="F7" sourceRef="Register" targetRef="OnDuty" />
+    <bpmn:sequenceFlow id="F8" sourceRef="OnDuty" targetRef="Answer" name="Да" />
+    <bpmn:sequenceFlow id="F9" sourceRef="OnDuty" targetRef="Form" name="Нет" />
+    <bpmn:sequenceFlow id="F10" sourceRef="Form" targetRef="Leave" />
+    <bpmn:sequenceFlow id="F11" sourceRef="Leave" targetRef="Pending" />
+    <bpmn:sequenceFlow id="F12" sourceRef="Answer" targetRef="Done" />
+    <bpmn:textAnnotation id="Proposal">
+      <bpmn:text>Форма при отсутствии оператора и помощь через инструкции относятся к целевой модели. Их пригодность проверяется отдельно.</bpmn:text>
+    </bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmn:collaboration id="Collaboration">
+    <bpmn:participant id="Participant" name="Целевой маршрут" processRef="Process" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="Participant_di" bpmnElement="Participant" isHorizontal="true" bioc:stroke="#354b61" bioc:fill="#f0f5fa">
+        <dc:Bounds x="20" y="32" width="1630" height="532" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Client_di" bpmnElement="Client" isHorizontal="true" bioc:stroke="#7890a6" bioc:fill="#ffffff">
+        <dc:Bounds x="50" y="32" width="1600" height="207" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Platform_di" bpmnElement="Platform" isHorizontal="true" bioc:stroke="#7890a6" bioc:fill="#ffffff">
+        <dc:Bounds x="50" y="239" width="1600" height="183" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Operator_di" bpmnElement="Operator" isHorizontal="true" bioc:stroke="#7890a6" bioc:fill="#ffffff">
+        <dc:Bounds x="50" y="422" width="1600" height="142" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start" bioc:stroke="#2f6d5e" bioc:fill="#e5f6ef">
+        <dc:Bounds x="90" y="108" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="67" y="152" width="84" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Entry_di" bpmnElement="Entry" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="152" y="96" width="156" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Read_di" bpmnElement="Read" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="336" y="96" width="148" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Solved_di" bpmnElement="Solved" isMarkerVisible="true" bioc:stroke="#6a541c" bioc:fill="#fff4d8">
+        <dc:Bounds x="513" y="101" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="487" y="160" width="105" height="23" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SelfService_di" bpmnElement="SelfService" bioc:stroke="#385972" bioc:fill="#eff5fa">
+        <dc:Bounds x="640" y="52" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="687" y="59" width="81" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Write_di" bpmnElement="Write" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="628" y="96" width="159" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Register_di" bpmnElement="Register" bioc:stroke="#5a4785" bioc:fill="#f1ebfa">
+        <dc:Bounds x="817" y="286" width="155" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="OnDuty_di" bpmnElement="OnDuty" isMarkerVisible="true" bioc:stroke="#6a541c" bioc:fill="#fff4d8">
+        <dc:Bounds x="1001" y="297" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="969" y="261" width="110" height="25" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Form_di" bpmnElement="Form" bioc:stroke="#5a4785" bioc:fill="#f1ebfa">
+        <dc:Bounds x="1123" y="286" width="165" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Leave_di" bpmnElement="Leave" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="1322" y="96" width="161" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pending_di" bpmnElement="Pending" bioc:stroke="#385972" bioc:fill="#eff5fa">
+        <dc:Bounds x="1542" y="108" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1506" y="152" width="112" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Answer_di" bpmnElement="Answer" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="1085" y="463" width="160" height="63" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Done_di" bpmnElement="Done" bioc:stroke="#385972" bioc:fill="#eff5fa">
+        <dc:Bounds x="1300" y="476" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1274" y="521" width="86" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F1_di" bpmnElement="F1">
+        <di:waypoint x="126" y="126" />
+        <di:waypoint x="152" y="126" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F2_di" bpmnElement="F2">
+        <di:waypoint x="308" y="126" />
+        <di:waypoint x="336" y="126" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F3_di" bpmnElement="F3">
+        <di:waypoint x="484" y="126" />
+        <di:waypoint x="513" y="126" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F4_di" bpmnElement="F4">
+        <di:waypoint x="538" y="101" />
+        <di:waypoint x="538" y="70" />
+        <di:waypoint x="640" y="70" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="564" y="50" width="27" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F5_di" bpmnElement="F5">
+        <di:waypoint x="563" y="126" />
+        <di:waypoint x="628" y="126" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="581" y="107" width="30" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F6_di" bpmnElement="F6">
+        <di:waypoint x="708" y="156" />
+        <di:waypoint x="708" y="322" />
+        <di:waypoint x="817" y="322" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F7_di" bpmnElement="F7">
+        <di:waypoint x="972" y="322" />
+        <di:waypoint x="1001" y="322" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F8_di" bpmnElement="F8">
+        <di:waypoint x="1026" y="347" />
+        <di:waypoint x="1026" y="494" />
+        <di:waypoint x="1085" y="494" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1041" y="474" width="27" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F9_di" bpmnElement="F9">
+        <di:waypoint x="1051" y="322" />
+        <di:waypoint x="1123" y="322" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1071" y="302" width="29" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F10_di" bpmnElement="F10">
+        <di:waypoint x="1288" y="322" />
+        <di:waypoint x="1403" y="322" />
+        <di:waypoint x="1403" y="156" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F11_di" bpmnElement="F11">
+        <di:waypoint x="1483" y="126" />
+        <di:waypoint x="1542" y="126" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F12_di" bpmnElement="F12">
+        <di:waypoint x="1245" y="494" />
+        <di:waypoint x="1300" y="494" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Proposal_di" bpmnElement="Proposal">
+        <dc:Bounds x="914" y="61" width="321" height="78" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

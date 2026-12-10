@@ -1,0 +1,188 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions" targetNamespace="urn:portfolio:brand-support-launch">
+  <bpmn:process id="Process" name="Пилот 2022" isExecutable="false">
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Tester" name="Тестовый клиент">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Channel</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Widget</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Messenger</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Merge</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Platform" name="Рабочая система">
+        <bpmn:flowNodeRef>Register</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Assign</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Reviewer" name="Оператор и проверяющий">
+        <bpmn:flowNodeRef>Receive</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Verify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Пробный вопрос">
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="Channel" name="Какой вход?">
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Widget" name="Написать на тестовом сайте">
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Messenger" name="Написать в мессенджере">
+      <bpmn:incoming>F3</bpmn:incoming>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Merge" name="">
+      <bpmn:incoming>F4</bpmn:incoming>
+      <bpmn:incoming>F5</bpmn:incoming>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Register" name="Зарегистрировать диалог в линии бренда">
+      <bpmn:incoming>F6</bpmn:incoming>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Assign" name="Назначить диалог оператору">
+      <bpmn:incoming>F7</bpmn:incoming>
+      <bpmn:outgoing>F8</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:task id="Receive" name="Увидеть входящее обращение">
+      <bpmn:incoming>F8</bpmn:incoming>
+      <bpmn:outgoing>F9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Verify" name="Сверить фактического получателя">
+      <bpmn:incoming>F9</bpmn:incoming>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End" name="Маршрут записан">
+      <bpmn:incoming>F10</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F1" sourceRef="Start" targetRef="Channel" />
+    <bpmn:sequenceFlow id="F2" sourceRef="Channel" targetRef="Widget" name="Сайт" />
+    <bpmn:sequenceFlow id="F3" sourceRef="Channel" targetRef="Messenger" />
+    <bpmn:sequenceFlow id="F4" sourceRef="Widget" targetRef="Merge" />
+    <bpmn:sequenceFlow id="F5" sourceRef="Messenger" targetRef="Merge" />
+    <bpmn:sequenceFlow id="F6" sourceRef="Merge" targetRef="Register" />
+    <bpmn:sequenceFlow id="F7" sourceRef="Register" targetRef="Assign" />
+    <bpmn:sequenceFlow id="F8" sourceRef="Assign" targetRef="Receive" />
+    <bpmn:sequenceFlow id="F9" sourceRef="Receive" targetRef="Verify" />
+    <bpmn:sequenceFlow id="F10" sourceRef="Verify" targetRef="End" />
+    <bpmn:textAnnotation id="Scope">
+      <bpmn:text>В ноябре ИТ сообщил о пробном тесте. Набор входов и ожидаемый получатель для каждого прогона в переписке не записаны.</bpmn:text>
+    </bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmn:collaboration id="Collaboration">
+    <bpmn:participant id="Participant" name="Пилот 2022" processRef="Process" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="Participant_di" bpmnElement="Participant" isHorizontal="true" bioc:stroke="#354b61" bioc:fill="#f0f5fa">
+        <dc:Bounds x="20" y="32" width="1410" height="527" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Tester_di" bpmnElement="Tester" isHorizontal="true" bioc:stroke="#7890a6" bioc:fill="#ffffff">
+        <dc:Bounds x="50" y="32" width="1380" height="212" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Platform_di" bpmnElement="Platform" isHorizontal="true" bioc:stroke="#7890a6" bioc:fill="#ffffff">
+        <dc:Bounds x="50" y="244" width="1380" height="158" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Reviewer_di" bpmnElement="Reviewer" isHorizontal="true" bioc:stroke="#7890a6" bioc:fill="#ffffff">
+        <dc:Bounds x="50" y="402" width="1380" height="157" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start" bioc:stroke="#2f6d5e" bioc:fill="#e5f6ef">
+        <dc:Bounds x="90" y="110" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="69" y="153" width="79" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Channel_di" bpmnElement="Channel" isMarkerVisible="true" bioc:stroke="#6a541c" bioc:fill="#fff4d8">
+        <dc:Bounds x="167" y="103" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="155" y="164" width="74" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Widget_di" bpmnElement="Widget" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="290" y="52" width="155" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Messenger_di" bpmnElement="Messenger" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="290" y="153" width="155" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Merge_di" bpmnElement="Merge" isMarkerVisible="true" bioc:stroke="#6a541c" bioc:fill="#fff4d8">
+        <dc:Bounds x="505" y="103" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Register_di" bpmnElement="Register" bioc:stroke="#5a4785" bioc:fill="#f1ebfa">
+        <dc:Bounds x="575" y="276" width="162" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Assign_di" bpmnElement="Assign" bioc:stroke="#5a4785" bioc:fill="#f1ebfa">
+        <dc:Bounds x="768" y="276" width="153" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Receive_di" bpmnElement="Receive" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="952" y="450" width="151" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Verify_di" bpmnElement="Verify" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="1132" y="450" width="157" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_di" bpmnElement="End" bioc:stroke="#385972" bioc:fill="#eff5fa">
+        <dc:Bounds x="1340" y="463" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1313" y="505" width="92" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F1_di" bpmnElement="F1">
+        <di:waypoint x="126" y="128" />
+        <di:waypoint x="167" y="128" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F2_di" bpmnElement="F2">
+        <di:waypoint x="192" y="103" />
+        <di:waypoint x="192" y="80" />
+        <di:waypoint x="290" y="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="229" y="61" width="31" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F3_di" bpmnElement="F3">
+        <di:waypoint x="217" y="128" />
+        <di:waypoint x="260" y="128" />
+        <di:waypoint x="260" y="181" />
+        <di:waypoint x="290" y="181" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F4_di" bpmnElement="F4">
+        <di:waypoint x="445" y="80" />
+        <di:waypoint x="476" y="80" />
+        <di:waypoint x="476" y="128" />
+        <di:waypoint x="505" y="128" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F5_di" bpmnElement="F5">
+        <di:waypoint x="445" y="181" />
+        <di:waypoint x="530" y="181" />
+        <di:waypoint x="530" y="153" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F6_di" bpmnElement="F6">
+        <di:waypoint x="555" y="128" />
+        <di:waypoint x="656" y="128" />
+        <di:waypoint x="656" y="276" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F7_di" bpmnElement="F7">
+        <di:waypoint x="737" y="312" />
+        <di:waypoint x="768" y="312" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F8_di" bpmnElement="F8">
+        <di:waypoint x="921" y="312" />
+        <di:waypoint x="1028" y="312" />
+        <di:waypoint x="1028" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F9_di" bpmnElement="F9">
+        <di:waypoint x="1103" y="481" />
+        <di:waypoint x="1132" y="481" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F10_di" bpmnElement="F10">
+        <di:waypoint x="1289" y="481" />
+        <di:waypoint x="1340" y="481" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Scope_di" bpmnElement="Scope">
+        <dc:Bounds x="786" y="74" width="309" height="83" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
