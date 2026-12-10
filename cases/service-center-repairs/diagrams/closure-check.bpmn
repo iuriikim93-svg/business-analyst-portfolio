@@ -1,0 +1,186 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions" targetNamespace="urn:portfolio:service-center-repairs">
+  <bpmn:process id="Process" name="Контроль закрытия" isExecutable="false">
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Measure" name="Проверка реестра">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Select</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Returned</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Documented</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Count</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Counted</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Resolve" name="Разбор расхождений">
+        <bpmn:flowNodeRef>MissingReturn</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>MissingDocs</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ExcludedReturn</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ExcludedDocs</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Сверка">
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Select" name="Выбрать дела по дате закрытия">
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Returned" name="Выдача подтверждена?">
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Documented" name="Документы оформлены?">
+      <bpmn:incoming>F3</bpmn:incoming>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Count" name="Включить подтверждённое дело один раз">
+      <bpmn:incoming>F5</bpmn:incoming>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Counted" name="Ремонт учтён">
+      <bpmn:incoming>F7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="MissingReturn" name="Уточнить факт выдачи">
+      <bpmn:incoming>F4</bpmn:incoming>
+      <bpmn:outgoing>F8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="MissingDocs" name="Запросить закрывающие документы">
+      <bpmn:incoming>F6</bpmn:incoming>
+      <bpmn:outgoing>F9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="ExcludedReturn" name="Пока вне итога">
+      <bpmn:incoming>F8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="ExcludedDocs" name="Пока вне итога">
+      <bpmn:incoming>F9</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F1" sourceRef="Start" targetRef="Select" />
+    <bpmn:sequenceFlow id="F2" sourceRef="Select" targetRef="Returned" />
+    <bpmn:sequenceFlow id="F3" sourceRef="Returned" targetRef="Documented" name="Да" />
+    <bpmn:sequenceFlow id="F4" sourceRef="Returned" targetRef="MissingReturn" name="Нет" />
+    <bpmn:sequenceFlow id="F5" sourceRef="Documented" targetRef="Count" name="Да" />
+    <bpmn:sequenceFlow id="F6" sourceRef="Documented" targetRef="MissingDocs" name="Нет" />
+    <bpmn:sequenceFlow id="F7" sourceRef="Count" targetRef="Counted" />
+    <bpmn:sequenceFlow id="F8" sourceRef="MissingReturn" targetRef="ExcludedReturn" />
+    <bpmn:sequenceFlow id="F9" sourceRef="MissingDocs" targetRef="ExcludedDocs" />
+    <bpmn:textAnnotation id="MeasurementScope">
+      <bpmn:text>Демонстрационное правило. Входящие единицы считают отдельно по дате приёмки. Здесь проверяются закрытия выбранного месяца.</bpmn:text>
+    </bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmn:collaboration id="Collaboration">
+    <bpmn:participant id="Participant" name="Контроль закрытия" processRef="Process" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="Participant_di" bpmnElement="Participant" isHorizontal="true" bioc:stroke="#354b61" bioc:fill="#f0f5fa">
+        <dc:Bounds x="20" y="32" width="1020" height="393" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Measure_di" bpmnElement="Measure" isHorizontal="true" bioc:stroke="#7890a6" bioc:fill="#ffffff">
+        <dc:Bounds x="50" y="32" width="990" height="223" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Resolve_di" bpmnElement="Resolve" isHorizontal="true" bioc:stroke="#7890a6" bioc:fill="#ffffff">
+        <dc:Bounds x="50" y="255" width="990" height="170" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start" bioc:stroke="#2f6d5e" bioc:fill="#e5f6ef">
+        <dc:Bounds x="90" y="103" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="76" y="148" width="68" height="23" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Select_di" bpmnElement="Select" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="149" y="91" width="153" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Returned_di" bpmnElement="Returned" isMarkerVisible="true" bioc:stroke="#6a541c" bioc:fill="#fff4d8">
+        <dc:Bounds x="332" y="96" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="297" y="58" width="121" height="21" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Documented_di" bpmnElement="Documented" isMarkerVisible="true" bioc:stroke="#6a541c" bioc:fill="#fff4d8">
+        <dc:Bounds x="570" y="96" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="535" y="58" width="121" height="21" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Count_di" bpmnElement="Count" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="670" y="91" width="167" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Counted_di" bpmnElement="Counted" bioc:stroke="#385972" bioc:fill="#eff5fa">
+        <dc:Bounds x="892" y="103" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="868" y="148" width="84" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="MissingReturn_di" bpmnElement="MissingReturn" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="280" y="304" width="154" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="MissingDocs_di" bpmnElement="MissingDocs" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="520" y="304" width="150" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ExcludedReturn_di" bpmnElement="ExcludedReturn" bioc:stroke="#385972" bioc:fill="#eff5fa">
+        <dc:Bounds x="460" y="317" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="437" y="361" width="83" height="21" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ExcludedDocs_di" bpmnElement="ExcludedDocs" bioc:stroke="#385972" bioc:fill="#eff5fa">
+        <dc:Bounds x="710" y="317" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="687" y="361" width="83" height="21" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F1_di" bpmnElement="F1">
+        <di:waypoint x="126" y="121" />
+        <di:waypoint x="149" y="121" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F2_di" bpmnElement="F2">
+        <di:waypoint x="302" y="121" />
+        <di:waypoint x="332" y="121" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F3_di" bpmnElement="F3">
+        <di:waypoint x="382" y="121" />
+        <di:waypoint x="570" y="121" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="440" y="102" width="25" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F4_di" bpmnElement="F4">
+        <di:waypoint x="357" y="146" />
+        <di:waypoint x="357" y="304" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="362" y="272" width="27" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F5_di" bpmnElement="F5">
+        <di:waypoint x="620" y="121" />
+        <di:waypoint x="670" y="121" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="631" y="102" width="26" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F6_di" bpmnElement="F6">
+        <di:waypoint x="595" y="146" />
+        <di:waypoint x="595" y="304" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="600" y="272" width="27" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F7_di" bpmnElement="F7">
+        <di:waypoint x="837" y="121" />
+        <di:waypoint x="892" y="121" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F8_di" bpmnElement="F8">
+        <di:waypoint x="434" y="335" />
+        <di:waypoint x="460" y="335" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F9_di" bpmnElement="F9">
+        <di:waypoint x="670" y="335" />
+        <di:waypoint x="710" y="335" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="MeasurementScope_di" bpmnElement="MeasurementScope">
+        <dc:Bounds x="750" y="171" width="264" height="74" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,158 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions" targetNamespace="urn:portfolio:service-center-repairs">
+  <bpmn:process id="Process" name="Путь ремонта" isExecutable="false">
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Admin" name="Администратор">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Receive</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>OpenCase</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Close</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Done</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Stock" name="Склад и логистика">
+        <bpmn:flowNodeRef>Dispatch</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Return</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Workshop" name="Мастерская">
+        <bpmn:flowNodeRef>Diagnose</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Repair</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Оборудование передано">
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Receive" name="Принять оборудование и данные клиента">
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="OpenCase" name="Открыть дело и оформить приёмку">
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Dispatch" name="Передать оборудование в сервис">
+      <bpmn:incoming>F3</bpmn:incoming>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Diagnose" name="Диагностировать неисправность">
+      <bpmn:incoming>F4</bpmn:incoming>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Repair" name="Выполнить ремонт">
+      <bpmn:incoming>F5</bpmn:incoming>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Return" name="Передать оборудование на выдачу">
+      <bpmn:incoming>F6</bpmn:incoming>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Close" name="Оформить выдачу и закрыть дело">
+      <bpmn:incoming>F7</bpmn:incoming>
+      <bpmn:outgoing>F8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Done" name="Ремонт закрыт">
+      <bpmn:incoming>F8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F1" sourceRef="Start" targetRef="Receive" />
+    <bpmn:sequenceFlow id="F2" sourceRef="Receive" targetRef="OpenCase" />
+    <bpmn:sequenceFlow id="F3" sourceRef="OpenCase" targetRef="Dispatch" />
+    <bpmn:sequenceFlow id="F4" sourceRef="Dispatch" targetRef="Diagnose" />
+    <bpmn:sequenceFlow id="F5" sourceRef="Diagnose" targetRef="Repair" />
+    <bpmn:sequenceFlow id="F6" sourceRef="Repair" targetRef="Return" />
+    <bpmn:sequenceFlow id="F7" sourceRef="Return" targetRef="Close" />
+    <bpmn:sequenceFlow id="F8" sourceRef="Close" targetRef="Done" />
+    <bpmn:textAnnotation id="ParallelDuties">
+      <bpmn:text>Администратор ведёт общение, документы и учёт. Гарантийные обращения к производителю и учёт запчастей сопровождают основной путь.</bpmn:text>
+    </bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmn:collaboration id="Collaboration">
+    <bpmn:participant id="Participant" name="Путь ремонта" processRef="Process" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="Participant_di" bpmnElement="Participant" isHorizontal="true" bioc:stroke="#354b61" bioc:fill="#f0f5fa">
+        <dc:Bounds x="20" y="32" width="1500" height="450" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Admin_di" bpmnElement="Admin" isHorizontal="true" bioc:stroke="#7890a6" bioc:fill="#ffffff">
+        <dc:Bounds x="50" y="32" width="1470" height="166" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Stock_di" bpmnElement="Stock" isHorizontal="true" bioc:stroke="#7890a6" bioc:fill="#ffffff">
+        <dc:Bounds x="50" y="198" width="1470" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Workshop_di" bpmnElement="Workshop" isHorizontal="true" bioc:stroke="#7890a6" bioc:fill="#ffffff">
+        <dc:Bounds x="50" y="338" width="1470" height="144" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start" bioc:stroke="#2f6d5e" bioc:fill="#e5f6ef">
+        <dc:Bounds x="90" y="93" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="76" y="138" width="87" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Receive_di" bpmnElement="Receive" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="149" y="81" width="154" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="OpenCase_di" bpmnElement="OpenCase" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="332" y="81" width="165" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Dispatch_di" bpmnElement="Dispatch" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="530" y="232" width="157" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Diagnose_di" bpmnElement="Diagnose" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="716" y="384" width="146" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Repair_di" bpmnElement="Repair" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="891" y="384" width="145" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Return_di" bpmnElement="Return" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="1065" y="232" width="153" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Close_di" bpmnElement="Close" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="1236" y="81" width="156" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Done_di" bpmnElement="Done" bioc:stroke="#385972" bioc:fill="#eff5fa">
+        <dc:Bounds x="1440" y="93" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1413" y="137" width="92" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F1_di" bpmnElement="F1">
+        <di:waypoint x="126" y="111" />
+        <di:waypoint x="149" y="111" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F2_di" bpmnElement="F2">
+        <di:waypoint x="303" y="111" />
+        <di:waypoint x="332" y="111" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F3_di" bpmnElement="F3">
+        <di:waypoint x="414" y="141" />
+        <di:waypoint x="414" y="262" />
+        <di:waypoint x="530" y="262" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F4_di" bpmnElement="F4">
+        <di:waypoint x="687" y="262" />
+        <di:waypoint x="789" y="262" />
+        <di:waypoint x="789" y="384" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F5_di" bpmnElement="F5">
+        <di:waypoint x="862" y="415" />
+        <di:waypoint x="891" y="415" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F6_di" bpmnElement="F6">
+        <di:waypoint x="1036" y="415" />
+        <di:waypoint x="1141" y="415" />
+        <di:waypoint x="1141" y="292" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F7_di" bpmnElement="F7">
+        <di:waypoint x="1141" y="232" />
+        <di:waypoint x="1141" y="111" />
+        <di:waypoint x="1236" y="111" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F8_di" bpmnElement="F8">
+        <di:waypoint x="1392" y="111" />
+        <di:waypoint x="1440" y="111" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ParallelDuties_di" bpmnElement="ParallelDuties">
+        <dc:Bounds x="660" y="54" width="331" height="84" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
