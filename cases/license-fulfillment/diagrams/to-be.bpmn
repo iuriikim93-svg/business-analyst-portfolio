@@ -1,0 +1,314 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions" targetNamespace="urn:portfolio:license-fulfillment">
+  <bpmn:process id="Process" name="TO-BE" isExecutable="false">
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Manager" name="Менеджер сделки">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Launch</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Confirm</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Approved</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Declined</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Flow" name="Бизнес-процесс">
+        <bpmn:flowNodeRef>Get</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>HasEquipment</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Equipment</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Software</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Merge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Validate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Critical</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Notify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Stopped</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Warning</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Send</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sent</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Нужна выдача">
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Launch" name="Запустить выдачу по сделке">
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:serviceTask id="Get" name="Получить товары, оборудование и лицензии">
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="HasEquipment" name="Есть оборудование?">
+      <bpmn:incoming>F3</bpmn:incoming>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Equipment" name="Собрать комплектные и дополнительные лицензии">
+      <bpmn:incoming>F4</bpmn:incoming>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Software" name="Собрать привязанные к сделке лицензии">
+      <bpmn:incoming>F5</bpmn:incoming>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Merge" name="">
+      <bpmn:incoming>F6</bpmn:incoming>
+      <bpmn:incoming>F7</bpmn:incoming>
+      <bpmn:outgoing>F8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Validate" name="Сверить состав и совместимость">
+      <bpmn:incoming>F8</bpmn:incoming>
+      <bpmn:outgoing>F9</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Critical" name="Критичное расхождение?">
+      <bpmn:incoming>F9</bpmn:incoming>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+      <bpmn:outgoing>F12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Notify" name="Зафиксировать причину и уведомить">
+      <bpmn:incoming>F10</bpmn:incoming>
+      <bpmn:outgoing>F11</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Stopped" name="Отправка остановлена">
+      <bpmn:incoming>F11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="Warning" name="Есть предупреждение?">
+      <bpmn:incoming>F12</bpmn:incoming>
+      <bpmn:outgoing>F13</bpmn:outgoing>
+      <bpmn:outgoing>F14</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Confirm" name="Разобрать предупреждение">
+      <bpmn:incoming>F13</bpmn:incoming>
+      <bpmn:outgoing>F15</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Approved" name="Продолжить?">
+      <bpmn:incoming>F15</bpmn:incoming>
+      <bpmn:outgoing>F16</bpmn:outgoing>
+      <bpmn:outgoing>F17</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Declined" name="Отправка отменена">
+      <bpmn:incoming>F16</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Send" name="Отправить письмо с проверенным составом">
+      <bpmn:incoming>F14</bpmn:incoming>
+      <bpmn:incoming>F17</bpmn:incoming>
+      <bpmn:outgoing>F18</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Sent" name="Письмо отправлено">
+      <bpmn:incoming>F18</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F1" sourceRef="Start" targetRef="Launch" />
+    <bpmn:sequenceFlow id="F2" sourceRef="Launch" targetRef="Get" />
+    <bpmn:sequenceFlow id="F3" sourceRef="Get" targetRef="HasEquipment" />
+    <bpmn:sequenceFlow id="F4" sourceRef="HasEquipment" targetRef="Equipment" name="Да" />
+    <bpmn:sequenceFlow id="F5" sourceRef="HasEquipment" targetRef="Software" name="Нет" />
+    <bpmn:sequenceFlow id="F6" sourceRef="Equipment" targetRef="Merge" />
+    <bpmn:sequenceFlow id="F7" sourceRef="Software" targetRef="Merge" />
+    <bpmn:sequenceFlow id="F8" sourceRef="Merge" targetRef="Validate" />
+    <bpmn:sequenceFlow id="F9" sourceRef="Validate" targetRef="Critical" />
+    <bpmn:sequenceFlow id="F10" sourceRef="Critical" targetRef="Notify" name="Да" />
+    <bpmn:sequenceFlow id="F11" sourceRef="Notify" targetRef="Stopped" />
+    <bpmn:sequenceFlow id="F12" sourceRef="Critical" targetRef="Warning" name="Нет" />
+    <bpmn:sequenceFlow id="F13" sourceRef="Warning" targetRef="Confirm" name="Да" />
+    <bpmn:sequenceFlow id="F14" sourceRef="Warning" targetRef="Send" name="Нет" />
+    <bpmn:sequenceFlow id="F15" sourceRef="Confirm" targetRef="Approved" />
+    <bpmn:sequenceFlow id="F16" sourceRef="Approved" targetRef="Declined" name="Нет" />
+    <bpmn:sequenceFlow id="F17" sourceRef="Approved" targetRef="Send" name="Да" />
+    <bpmn:sequenceFlow id="F18" sourceRef="Send" targetRef="Sent" />
+    <bpmn:textAnnotation id="Rule">
+      <bpmn:text>Комплектная лицензия определяется по оборудованию. Дополнительная берётся из привязок к сделке. Отдельная ветка обслуживает продажу только ПО.</bpmn:text>
+    </bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmn:collaboration id="Collaboration">
+    <bpmn:participant id="Participant" name="TO-BE" processRef="Process" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="Participant_di" bpmnElement="Participant" isHorizontal="true" bioc:stroke="#354b61" bioc:fill="#f0f5fa">
+        <dc:Bounds x="20" y="32" width="1770" height="457" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Manager_di" bpmnElement="Manager" isHorizontal="true" bioc:stroke="#7890a6" bioc:fill="#ffffff">
+        <dc:Bounds x="50" y="32" width="1740" height="148" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Flow_di" bpmnElement="Flow" isHorizontal="true" bioc:stroke="#7890a6" bioc:fill="#ffffff">
+        <dc:Bounds x="50" y="180" width="1740" height="309" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start" bioc:stroke="#2f6d5e" bioc:fill="#e5f6ef">
+        <dc:Bounds x="90" y="89" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="68" y="134" width="79" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Launch_di" bpmnElement="Launch" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="150" y="76" width="151" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Get_di" bpmnElement="Get" bioc:stroke="#5a4785" bioc:fill="#f1ebfa">
+        <dc:Bounds x="329" y="224" width="154" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="HasEquipment_di" bpmnElement="HasEquipment" isMarkerVisible="true" bioc:stroke="#6a541c" bioc:fill="#fff4d8">
+        <dc:Bounds x="511" y="235" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="486" y="192" width="104" height="22" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Equipment_di" bpmnElement="Equipment" bioc:stroke="#5a4785" bioc:fill="#f1ebfa">
+        <dc:Bounds x="600" y="224" width="166" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Software_di" bpmnElement="Software" bioc:stroke="#5a4785" bioc:fill="#f1ebfa">
+        <dc:Bounds x="600" y="368" width="166" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Merge_di" bpmnElement="Merge" isMarkerVisible="true" bioc:stroke="#6a541c" bioc:fill="#fff4d8">
+        <dc:Bounds x="820" y="235" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Validate_di" bpmnElement="Validate" bioc:stroke="#5a4785" bioc:fill="#f1ebfa">
+        <dc:Bounds x="905" y="224" width="157" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Critical_di" bpmnElement="Critical" isMarkerVisible="true" bioc:stroke="#6a541c" bioc:fill="#fff4d8">
+        <dc:Bounds x="1090" y="235" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1044" y="192" width="144" height="26" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Notify_di" bpmnElement="Notify" bioc:stroke="#5a4785" bioc:fill="#f1ebfa">
+        <dc:Bounds x="1190" y="368" width="159" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Stopped_di" bpmnElement="Stopped" bioc:stroke="#385972" bioc:fill="#eff5fa">
+        <dc:Bounds x="1398" y="386" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1363" y="433" width="108" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Warning_di" bpmnElement="Warning" isMarkerVisible="true" bioc:stroke="#6a541c" bioc:fill="#fff4d8">
+        <dc:Bounds x="1208" y="235" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1175" y="299" width="117" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Confirm_di" bpmnElement="Confirm" bioc:stroke="#315d80" bioc:fill="#eaf3fb">
+        <dc:Bounds x="1360" y="76" width="151" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Approved_di" bpmnElement="Approved" isMarkerVisible="true" bioc:stroke="#6a541c" bioc:fill="#fff4d8">
+        <dc:Bounds x="1543" y="82" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1524" y="45" width="93" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Declined_di" bpmnElement="Declined" bioc:stroke="#385972" bioc:fill="#eff5fa">
+        <dc:Bounds x="1650" y="89" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1627" y="134" width="85" height="25" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Send_di" bpmnElement="Send" bioc:stroke="#5a4785" bioc:fill="#f1ebfa">
+        <dc:Bounds x="1512" y="224" width="146" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sent_di" bpmnElement="Sent" bioc:stroke="#385972" bioc:fill="#eff5fa">
+        <dc:Bounds x="1712" y="242" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1678" y="287" width="107" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F1_di" bpmnElement="F1">
+        <di:waypoint x="126" y="107" />
+        <di:waypoint x="150" y="107" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F2_di" bpmnElement="F2">
+        <di:waypoint x="225" y="138" />
+        <di:waypoint x="225" y="260" />
+        <di:waypoint x="329" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F3_di" bpmnElement="F3">
+        <di:waypoint x="483" y="260" />
+        <di:waypoint x="511" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F4_di" bpmnElement="F4">
+        <di:waypoint x="561" y="260" />
+        <di:waypoint x="600" y="260" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="566" y="241" width="26" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F5_di" bpmnElement="F5">
+        <di:waypoint x="536" y="285" />
+        <di:waypoint x="536" y="404" />
+        <di:waypoint x="600" y="404" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="551" y="384" width="28" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F6_di" bpmnElement="F6">
+        <di:waypoint x="766" y="260" />
+        <di:waypoint x="820" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F7_di" bpmnElement="F7">
+        <di:waypoint x="766" y="404" />
+        <di:waypoint x="845" y="404" />
+        <di:waypoint x="845" y="285" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F8_di" bpmnElement="F8">
+        <di:waypoint x="870" y="260" />
+        <di:waypoint x="905" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F9_di" bpmnElement="F9">
+        <di:waypoint x="1062" y="260" />
+        <di:waypoint x="1090" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F10_di" bpmnElement="F10">
+        <di:waypoint x="1115" y="285" />
+        <di:waypoint x="1115" y="404" />
+        <di:waypoint x="1190" y="404" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1136" y="384" width="26" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F11_di" bpmnElement="F11">
+        <di:waypoint x="1349" y="404" />
+        <di:waypoint x="1398" y="404" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F12_di" bpmnElement="F12">
+        <di:waypoint x="1140" y="260" />
+        <di:waypoint x="1208" y="260" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1162" y="241" width="28" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F13_di" bpmnElement="F13">
+        <di:waypoint x="1233" y="235" />
+        <di:waypoint x="1233" y="107" />
+        <di:waypoint x="1360" y="107" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1263" y="87" width="26" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F14_di" bpmnElement="F14">
+        <di:waypoint x="1258" y="260" />
+        <di:waypoint x="1512" y="260" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1328" y="240" width="28" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F15_di" bpmnElement="F15">
+        <di:waypoint x="1511" y="107" />
+        <di:waypoint x="1543" y="107" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F16_di" bpmnElement="F16">
+        <di:waypoint x="1593" y="107" />
+        <di:waypoint x="1650" y="107" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1607" y="87" width="29" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F17_di" bpmnElement="F17">
+        <di:waypoint x="1568" y="132" />
+        <di:waypoint x="1568" y="224" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1574" y="181" width="27" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F18_di" bpmnElement="F18">
+        <di:waypoint x="1658" y="260" />
+        <di:waypoint x="1712" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Rule_di" bpmnElement="Rule">
+        <dc:Bounds x="616" y="59" width="317" height="98" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
