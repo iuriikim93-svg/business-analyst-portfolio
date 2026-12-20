@@ -1,0 +1,46 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+hide footbox
+autonumber
+actor "Исполнитель" as User
+participant "Приложение" as App
+participant "Сервис-деск" as Desk
+database "SQLite" as Store
+participant "Архив" as Archive
+title TO-BE   /   Сборка выпуска
+User -> App : Период, группы и исключения
+App -> Store : Проверить покрытие
+loop Только нужные данные
+ App -> Desk : Получить заявки и журнал
+ Desk --> App : Записи или ошибка
+ App -> Store : Сохранить результат загрузки
+end
+App -> Store : Прочитать входы на срез
+Store --> App : Данные и признаки полноты
+alt Есть пробелы
+ App --> User : Предупреждение и ход загрузки
+else Полный набор
+ App -> App : Флаги, оценки, итоги по группам
+ App -> Archive : Сохранить входы и результаты
+ App --> User : Диаграммы, текст и сводная
+ User -> User : Проверить перед публикацией
+end
+@enduml

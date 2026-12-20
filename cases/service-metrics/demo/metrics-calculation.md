@@ -46,4 +46,4 @@
 
 [Вернуться к кейсу](../README.md)
 
-[Отдельная проверка границ периода и поздних событий](../period-reconciliation.md) · [Пример журнала расхождений](../historical-validation.md)
+[Пересчитать в практикуме](analysis.md) · [Проверка границ периода и поздних событий](../period-reconciliation.md) · [Пример журнала расхождений](../historical-validation.md)

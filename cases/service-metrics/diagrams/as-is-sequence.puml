@@ -1,0 +1,42 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+hide footbox
+autonumber
+actor "Исполнитель" as User
+participant "Сервис-деск" as Help
+participant "Excel" as Excel
+participant "Общая таблица" as Sheet
+title AS-IS   /   Подготовка накопительного отчёта
+User -> Help : Заказать экспорт SLA
+... Подготовка архива ...
+Help --> User : Файл до начала конечного дня
+User -> Excel : Открыть выгрузку
+User -> Sheet : Скопировать строки на новый лист
+loop Для каждой группы
+ User -> Sheet : Собрать сводную по первому ответу
+ User -> Sheet : Заменить поле на последующий ответ
+ Sheet --> User : Два набора счётчиков
+ User -> Help : Открыть отчёт оценок за те же даты
+ Help --> User : Оценки с учётом конечного дня
+ User -> Sheet : Перенести оценки и оформить диаграммы
+end
+Sheet --> User : Графики для публикации
+@enduml

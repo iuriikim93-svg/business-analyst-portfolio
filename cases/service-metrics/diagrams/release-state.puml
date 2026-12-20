@@ -1,0 +1,45 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+!pragma layout smetana
+skinparam StateBackgroundColor #EBF5FB
+skinparam StateBorderColor #24597B
+title Выпуск и его контроль
+state "Параметры выбраны" as Params
+state "Получение данных" as Load
+state "Неполная загрузка" as Partial #FFF1CF
+state "Контроль состава" as Check
+state "Требуется разбор" as Review #FFF1CF
+state "Счётчики рассчитаны" as Computed
+state "Передан на проверку" as Ready #D9F6EB
+state "Принят исполнителем" as Accepted
+[*] --> Params
+Params --> Load
+Load --> Partial : обрыв
+Partial --> Load : продолжить
+Load --> Check : загрузка завершена
+Check --> Review : состав неясен
+Review --> Params : исправлены условия
+Check --> Computed : покрытие полное
+Computed --> Ready : создана версия
+Ready --> Accepted : сверка пройдена
+Ready --> Review : найдено отличие
+Accepted --> [*]
+@enduml

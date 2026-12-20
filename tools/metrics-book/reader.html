@@ -1,0 +1,195 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Куда исчез последний день квартала?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><style>
+*{box-sizing:border-box}html{--navy:#232750;--teal:#0F655E;--paper:#FFFEFB;--rule:#dedfd6;--ink:#19313d;--nav:#F1F2F9;scroll-padding-top:80px}
+body{margin:0;font:17px/1.6 'Segoe UI',Arial,sans-serif;background:var(--paper);color:var(--ink)}a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}
+header{height:62px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:21px;padding:0 3vw;position:sticky;top:0;z-index:5}
+header a{color:white;text-decoration:none;font-size:15px}header b{font-weight:600;letter-spacing:.03em}header .gold{color:#FCC77C;font-size:12px;letter-spacing:.14em}header div{flex:1}
+button{color:inherit;border:1px solid #79919a;background:transparent;border-radius:6px;font:inherit;cursor:pointer;padding:4px 12px;font-size:15px}
+#progress{height:3px;position:fixed;left:0;top:59px;background:#F8B361;z-index:8}
+.wrap{max-width:1530px;margin:auto;display:grid;grid-template-columns:280px 1fr}
+aside{position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto;background:var(--nav);padding:16px 14px 70px;border-right:1px solid var(--rule);scrollbar-width:thin}
+aside h3{margin:24px 12px 8px;color:#42607A;font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+aside a{display:block;color:#2a3350;font-size:15px;padding:7px 12px;line-height:1.32;text-decoration:none;border-radius:5px}
+aside a:hover{background:#dfe2f5}aside a.sel{background:#0B635B;color:white}
+main{min-width:0;padding:52px clamp(20px,5vw,85px) 95px}
+article{max-width:920px;margin:auto}article.story{max-width:720px;font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1.76}
+article p{margin:1em 0}article.story p:first-child,article.story p:last-child,article.story p:has(strong:first-child){font:16px/1.65 'Segoe UI',Arial,sans-serif}
+article.story p:first-child{margin:0 0 2.4em}
+h1,h2,h3{line-height:1.15;text-wrap:balance;color:var(--navy)}h1,h2{font-family:Georgia,serif}
+h1{font-size:clamp(35px,4vw,60px);font-weight:500;letter-spacing:-.03em;margin:12px 0 24px}
+h2{font-size:clamp(26px,2.4vw,36px);font-weight:500;letter-spacing:-.02em;margin:1.6em 0 .45em}
+h3{margin:1.5em 0 .5em;font-size:20px}
+.tag{font:700 13px/1.4 'Segoe UI',sans-serif;color:var(--teal);letter-spacing:.13em;text-transform:uppercase}
+.kicker{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}.kicker a{background:#085F58;color:white;padding:10px 20px;font-size:16px;border-radius:5px;text-decoration:none}.kicker a+a{background:#e7eaf7;color:#32396d}
+#readme .numbers+p{font:20px/1.5 Georgia,serif}#readme h2:first-of-type{margin-top:1em}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:10px 0 26px;padding:14px 0 18px;border-block:1px solid #C4D5DF}.numbers a{font:15px/1.34 'Segoe UI',sans-serif;color:#314f59;text-decoration:none;padding:0 12px}.numbers a+a{border-left:1px solid #C4D5DF;padding-left:22px}.numbers a:hover{color:#0F655E}.numbers b{display:block;color:#085F58;font:700 33px/1.28 Georgia,serif}.numbers a:first-child{padding-left:0}
+@media(max-width:600px){.numbers{gap:4px}.numbers a,.numbers a+a{padding:0 6px;font-size:13px;overflow-wrap:anywhere}.numbers b{font-size:27px}}
+.table-scroll{overflow:auto;margin:20px 0}table{border-collapse:collapse;font-size:16px;line-height:1.47;width:100%;min-width:550px}td,th{padding:13px 15px;border-bottom:1px solid #d5dfdd;vertical-align:top;text-align:left}th{background:#2d3458;color:white;font-weight:600}tr:nth-child(even){background:#f1f5f2}td{min-width:110px}
+img{max-width:100%;cursor:zoom-in;display:block;margin:20px auto;border:1px solid var(--rule);border-radius:8px}blockquote{border-left:3px solid #c76a38;padding-left:22px;margin:2em 0}hr{border:none;border-top:1px solid var(--rule);margin:2em 0}pre{background:#ecf0ee;padding:18px;overflow:auto}code{font-size:14px}a[download]::after{content:" ↓";font-size:.85em}
+#menu{display:none}dialog{border:none;width:97vw;max-width:97vw;height:94vh;border-radius:12px;padding:0;color:white;background:#fff}dialog::backdrop{background:#0b2338cc}dialog form{background:#173944;padding:10px;display:flex;justify-content:space-between;align-items:center}#viewer{overflow:auto;height:calc(100% - 55px)}#viewer img{max-height:calc(94vh - 84px);height:auto;margin:12px auto;border:none}#viewer img.full{max-height:none;max-width:none;width:max(1350px,130%);cursor:zoom-out}
+@media(max-width:900px){#menu{display:block}.wrap{display:block}aside{display:none;position:fixed;z-index:4;width:min(330px,90vw);box-shadow:0 0 60px #102d4638}aside.open{display:block}header .gold{display:none}main{padding-top:32px}article.story{font-size:19px}header{gap:12px}header a{font-size:14px}}
+@media(max-width:530px){header b{display:none}body{font-size:16px}.kicker a{padding:10px 12px}td,th{font-size:15px;padding:10px 12px}.tag{font-size:12px}}
+@media print{aside,header,#progress,dialog,.kicker{display:none}.wrap{display:block}main{padding:0}article.story{font-size:12pt}.table-scroll{overflow:visible}table{min-width:0}td,th{font-size:10pt;padding:4px;color:black;min-width:0}tr,img{break-inside:avoid}h2,h3{break-after:avoid}}
+#lab{background:#eff2f8;border:1px solid #c4d7e1;border-radius:12px;padding:24px;margin:25px 0}
+#lab h2{margin:.5em 0;font-size:30px}
+#lab .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+#lab label{font-size:14px;color:#294a60;font-weight:600}
+#lab select{display:block;width:100%;margin-top:5px;font:15px 'Segoe UI',sans-serif;color:#17364a;background:#fff;border:1px solid #a6bcc9;border-radius:5px;padding:10px 6px}
+#decision{background:#fffaf0;border-left:4px solid #b75c19;padding:14px 18px;font-size:16px;margin:18px 0}
+#decision.ok{background:#e2f5ee;border-left-color:#08725a}
+#lab .presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}#lab button{background:#fff;border-color:#95b5c5;padding:6px 12px}
+#lab small{color:#405f71;line-height:1.45;display:block}#lab button:hover{background:#2d3458;color:white}
+@media(max-width:550px){#lab{padding:16px}#lab h2{font-size:25px}}
+#lab .presets{margin:18px 0}
+#lab button[aria-pressed=true]{color:white;background:#2d3458;border-color:#2d3458}
+#lab .fields{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+#lab label{min-width:0}#lab small{margin-top:14px}
+#metrics{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;gap:8px}
+#metrics>div{background:white;border-radius:6px;display:grid;line-height:1.45;font-size:14px;padding:12px;color:#434964}
+#metrics b{font:600 clamp(21px,2.1vw,30px)/1.5 Georgia,serif;color:#2d3458}
+#metrics>div:nth-child(odd) b{color:#04665e}
+#rows>div{display:grid;grid-template-columns:1fr 2fr 1fr;border-bottom:1px solid #d5dbea;gap:8px;padding:7px 0;font-size:14px}
+#rows>div span:first-child{font-weight:600}#rows>div span:last-child{text-align:right}
+#lab summary{font-weight:600;font-size:15px;cursor:pointer}
+@media(max-width:1020px) and (min-width:901px),(max-width:740px){#metrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){#lab select{font-size:14px}#metrics>div{padding:9px;font-size:13px}#rows>div{grid-template-columns:1fr 1.7fr 1fr;font-size:13px}}
+@media(max-width:530px){header{gap:9px}header b,header>a:first-of-type{display:none}header a{font-size:13px}header button{font-size:14px;padding:4px 8px}main{padding-inline:16px}}
+@media(max-width:360px){header div{display:none}header{justify-content:space-between;gap:4px}.numbers b{font-size:22px}}
+</style></head><body>
+<header><button id="menu">Разделы</button><a href="#readme"><b>SLA и CSAT</b></a><span class="gold">ПОРТФОЛИО БИЗНЕС-АНАЛИТИКА</span><div></div><a href="#story-01-friday">История</a><a href="#results">Результаты</a><a href="#process-map">Схемы</a></header><div id="progress"></div>
+<div class="wrap"><aside id="side">{{SIDEBAR}}</aside><main>{{ARTICLES}}</main></div>
+<dialog id="modal"><form method="dialog"><button id="zoom" type="button">Масштаб ±</button><button>Закрыть ×</button></form><div id="viewer"><img alt="Просмотр схемы"></div></dialog>
+<template id="practice"><section id="lab" aria-label="Расчёт на вымышленных заявках">
+  <div class="tag">Учебные данные · 2030 · UTC</div>
+  <div class="presets" role="group" aria-label="Сценарий">
+    <button data-series="P">1. Последний день</button>
+    <button data-series="S">2. День сбоя</button>
+    <button data-series="H">3. Архив</button>
+  </div>
+  <div class="fields">
+    <label data-for="P">Период создания
+      <select id="period"><option value="old">SLA 12 июня, CSAT 12–13 июня</option><option value="standard">Оба отчёта за 12–13 июня</option></select>
+    </label>
+    <label data-for="P">Снимок за 14 июня
+      <select id="cut"><option value="early">12:00 · до новых событий</option><option value="late">15:00 · после новых событий</option></select>
+    </label>
+    <label data-for="S">Состав группы
+      <select id="team"><option value="first">Первая линия</option><option value="expert">Эксперты</option><option value="all">Обе группы</option></select>
+    </label>
+    <label data-for="S">Неделя 8–14 апреля
+      <select id="omit"><option value="no">Все дни</option><option value="yes">Исключить заявки за 11 апреля</option></select>
+    </label>
+    <label data-for="H">Первая линия · заявки за 1–4 июля
+      <select id="history"><option value="current">Сегодняшняя группа и события на 7 июля</option><option value="manual">Ручной отчёт на 5 июля</option><option value="standard">Полный архив на 5 июля</option></select>
+    </label>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    <div id="metrics"></div>
+    <div id="decision"></div>
+  </div>
+  <details id="audit" open><summary>Какие заявки вошли в расчёт</summary><div id="rows"></div></details>
+  <small>Два флага на обращение. В знаменатель CSAT входят только выставленные оценки. Сравните с <a href="#metric-contract">паспортом метрик</a>.</small>
+</section></template>
+<script>const assets={{ASSETS}};
+const $=q=>document.querySelector(q), modal=$('#modal'), zoomed=$('#viewer img'), side=$('#side');
+$('#demo-analysis h1').after($('#practice').content.cloneNode(true));
+const sample={{ROWS}};
+function calculate(sample,series,mode,late,team,exclude) {
+  const utc = (date,t='00') => '2030-'+date+'T'+t+':00:00';
+  const [start,end,day] = {P:['06-12','06-14','06-14'], S:['04-08','04-15','04-16'],
+    H:['07-01','07-05', mode==='current'?'07-07':'07-05']}[series];
+  const snapshot=utc(day,series==='P' && late?'15':'12');
+  const stop=utc(series==='P' && mode==='old'?'06-13':end);
+  const group=series==='H' && mode!=='current'?'archive_team':'current_team';
+  const result={n:0,missing:0,first_ok:0,follow_ok:0,clean:0,follow_events:0,ratings:0,
+    positive:0,fives:0,excluded_tickets:0,excluded_ratings:0,rows:[]};
+  for(const t of sample.tickets) {
+    if(t.created_at<utc(start)||t.created_at>=utc(end)||t.created_at>snapshot)continue;
+    if(team!=='all' && t[group]!==team)continue;
+    const counted=t.created_at<stop;
+    const score=t.rating && t.rated_at<=snapshot && !(series==='H' && mode==='manual' && t.in_manual==='0') ? Number(t.rating) : 0;
+    const row={id:t.ticket_id,date:t.created_at.slice(8,10)+'.'+t.created_at.slice(5,7),score:score||'—'};
+    result.rows.push(row);
+    if(series==='S' && exclude && t.created_at.startsWith('2030-04-11')) {
+      result.excluded_tickets+=Number(counted); result.excluded_ratings+=Number(score>0);
+      row.excluded=true; continue;
+    }
+    if(counted) {
+      result.n++;
+      const journal=sample.events.filter(e=>e.ticket_id===t.ticket_id && e.happened_at<=snapshot);
+      const first=Number(!journal.some(e=>e.kind==='first'));
+      const repeats=journal.filter(e=>e.kind==='follow').length, follow=Number(!repeats);
+      result.follow_events+=repeats;
+      if(t.audit_complete!=='1'){result.missing++;row.status='Нет журнала'}
+      else {
+        result.first_ok+=first; result.follow_ok+=follow; result.clean+=first*follow;
+        row.status=(first+follow)+'/2'+(!first && !follow?' · оба просрочены':!first?' · опоздал первый':!follow?' · опоздал следующий':'');
+      }
+    } else row.status='За границей SLA';
+    result.ratings+=Number(score>0); result.positive+=Number(score>=4); result.fives+=Number(score===5);
+  }
+  result.sla=result.missing?null:[result.first_ok+result.follow_ok,2*result.n];
+  result.csat=[result.positive,result.ratings];
+  return result;
+}
+let series='P';
+function updateLab(){
+  document.querySelectorAll('#lab [data-for]').forEach(x=>x.hidden=x.dataset.for!==series);
+  document.querySelectorAll('#lab [data-series]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.series===series)));
+  const mode=series==='P'?$('#period').value:series==='H'?$('#history').value:'standard';
+  const team=series==='S'?$('#team').value:'first';
+  const late=$('#cut').value==='late', exclude=$('#omit').value==='yes';
+  const r=calculate(sample,series,mode,late,team,exclude);
+  const box=$('#metrics'); box.replaceChildren();
+  for(const [label,pair] of [['SLA · флаги',r.sla],['Без просрочек',[r.clean,r.n]],['CSAT · 4 и 5',r.csat],['Только пятёрки',[r.fives,r.ratings]]]){
+    const cell=document.createElement('div'), t=document.createElement('span'), b=document.createElement('b'), p=document.createElement('span');
+    t.textContent=label;
+    if(pair && pair[1]){
+      b.textContent=(100*pair[0]/pair[1]).toFixed(1).replace('.',',')+'%';
+      p.textContent=pair[0]+' из '+pair[1];
+    } else {b.textContent='н/д';p.textContent=!pair?'Нет журнала':label.startsWith('CSAT')||label.startsWith('Только')?'Оценок нет':'Нет заявок'}
+    cell.append(t,b,p);box.append(cell);
+  }
+  let msg;
+  if(series==='P'){
+    msg=mode==='old'?'В SLA осталась одна заявка P01. Верните 13 июня в выборку SLA.':'P02 и P03 теперь в SLA. P04 создана в полночь 14 июня и не входит ни в один отчёт.';
+    msg+=late?' У P03 уже видны просрочка в 13:00 и четвёрка в 14:00.':' В полдень у P03 ещё нет оценки. Перенесите снимок на 15:00.';
+  } else if(series==='S'){
+    msg=team==='expert'?'Обе заявки экспертов остались без оценок. День сбоя на эту группу не влияет.':exclude?
+      'Убрали S07 и её пятёрку. SLA вырос, CSAT снизился. Три просрочки по S03 остались одним флагом, даже событие 11 апреля учтено.':
+      'У S07 просрочены оба ответа, но клиент поставил 5. Как изменятся показатели, если исключить заявки за день сбоя?';
+  } else {
+    msg={current:'H01 уже у экспертов, а по H02 видна поздняя просрочка. Посмотрите, что было на дату выпуска.',
+      manual:'H01 снова на первой линии. Событие по H02 ещё не произошло. В ручной таблице пропущена единица по H03.',
+      standard:'Сравните с ручным отчётом. На тот же момент в архиве есть единица по H03. Она меняет CSAT при прежнем SLA.'}[mode];
+  }
+  $('#decision').textContent=msg;
+  const rows=$('#rows');rows.replaceChildren();
+  for(const row of r.rows){
+    const tr=document.createElement('div');
+    for(const text of [row.id+' · '+row.date,row.excluded?'Исключена':row.status,row.excluded?'—':'Оценка '+row.score]){
+      const cell=document.createElement('span');cell.textContent=text;tr.append(cell);
+    }
+    rows.append(tr);
+  }
+}
+document.querySelectorAll('#lab select').forEach(el=>el.onchange=updateLab);
+document.querySelectorAll('#lab [data-series]').forEach(el=>el.onclick=()=>{series=el.dataset.series;updateLab()});
+updateLab();
+function show(n){zoomed.src=assets[n];zoomed.className='';modal.showModal();$('#viewer').scrollTo(0,0)}
+$('#zoom').onclick=zoomed.onclick=()=>zoomed.classList.toggle('full');
+document.querySelectorAll('[data-asset]').forEach(x=>{let key=x.dataset.asset;
+ if(x.tagName=='IMG'){x.src=assets[key];x.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(key)}}}
+ if(x.hasAttribute('download')){x.href=assets[key]}else{x.onclick=e=>{e.preventDefault();show(key)}}});
+function progress(){let m=document.documentElement.scrollHeight-innerHeight;$('#progress').style.width=(m?100*scrollY/m:0)+'%'}
+function route(){let anchor=decodeURIComponent(location.hash.slice(1))||'readme',page=anchor.split('~')[0];
+ if(document.getElementById(page)?.tagName!=='ARTICLE')page='readme';
+ document.querySelectorAll('article').forEach(el=>el.hidden=el.id!==page);
+ document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('sel',a.hash==='#'+page));
+ let here=document.getElementById(anchor);if(!here||page===anchor)scrollTo(0,0);else here.scrollIntoView();
+ document.title=$('article:not([hidden]) h1').textContent+' · SLA и CSAT';
+ side.classList.remove('open');let sel=$('aside .sel');if(sel)side.scrollTop=Math.max(0,sel.offsetTop-230);progress()}
+$('#menu').onclick=()=>side.classList.toggle('open');side.onclick=()=>side.classList.remove('open');
+window.addEventListener('hashchange',route);window.addEventListener('scroll',progress);window.addEventListener('resize',progress);
+window.addEventListener('load',()=>requestAnimationFrame(route));route();
+</script></body></html>
