@@ -2,7 +2,7 @@
 
 **Тендерный отдел и ИИ-агент · 2026**
 
-[Все кейсы](../../README.md) · [Сразу к результатам](results.md) · [Читать историю](story/01-checkbox.md) · [Практикум](demo/analysis.md)
+[Все кейсы](../../README.md) · **[Читать интерактивную книгу](https://iuriikim93-svg.github.io/business-analyst-portfolio/tender-workflow/)** · [Сразу к результатам](results.md) · [Читать историю](story/01-checkbox.md) · [Практикум](demo/analysis.md)
 
 **10 интервью с разбором работы** · **48 поручений в двух срезах пилота** · **38 готовых тестов для повторного прогона**
 
