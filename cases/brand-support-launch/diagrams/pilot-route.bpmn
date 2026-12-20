@@ -61,7 +61,7 @@
     </bpmn:endEvent>
     <bpmn:sequenceFlow id="F1" sourceRef="Start" targetRef="Channel" />
     <bpmn:sequenceFlow id="F2" sourceRef="Channel" targetRef="Widget" name="Сайт" />
-    <bpmn:sequenceFlow id="F3" sourceRef="Channel" targetRef="Messenger" />
+    <bpmn:sequenceFlow id="F3" sourceRef="Channel" targetRef="Messenger" name="Бот" />
     <bpmn:sequenceFlow id="F4" sourceRef="Widget" targetRef="Merge" />
     <bpmn:sequenceFlow id="F5" sourceRef="Messenger" targetRef="Merge" />
     <bpmn:sequenceFlow id="F6" sourceRef="Merge" targetRef="Register" />
@@ -146,6 +146,9 @@
         <di:waypoint x="260" y="128" />
         <di:waypoint x="260" y="181" />
         <di:waypoint x="290" y="181" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="223" y="108" width="31" height="17" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F4_di" bpmnElement="F4">
         <di:waypoint x="445" y="80" />

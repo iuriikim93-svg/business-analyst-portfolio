@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+skinparam ActivityBackgroundColor #EAF6FB
+skinparam ActivityBorderColor #2A6B90
+skinparam ActivityDiamondBackgroundColor #FFF1CF
+skinparam ActivityDiamondBorderColor #A76815
+title Состояния приёмки одного сценария
+hide empty description
+state "Нужны условия" as N
+state "Ожидание записано" as W
+state "Проведён тест" as T
+state "Видно расхождение" as D
+state "Принято для версии" as P
+state "Нужен новый прогон" as R
+[*] --> N
+N --> W : Уточнено правило
+W --> T : Выполнен сценарий
+T --> N : Не хватает фактов
+T --> D : Не совпало
+T --> P : Всё совпало
+D --> R : Внесена правка
+P --> R : Версия изменилась
+R --> W : Ожидание для новой версии
+P --> [*] : Протокол сохранён
+@enduml

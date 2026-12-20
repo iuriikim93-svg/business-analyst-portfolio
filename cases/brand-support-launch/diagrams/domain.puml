@@ -1,0 +1,65 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+skinparam ActivityBackgroundColor #EAF6FB
+skinparam ActivityBorderColor #2A6B90
+skinparam ActivityDiamondBackgroundColor #FFF1CF
+skinparam ActivityDiamondBorderColor #A76815
+title Модель проверки канала
+hide methods
+hide circle
+skinparam nodesep 42
+skinparam ranksep 46
+skinparam classBackgroundColor #EAF3FA
+skinparam classBorderColor #215471
+class "Бренд" as B {
+  условное имя
+}
+class "Точка входа" as W {
+  сайт или мессенджер
+}
+class "Линия" as L {
+  назначение
+}
+class "Версия правила" as V {
+  смена
+  ожидаемый получатель
+}
+class "Проверка" as T {
+  время
+  наблюдаемый итог
+}
+class "Диалог" as D {
+  фактический получатель
+  ответ клиенту
+}
+class "Инструкция" as I {
+  аудитория
+  модель и версия
+}
+B "1" -- "1..*" W
+B "1" -- "0..*" I
+W "1..*" -- "1" L
+L "1" -- "0..*" V
+W "1" -- "0..*" T
+V "0..1" -- "0..*" T
+T "1" -- "0..1" D
+D "0..*" -- "0..*" I
+@enduml

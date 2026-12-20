@@ -1,0 +1,226 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Кому пришло моё сообщение?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><style>
+*{box-sizing:border-box}html{--navy:#132B55;--teal:#175D83;--paper:#FDFDFB;--rule:#dedfd6;--ink:#1A3147;--nav:#EAF1F8;scroll-padding-top:80px}
+body{margin:0;font:17px/1.6 'Segoe UI',Arial,sans-serif;background:var(--paper);color:var(--ink)}a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}
+header{height:62px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:21px;padding:0 3vw;position:sticky;top:0;z-index:5}
+header a{color:white;text-decoration:none;font-size:15px}header b{font-weight:600;letter-spacing:.03em}header .gold{color:#FCC77C;font-size:12px;letter-spacing:.14em}header div{flex:1}
+button{color:inherit;border:1px solid #79919a;background:transparent;border-radius:6px;font:inherit;cursor:pointer;padding:4px 12px;font-size:15px}
+#progress{height:3px;position:fixed;left:0;top:59px;background:#EDB96D;z-index:8}
+.wrap{max-width:1530px;margin:auto;display:grid;grid-template-columns:280px 1fr}
+aside{position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto;background:var(--nav);padding:16px 14px 70px;border-right:1px solid var(--rule);scrollbar-width:thin}
+aside h3{margin:24px 12px 8px;color:#3C6380;font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+aside a{display:block;color:#203849;font-size:15px;padding:7px 12px;line-height:1.32;text-decoration:none;border-radius:5px}
+aside a:hover{background:#D8E6FC}aside a.sel{background:#1F4D8A;color:white}
+main{min-width:0;padding:52px clamp(20px,5vw,85px) 95px}
+article{max-width:920px;margin:auto}article.story{max-width:720px;font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1.76}
+article p{margin:1em 0}article.story p:first-child,article.story p:last-child,article.story p:has(strong:first-child){font:16px/1.65 'Segoe UI',Arial,sans-serif}
+article.story p:first-child{margin:0 0 2.4em}
+h1,h2,h3{line-height:1.15;text-wrap:balance;color:var(--navy)}h1,h2{font-family:Georgia,serif}
+h1{font-size:clamp(35px,4vw,60px);font-weight:500;letter-spacing:-.03em;margin:12px 0 24px}
+h2{font-size:clamp(26px,2.4vw,36px);font-weight:500;letter-spacing:-.02em;margin:1.6em 0 .45em}
+h3{margin:1.5em 0 .5em;font-size:20px}
+.tag{font:700 13px/1.4 'Segoe UI',sans-serif;color:var(--teal);letter-spacing:.13em;text-transform:uppercase}
+.kicker{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}.kicker a{background:#2454A0;color:white;padding:10px 20px;font-size:16px;border-radius:5px;text-decoration:none}.kicker a+a{background:#E0EAFB;color:#143A69}
+#readme .numbers+p{font:20px/1.5 Georgia,serif}#readme h2:first-of-type{margin-top:1em}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:10px 0 26px;padding:14px 0 18px;border-block:1px solid #C4D5DF}.numbers a{font:15px/1.34 'Segoe UI',sans-serif;color:#314f59;text-decoration:none;padding:0 12px}.numbers a+a{border-left:1px solid #C4D5DF;padding-left:22px}.numbers a:hover{color:#175D83}.numbers b{display:block;color:#2454A0;font:700 33px/1.28 Georgia,serif}.numbers a:first-child{padding-left:0}
+@media(max-width:600px){.numbers{gap:4px}.numbers a,.numbers a+a{padding:0 6px;font-size:13px;overflow-wrap:anywhere}.numbers b{font-size:27px}}
+.table-scroll{overflow:auto;margin:20px 0}table{border-collapse:collapse;font-size:16px;line-height:1.47;width:100%;min-width:550px}td,th{padding:13px 15px;border-bottom:1px solid #d5dfdd;vertical-align:top;text-align:left}th{background:#21416E;color:white;font-weight:600}tr:nth-child(even){background:#f1f5f2}td{min-width:110px}
+img{max-width:100%;cursor:zoom-in;display:block;margin:20px auto;border:1px solid var(--rule);border-radius:8px}blockquote{border-left:3px solid #c76a38;padding-left:22px;margin:2em 0}hr{border:none;border-top:1px solid var(--rule);margin:2em 0}pre{background:#ecf0ee;padding:18px;overflow:auto}code{font-size:14px}a[download]::after{content:" ↓";font-size:.85em}
+#menu{display:none}dialog{border:none;width:97vw;max-width:97vw;height:94vh;border-radius:12px;padding:0;color:white;background:#fff}dialog::backdrop{background:#0b2338cc}dialog form{background:#173944;padding:10px;display:flex;justify-content:space-between;align-items:center}#viewer{overflow:auto;height:calc(100% - 55px)}#viewer img{max-height:calc(94vh - 84px);height:auto;margin:12px auto;border:none}#viewer img.full{max-height:none;max-width:none;width:max(1350px,130%);cursor:zoom-out}
+@media(max-width:900px){#menu{display:block}.wrap{display:block}aside{display:none;position:fixed;z-index:4;width:min(330px,90vw);box-shadow:0 0 60px #102d4638}aside.open{display:block}header .gold{display:none}main{padding-top:32px}article.story{font-size:19px}header{gap:12px}header a{font-size:14px}}
+@media(max-width:530px){header b{display:none}body{font-size:16px}.kicker a{padding:10px 12px}td,th{font-size:15px;padding:10px 12px}.tag{font-size:12px}}
+@media print{aside,header,#progress,dialog,.kicker{display:none}.wrap{display:block}main{padding:0}article.story{font-size:12pt}.table-scroll{overflow:visible}table{min-width:0}td,th{font-size:10pt;padding:4px;color:black;min-width:0}tr,img{break-inside:avoid}h2,h3{break-after:avoid}}
+#lab{background:#EFF4FA;border:1px solid #C9D9E7;border-radius:12px;padding:24px;margin:25px 0}
+#lab h2{margin:.5em 0;font-size:30px}
+#lab .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+#lab label{font-size:14px;color:#294a60;font-weight:600}
+#lab select{display:block;width:100%;margin-top:5px;font:15px 'Segoe UI',sans-serif;color:#17364a;background:#fff;border:1px solid #a6bcc9;border-radius:5px;padding:10px 6px}
+#decision{background:#fffaf0;border-left:4px solid #b75c19;padding:14px 18px;font-size:16px;margin:18px 0}
+#decision.ok{background:#e2f5ee;border-left-color:#08725a}
+#lab .presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}#lab button{background:#fff;border-color:#95b5c5;padding:6px 12px}
+#lab small{color:#405f71;line-height:1.45;display:block}#lab button:hover{background:#21416E;color:white}
+@media(max-width:550px){#lab{padding:16px}#lab h2{font-size:25px}}
+#lab .presets{margin:18px 0}
+#lab button[aria-pressed=true]{color:white;background:#21416E;border-color:#21416E}
+#lab .fields{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+#lab label{min-width:0}#lab small{margin-top:14px}
+#labTotals{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;gap:8px}
+#labTotals>div{background:white;border-radius:6px;display:grid;line-height:1.45;font-size:14px;padding:12px;color:#434964}
+#labTotals b{font:600 clamp(21px,2.1vw,30px)/1.5 Georgia,serif;color:#21416E}
+#labTotals>div:nth-child(odd) b{color:#04665e}
+#strips{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+#strips>div{display:grid;text-align:center;padding:8px 3px;border-radius:6px;flex:1;min-width:69px;font-size:14px}
+#strips>div.good{background:#D8EFE8;color:#07584F}#strips>div.bad{background:#F8E3D8;color:#843B1A}#strips>div.pending{background:#DDE3EA;color:#434964}
+#strips>div{min-width:min(100%,152px);font-size:15px;line-height:1.55;padding:12px}
+#lab select:disabled{opacity:.55}
+#labTotals b{font-size:clamp(18px,1.52vw,24px)}
+@media(max-width:620px){#labTotals b{font-size:17px}#strips>div{font-size:14px;min-width:123px}.numbers b{font-size:23px}}
+@media(max-width:1020px) and (min-width:901px),(max-width:740px){#labTotals{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){#lab select{font-size:14px}#labTotals>div{padding:9px;font-size:13px}}
+@media(max-width:530px){header{gap:9px}header b,header>a:first-of-type{display:none}header a{font-size:13px}header button{font-size:14px;padding:4px 8px}main{padding-inline:16px}}
+@media(max-width:360px){header div{display:none}header{justify-content:space-between;gap:4px}.numbers b{font-size:22px}}
+#strips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}
+#strips>div{min-width:0;font-size:14px;align-content:center}
+#strips>div.pending{background:#FFF1CF;color:#74470B}
+#decision.pass{background:#E4F6F1;border-color:#0A715D}
+#decision.fail{background:#FBE9E3;border-color:#B34624}
+#decision.open{background:#FFFAF1;border-color:#C78821}
+@media(min-width:1051px){#strips:has(>div:nth-child(4)){grid-template-columns:repeat(4,1fr)}}
+@media(max-width:1050px) and (min-width:901px),(max-width:680px){#strips{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1060px),(min-width:700px) and (max-width:900px){#lab .fields:has(label[data-for="Q"]:not([hidden])),#lab .fields:has(label[data-for="S"]:not([hidden])),#lab .fields:has(label[data-for="K"]:not([hidden])){grid-template-columns:repeat(3,minmax(0,1fr))}}
+#lab label{display:flex;flex-direction:column;justify-content:space-between}
+#lab label[hidden]{display:none}
+</style></head><body>
+<header><button id="menu">Разделы</button><a href="#readme"><b>Новый бренд</b></a><span class="gold">ПОРТФОЛИО БИЗНЕС-АНАЛИТИКА</span><div></div><a href="#story-01-recipient">История</a><a href="#results">Результаты</a><a href="#process-map">Схемы</a></header><div id="progress"></div>
+<div class="wrap"><aside id="side">{{SIDEBAR}}</aside><main>{{ARTICLES}}</main></div>
+<dialog id="modal"><form method="dialog"><button id="zoom" type="button">Масштаб ±</button><button>Закрыть ×</button></form><div id="viewer"><img alt="Просмотр схемы"></div></dialog>
+<template id="practice"><section id="lab" aria-label="Учебная проверка канала">
+  <div class="tag">Учебные данные · без отправки</div>
+  <div class="presets" role="group" aria-label="Выберите проверку">
+    <button data-series="Q">1. Получатель</button>
+    <button data-series="S">2. Подмена</button>
+    <button data-series="K">3. Инструкция</button>
+    <button data-series="R">4. После правки</button>
+  </div>
+  <div class="fields">
+    <label data-for="Q">Кому должно прийти
+      <select id="expected"><option value="B">Группа Б</option><option value="A">Группа А</option><option value="">Не записано</option></select>
+    </label>
+    <label data-for="Q">Кому пришло
+      <select id="actual"><option value="A">Группа А</option><option value="B">Группа Б</option><option value="">Не проверяли</option></select>
+    </label>
+    <label data-for="Q">Публичная инструкция
+      <select id="articleAccess"><option value="">Не проверяли</option><option value="yes">Открылась</option><option value="no">Доступ закрыт</option></select>
+    </label>
+    <label data-for="S">Расписание
+      <select id="shiftPlan"><option value="main">Дежурит группа Б</option><option value="cover">Подмена группой А</option><option value="closed">Никого нет · нужна форма</option></select>
+    </label>
+    <label data-for="S">Фактический маршрут
+      <select id="where"><option value="A">Группа А</option><option value="B">Группа Б</option><option value="form">Форма обратной связи</option></select>
+    </label>
+    <label data-for="S"><span id="actionName">Ответ у клиента</span>
+      <select id="outcome"><option value="">Нет сведений</option><option value="yes">Подтверждён</option><option value="no">Нет</option></select>
+    </label>
+    <label data-for="K">Гостевой доступ
+      <select id="guest"><option value="no">Нужен внутренний вход</option><option value="yes">Документ открыт</option><option value="">Не проверяли</option></select>
+    </label>
+    <label data-for="K">Инструкция применима
+      <select id="model"><option value="N">Да, нужная модель</option><option value="other">Другая линейка</option><option value="">Не проверяли</option></select>
+    </label>
+    <label data-for="K">Если не помогло
+      <select id="help"><option value="yes">Есть переход к оператору</option><option value="no">Нет следующего шага</option><option value="">Не проверяли</option></select>
+    </label>
+    <label data-for="R">Что уже проверено
+      <select id="retake"><option value="old">До изменения · оба входа</option><option value="1">Изменили конфигурацию</option><option value="2">Повторили только бот</option><option value="3">Повторили оба входа</option></select>
+    </label>
+  </div>
+  <div aria-live="polite">
+    <div id="strips"></div>
+    <div id="labTotals"></div>
+    <div id="decision"></div>
+  </div>
+  <small id="tip"></small>
+</section></template>
+<script>const assets={{ASSETS}};
+const $=q=>document.querySelector(q), modal=$('#modal'), zoomed=$('#viewer img'), side=$('#side');
+$('#demo-analysis h1').after($('#practice').content.cloneNode(true));
+const sample={{ROWS}};
+function evaluate(points){
+  const rows=points.map(([label,desired,observed])=>({
+    label,desired,observed,
+    status: !desired||!observed?'open':desired===observed?'pass':'fail'
+  }));
+  const planned=rows.length,passed=rows.filter(x=>x.status==='pass').length;
+  const failed=rows.filter(x=>x.status==='fail').length,tested=passed+failed,unverified=planned-tested;
+  return {rows,planned,passed,failed,tested,unverified,status:failed?'fail':!planned||unverified?'open':'pass'};
+}
+function message(rule,actual,access){
+  return evaluate([['Вход','yes','yes'],['Линия','N','N'],['Получатель',rule,actual],['Инструкция','yes',access]]);
+}
+function shift(mode,fact,result){
+  const target={main:'B',cover:'A',closed:'form'}[mode];
+  return evaluate([['Маршрут',target,fact],[fact==='form'?'Запрос с ответственным':'Ответ клиенту','yes',result]]);
+}
+function materials(guest,brand,next){
+  return evaluate([['Гостевой доступ','yes',guest],['Модель','N',brand],['Помощь','yes',next]]);
+}
+function repeat(sample,version,cutoff){
+  const points=[],fields={delivery:'вход',line_name:'линия',recipient:'получатель',reply:'ответ'};
+  for(const plan of sample.rules.filter(x=>x.version===version)){
+    const row=sample.observations.filter(x=>x.version===version && x.channel===plan.channel && +x.step<=cutoff)
+      .sort((a,b)=>b.step-a.step)[0]||{};
+    const source=plan.channel==='bot'?'Бот':'Сайт';
+    for(const [k,name] of Object.entries(fields))points.push([source+' · '+name,plan[k],row[k]]);
+  }
+  return evaluate(points);
+}
+let series='Q';
+function updateLab(){
+  document.querySelectorAll('#lab [data-for]').forEach(x=>x.hidden=x.dataset.for!==series);
+  document.querySelectorAll('#lab [data-series]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.series===series)));
+  const strips=$('#strips'),box=$('#labTotals');
+  box.replaceChildren();strips.replaceChildren();
+  function node(parent,tag,value,cl=''){
+    const el=document.createElement(tag);el.className=cl;el.textContent=value;parent.append(el);return el;
+  }
+  function metric(label,value,desc){
+    const c=node(box,'div','');node(c,'span',label);node(c,'b',value);node(c,'span',desc);
+  }
+  let r,tip;
+  if(series==='Q'){
+    r=message($('#expected').value,$('#actual').value,$('#articleAccess').value);
+    tip='Сообщение принято в линии Н. Уберите ожидаемого получателя. Без правила оценить назначение нельзя, даже если фактический адресат известен.';
+  }else if(series==='S'){
+    const fact=$('#where').value;
+    $('#actionName').textContent=fact==='form'?'Запрос с ответственным':'Ответ у клиента';
+    r=shift($('#shiftPlan').value,fact,$('#outcome').value);
+    tip='В обычную смену дежурит Б, на подмене А. Вне смены должна работать форма. Появление формы ещё не доказывает регистрацию запроса.';
+  }else if(series==='K'){
+    r=materials($('#guest').value,$('#model').value,$('#help').value);
+    tip='Клиенту нужен гостевой доступ, инструкция к его модели и путь к специалисту. Здесь проверяем доступность помощи, а не устранение неисправности.';
+  }else{
+    const phase=$('#retake').value;
+    r=repeat(sample,phase==='old'?'v1':'v2',phase==='old'?1:Number(phase));
+    tip='Первые четыре проверки относятся к боту, следующие четыре — к сайту. Результаты старой настройки остаются в истории и не засчитываются новой версии.';
+  }
+  const labels={open:'Нет данных',pass:'Пройдено',fail:'Расхождение'};
+  for(const x of r.rows){
+    const el=node(strips,'div','',({pass:'good',fail:'bad',open:'pending'})[x.status]);
+    node(el,'b',x.label);node(el,'span',labels[x.status]);
+  }
+  metric('Совпало',r.tested?r.passed+' / '+r.tested:'н/д','из проверенных');
+  metric('Проверено',r.tested+' / '+r.planned,'из плана');
+  metric('Расхождения',r.failed,'подтверждено');
+  metric('Нет данных',r.unverified,'открыто');
+  const gaps=r.rows.filter(x=>x.status==='fail').map(x=>x.label.toLowerCase());
+  const msg={fail:'Есть расхождение. Повторить проверку — «'+gaps.join('», «')+'».',
+    open:r.tested?'Недостаточно данных. Пройденные шаги не закрывают остальные проверки.':'Нужен новый прогон. Изменение настройки не подтверждает результат.',
+    pass:'Сценарий пройден. Все ожидаемые значения совпали для выбранных условий.'};
+  $('#decision').className=r.status;
+  $('#decision').textContent=msg[r.status];$('#tip').textContent=tip;
+}
+document.querySelectorAll('#lab select').forEach(el=>el.onchange=()=>{
+  if(el.id==='where')$('#outcome').value='';
+  updateLab();
+});
+document.querySelectorAll('#lab [data-series]').forEach(el=>el.onclick=()=>{
+  series=el.dataset.series;updateLab();
+});
+updateLab();
+function show(n){zoomed.src=assets[n];zoomed.className='';modal.showModal();$('#viewer').scrollTo(0,0)}
+$('#zoom').onclick=zoomed.onclick=()=>zoomed.classList.toggle('full');
+document.querySelectorAll('[data-asset]').forEach(x=>{let key=x.dataset.asset;
+ if(x.tagName=='IMG'){x.src=assets[key];x.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(key)}}}
+ if(x.hasAttribute('download')){x.href=assets[key]}else{x.onclick=e=>{e.preventDefault();show(key)}}});
+function progress(){let m=document.documentElement.scrollHeight-innerHeight;$('#progress').style.width=(m?100*scrollY/m:0)+'%'}
+function route(){let anchor=decodeURIComponent(location.hash.slice(1))||'readme',page=anchor.split('~')[0];
+ if(document.getElementById(page)?.tagName!=='ARTICLE')page='readme';
+ document.querySelectorAll('article').forEach(el=>el.hidden=el.id!==page);
+ document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('sel',a.hash==='#'+page));
+ let here=document.getElementById(anchor);if(!here||page===anchor)scrollTo(0,0);else here.scrollIntoView();
+ document.title=$('article:not([hidden]) h1').textContent+' · Новый бренд';
+ side.classList.remove('open');let sel=$('aside .sel');if(sel)side.scrollTop=Math.max(0,sel.offsetTop-230);progress()}
+$('#menu').onclick=()=>side.classList.toggle('open');side.onclick=()=>side.classList.remove('open');
+window.addEventListener('hashchange',route);window.addEventListener('scroll',progress);window.addEventListener('resize',progress);
+window.addEventListener('load',()=>requestAnimationFrame(route));route();
+</script></body></html>

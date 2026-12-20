@@ -1,0 +1,5 @@
+version,channel,delivery,line_name,recipient,reply
+v1,bot,yes,N,B,yes
+v1,site,yes,N,B,yes
+v2,bot,yes,N,B,yes
+v2,site,yes,N,B,yes
