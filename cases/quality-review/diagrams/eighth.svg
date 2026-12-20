@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="400" viewBox="0 0 1080 400" role="img" aria-labelledby="n d" font-family="Arial, sans-serif">
+<title id="n">Восьмая карточка · учебный пример</title><desc id="d">У семи карточек по пять баллов. Восьмая получила три. Диапазон сводной не включает восьмую строку.</desc>
+<rect width="1080" height="400" rx="14" fill="#F8F5F0"/>
+<path d="M0 66V14Q0 0 14 0H1066Q1080 0 1080 14V66Z" fill="#382442"/>
+<text x="30" y="43" fill="#FFFFFF" font-size="26" font-weight="700">Восьмая карточка · учебный пример</text>
+<text x="28" y="111" font-size="21" font-weight="700" fill="#5B375C" text-anchor="start">Подробный лист</text>
+<text x="28" y="230" font-size="21" font-weight="700" fill="#5B375C" text-anchor="start">Сводная на семь строк</text>
+<rect x="30" y="130" width="94" height="58" rx="6" fill="#E1EEEB"/>
+<text x="77" y="165" font-size="21" font-weight="700" fill="#096B61" text-anchor="middle">5 / 6</text>
+<rect x="30" y="250" width="94" height="58" rx="6" fill="#E1EEEB"/>
+<text x="77" y="285" font-size="21" font-weight="700" fill="#096B61" text-anchor="middle">5 / 6</text>
+<rect x="138" y="130" width="94" height="58" rx="6" fill="#E1EEEB"/>
+<text x="185" y="165" font-size="21" font-weight="700" fill="#096B61" text-anchor="middle">5 / 6</text>
+<rect x="138" y="250" width="94" height="58" rx="6" fill="#E1EEEB"/>
+<text x="185" y="285" font-size="21" font-weight="700" fill="#096B61" text-anchor="middle">5 / 6</text>
+<rect x="246" y="130" width="94" height="58" rx="6" fill="#E1EEEB"/>
+<text x="293" y="165" font-size="21" font-weight="700" fill="#096B61" text-anchor="middle">5 / 6</text>
+<rect x="246" y="250" width="94" height="58" rx="6" fill="#E1EEEB"/>
+<text x="293" y="285" font-size="21" font-weight="700" fill="#096B61" text-anchor="middle">5 / 6</text>
+<rect x="354" y="130" width="94" height="58" rx="6" fill="#E1EEEB"/>
+<text x="401" y="165" font-size="21" font-weight="700" fill="#096B61" text-anchor="middle">5 / 6</text>
+<rect x="354" y="250" width="94" height="58" rx="6" fill="#E1EEEB"/>
+<text x="401" y="285" font-size="21" font-weight="700" fill="#096B61" text-anchor="middle">5 / 6</text>
+<rect x="462" y="130" width="94" height="58" rx="6" fill="#E1EEEB"/>
+<text x="509" y="165" font-size="21" font-weight="700" fill="#096B61" text-anchor="middle">5 / 6</text>
+<rect x="462" y="250" width="94" height="58" rx="6" fill="#E1EEEB"/>
+<text x="509" y="285" font-size="21" font-weight="700" fill="#096B61" text-anchor="middle">5 / 6</text>
+<rect x="570" y="130" width="94" height="58" rx="6" fill="#E1EEEB"/>
+<text x="617" y="165" font-size="21" font-weight="700" fill="#096B61" text-anchor="middle">5 / 6</text>
+<rect x="570" y="250" width="94" height="58" rx="6" fill="#E1EEEB"/>
+<text x="617" y="285" font-size="21" font-weight="700" fill="#096B61" text-anchor="middle">5 / 6</text>
+<rect x="678" y="130" width="94" height="58" rx="6" fill="#E1EEEB"/>
+<text x="725" y="165" font-size="21" font-weight="700" fill="#096B61" text-anchor="middle">5 / 6</text>
+<rect x="678" y="250" width="94" height="58" rx="6" fill="#E1EEEB"/>
+<text x="725" y="285" font-size="21" font-weight="700" fill="#096B61" text-anchor="middle">5 / 6</text>
+<rect x="786" y="130" width="94" height="58" rx="6" fill="#E1EEEB"/>
+<text x="833" y="165" font-size="21" font-weight="700" fill="#096B61" text-anchor="middle">3 / 6</text>
+<rect x="786" y="250" width="94" height="58" rx="6" fill="#F2DAD0"/>
+<text x="833" y="285" font-size="21" font-weight="700" fill="#A74322" text-anchor="middle">—</text>
+<text x="1040" y="165" font-size="24" font-weight="700" fill="#096B61" text-anchor="end">38 / 48</text>
+<text x="1040" y="285" font-size="24" font-weight="700" fill="#A74322" text-anchor="end">35 / 42</text>
+<text x="30" y="365" font-size="21" font-weight="700" fill="#5B375C" text-anchor="start">По карточкам — 79,2%. В сообщении — 83,3%. Последний разбор не вошёл в итог.</text>
+
+</svg>

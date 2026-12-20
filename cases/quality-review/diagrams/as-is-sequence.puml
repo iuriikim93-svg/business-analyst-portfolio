@@ -1,0 +1,49 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+skinparam ActivityBackgroundColor #EAF6FB
+skinparam ActivityBorderColor #2A6B90
+skinparam ActivityDiamondBackgroundColor #FFF1CF
+skinparam ActivityDiamondBorderColor #A76815
+title Как результат доходил до инженера
+actor "Владелец" as V
+participant "Сервис-деск" as D
+actor "Проверяющий" as Q
+database "Таблица" as T
+actor "Инженер" as E
+V -> D : Запросить закрытые обращения
+D --> V : Выгрузка
+V -> Q : Список на месяц
+loop Для каждого обращения
+ Q -> D : Открыть текст и запись
+ alt Материал непригоден
+  Q -> V : Запросить замену
+  V --> Q : Другая заявка
+ end
+ Q -> T : Внести баллы и комментарии
+end
+Q -> T : Получить итог
+T --> Q : Значение из сводной
+note over T : Часть строк могла\nне попасть в формулу
+Q -> E : Вручную передать итог и ссылку
+opt Инженер не согласен
+ E -> Q : Комментарий в задаче
+end
+@enduml

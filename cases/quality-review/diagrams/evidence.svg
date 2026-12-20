@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="450" viewBox="0 0 1080 450" role="img" aria-labelledby="n d" font-family="Arial, sans-serif">
+<title id="n">Три месяца контроля качества · июнь–август 2026</title><desc id="d">Сравнение 32 из 35 отчётов с обратной связью. В 12 парах есть расхождение.</desc>
+<rect width="1080" height="450" rx="14" fill="#F8F5F0"/>
+<path d="M0 66V14Q0 0 14 0H1066Q1080 0 1080 14V66Z" fill="#382442"/>
+<text x="30" y="43" fill="#FFFFFF" font-size="26" font-weight="700">Три месяца контроля качества · июнь–август 2026</text>
+<rect x="29" y="95" width="320" height="138" rx="6" fill="#FFFFFF"/>
+<text x="50" y="152" font-size="46" font-weight="700" fill="#096B61" text-anchor="start">35</text>
+<text x="51" y="184" font-size="22" font-weight="700" fill="#5B375C" text-anchor="start">отчётов</text>
+<text x="51" y="212" font-size="17" font-weight="500" fill="#372D42" text-anchor="start">Одна копия исключена</text>
+<rect x="379" y="95" width="320" height="138" rx="6" fill="#FFFFFF"/>
+<text x="400" y="152" font-size="46" font-weight="700" fill="#096B61" text-anchor="start">32</text>
+<text x="401" y="184" font-size="22" font-weight="700" fill="#5B375C" text-anchor="start">пары для сверки</text>
+<text x="401" y="212" font-size="17" font-weight="500" fill="#372D42" text-anchor="start">Есть текст для сравнения</text>
+<rect x="729" y="95" width="320" height="138" rx="6" fill="#FFFFFF"/>
+<text x="750" y="152" font-size="46" font-weight="700" fill="#A74322" text-anchor="start">12</text>
+<text x="751" y="184" font-size="22" font-weight="700" fill="#5B375C" text-anchor="start">расхождений</text>
+<text x="751" y="212" font-size="17" font-weight="500" fill="#372D42" text-anchor="start">Итог отличается от текста</text>
+<text x="30" y="278" font-size="22" font-weight="700" fill="#5B375C" text-anchor="start">Что удалось установить в 12 случаях</text>
+<rect x="30" y="296" width="251" height="50" rx="6" fill="#096B61"/>
+<text x="155.5" y="329" font-size="22" font-weight="700" fill="white" text-anchor="middle">3</text>
+<rect x="285" y="296" width="81" height="50" rx="6" fill="#5B375C"/>
+<text x="325.5" y="329" font-size="22" font-weight="700" fill="white" text-anchor="middle">1</text>
+<rect x="370" y="296" width="676" height="50" rx="6" fill="#E6DFD6"/>
+<text x="708" y="329" font-size="22" font-weight="700" fill="#5B375C" text-anchor="middle">8</text>
+<text x="30" y="385" font-size="19" font-weight="700" fill="#096B61" text-anchor="start">3  ·  В сводной семь строк вместо восьми</text>
+<text x="30" y="417" font-size="19" font-weight="700" fill="#5B375C" text-anchor="start">1  ·  Балл и процент несовместимы</text>
+<text x="590" y="385" font-size="19" font-weight="500" fill="#372D42" text-anchor="start">8  ·  Причина остаётся открытой</text>
+<text x="590" y="417" font-size="17" font-weight="500" fill="#372D42" text-anchor="start">Сохранены разные версии итогов</text>
+
+</svg>
