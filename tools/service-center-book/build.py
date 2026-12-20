@@ -88,10 +88,11 @@ def destination(page, href, assets):
 
 
 def cover(article):
-    article.find("h1").addnext(html.fragment_fromstring(
+    subtitle, navigation, summary = article.xpath("./p")[:3]
+    subtitle.set("class", "subtitle")
+    subtitle.addnext(html.fragment_fromstring(
         '<div class="kicker"><a href="#story-01-keys">Читать историю →</a>'
         '<a href="#results">Сразу к результатам</a></div>'))
-    navigation, summary = article.xpath("./p")[:2]
     article.remove(navigation)
     numbers = html.Element("section", {"class": "numbers"})
     targets = ("#incentives", "#results~ремонтная-база-знаний", "#partner-network")
@@ -110,7 +111,6 @@ def render(page, assets):
     source = page.read_text(encoding="utf-8")
     if key == "readme":
         source = source.replace("[Все кейсы](../../README.md) · ", "")
-        source = source.replace("**Реорганизация сервиса производителя полевого оборудования · 2021–2024**", "")
     body = markdown.markdown(source, extensions=["tables", "fenced_code"])
     article = html.fragment_fromstring(body, create_parent="article")
     article.set("id", key)
@@ -153,7 +153,7 @@ def render(page, assets):
         group += f"   /   Часть {STORY.index(key) + 1} из {len(STORY)}"
     if key == "readme":
         cover(article)
-        group = "Сервисный центр   /   2021–2024"
+        group = "Бизнес-анализ   /   Клиентский сервис"
     tag = html.Element("div", {"class": "tag"})
     tag.text = group
     heading.addprevious(tag)

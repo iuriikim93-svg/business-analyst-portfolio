@@ -13,7 +13,7 @@
         <bpmn:flowNodeRef>Dispatch</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Return</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="Workshop" name="Мастерская">
+      <bpmn:lane id="Workshop" name="Инженер СЦ">
         <bpmn:flowNodeRef>Diagnose</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Repair</bpmn:flowNodeRef>
       </bpmn:lane>

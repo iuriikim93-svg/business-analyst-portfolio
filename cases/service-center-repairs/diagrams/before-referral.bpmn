@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions" targetNamespace="urn:case:service:before-referral">
-  <bpmn:process id="Process" name="Как оборудование попадало в мастерскую" isExecutable="false">
+  <bpmn:process id="Process" name="Как оборудование попадало в сервисный центр" isExecutable="false">
     <bpmn:laneSet id="LaneSet">
       <bpmn:lane id="Lane0" name="Поддержка">
         <bpmn:flowNodeRef>N_a</bpmn:flowNodeRef>
@@ -21,7 +21,7 @@
     <bpmn:startEvent id="N_a" name="Запрос в ТП">
       <bpmn:outgoing>Flow0</bpmn:outgoing>
     </bpmn:startEvent>
-    <bpmn:task id="N_b" name="Направить клиента в мастерскую">
+    <bpmn:task id="N_b" name="Направить клиента в сервисный центр">
       <bpmn:incoming>Flow0</bpmn:incoming>
       <bpmn:outgoing>Flow1</bpmn:outgoing>
     </bpmn:task>
