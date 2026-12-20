@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="610" viewBox="0 0 1140 610" role="img" aria-labelledby="n d" font-family="Arial, sans-serif"><title id="n">Что агент может подготовить и кто принимает решение</title><desc id="d">Поручение, справочники и рабочие документы ведут к четырём функциям. Доступ на запись и внешние действия разделены.</desc>
+<rect x="0" y="0" width="1140" height="610" rx="14" fill="#F2F7F9" stroke="none"/>
+<rect x="0" y="0" width="1140" height="64" rx="12" fill="#162F48" stroke="none"/>
+<rect x="0" y="53" width="1140" height="11" rx="0" fill="#162F48" stroke="none"/>
+<text x="25" y="41" font-size="25" fill="white" font-weight="700" text-anchor="start">Что агент может подготовить и кто принимает решение</text>
+<text x="1108" y="40" font-size="16" fill="#95EADD" font-weight="700" text-anchor="end">ЦЕЛЕВАЯ МОДЕЛЬ</text>
+<text x="30" y="104" font-size="16" fill="#475F73" font-weight="700" text-anchor="start">01   КОНТЕКСТ</text>
+<text x="397" y="104" font-size="16" fill="#475F73" font-weight="700" text-anchor="start">02   ФУНКЦИЯ</text>
+<text x="783" y="104" font-size="16" fill="#475F73" font-weight="700" text-anchor="start">03   ЧТО ВИДИТ ЧЕЛОВЕК</text>
+<rect x="24" y="121" width="321" height="80" rx="8" fill="#FFF" stroke="#BED4D9"/>
+<text x="41" y="153" font-size="19" fill="#162F48" font-weight="700" text-anchor="start">Карточка и приложения</text>
+<text x="41" y="180" font-size="16" fill="#475F73" font-weight="500" text-anchor="start">Заголовок, регион, срок</text>
+<path d="M352 161h18v-6l9 7-9 7v-6h-18Z" fill="#086F67"/>
+<rect x="386" y="121" width="342" height="80" rx="8" fill="#D8EFED" stroke="#BED4D9"/>
+<text x="403" y="153" font-size="19" fill="#162F48" font-weight="700" text-anchor="start">Первичный отбор</text>
+<text x="403" y="180" font-size="16" fill="#086F67" font-weight="500" text-anchor="start">Проверка на истории</text>
+<path d="M735 161h18v-6l9 7-9 7v-6h-18Z" fill="#086F67"/>
+<rect x="769" y="121" width="347" height="80" rx="8" fill="#FFF" stroke="#BED4D9"/>
+<text x="786" y="153" font-size="19" fill="#162F48" font-weight="700" text-anchor="start">Подсказка с причиной</text>
+<text x="786" y="180" font-size="16" fill="#475F73" font-weight="500" text-anchor="start">Специалист решает, что читать</text>
+<rect x="24" y="215" width="321" height="80" rx="8" fill="#FFF" stroke="#BED4D9"/>
+<text x="41" y="247" font-size="19" fill="#162F48" font-weight="700" text-anchor="start">Действующая редакция</text>
+<text x="41" y="274" font-size="16" fill="#475F73" font-weight="500" text-anchor="start">Форма, инструкция, данные</text>
+<path d="M352 255h18v-6l9 7-9 7v-6h-18Z" fill="#086F67"/>
+<rect x="386" y="215" width="342" height="80" rx="8" fill="#D8EFED" stroke="#BED4D9"/>
+<text x="403" y="247" font-size="19" fill="#162F48" font-weight="700" text-anchor="start">Документы и формы</text>
+<text x="403" y="274" font-size="16" fill="#086F67" font-weight="500" text-anchor="start">Полевой пилот</text>
+<path d="M735 255h18v-6l9 7-9 7v-6h-18Z" fill="#086F67"/>
+<rect x="769" y="215" width="347" height="80" rx="8" fill="#FFF" stroke="#BED4D9"/>
+<text x="786" y="247" font-size="19" fill="#162F48" font-weight="700" text-anchor="start">Пакет с пробелами</text>
+<text x="786" y="274" font-size="16" fill="#475F73" font-weight="500" text-anchor="start">Специалист проверяет состав</text>
+<rect x="24" y="309" width="321" height="80" rx="8" fill="#FFF" stroke="#BED4D9"/>
+<text x="41" y="341" font-size="19" fill="#162F48" font-weight="700" text-anchor="start">Техническое требование</text>
+<text x="41" y="368" font-size="16" fill="#475F73" font-weight="500" text-anchor="start">Единицы, диапазон, паспорт</text>
+<path d="M352 349h18v-6l9 7-9 7v-6h-18Z" fill="#086F67"/>
+<rect x="386" y="309" width="342" height="80" rx="8" fill="#D8EFED" stroke="#BED4D9"/>
+<text x="403" y="341" font-size="19" fill="#162F48" font-weight="700" text-anchor="start">Сверка характеристик</text>
+<text x="403" y="368" font-size="16" fill="#086F67" font-weight="500" text-anchor="start">Полевой пилот</text>
+<path d="M735 349h18v-6l9 7-9 7v-6h-18Z" fill="#086F67"/>
+<rect x="769" y="309" width="347" height="80" rx="8" fill="#FFF" stroke="#BED4D9"/>
+<text x="786" y="341" font-size="19" fill="#162F48" font-weight="700" text-anchor="start">Сравнение по пунктам</text>
+<text x="786" y="368" font-size="16" fill="#475F73" font-weight="500" text-anchor="start">Эксперт подтверждает выбор</text>
+<rect x="24" y="403" width="321" height="80" rx="8" fill="#FFF" stroke="#BED4D9"/>
+<text x="41" y="435" font-size="19" fill="#162F48" font-weight="700" text-anchor="start">Задача и подтверждение</text>
+<text x="41" y="462" font-size="16" fill="#475F73" font-weight="500" text-anchor="start">Событие, дата, источник</text>
+<path d="M352 443h18v-6l9 7-9 7v-6h-18Z" fill="#086F67"/>
+<rect x="386" y="403" width="342" height="80" rx="8" fill="#D8EFED" stroke="#BED4D9"/>
+<text x="403" y="435" font-size="19" fill="#162F48" font-weight="700" text-anchor="start">Реестр и отчёт</text>
+<text x="403" y="462" font-size="16" fill="#086F67" font-weight="500" text-anchor="start">Проект интеграции</text>
+<path d="M735 443h18v-6l9 7-9 7v-6h-18Z" fill="#086F67"/>
+<rect x="769" y="403" width="347" height="80" rx="8" fill="#FFF" stroke="#BED4D9"/>
+<text x="786" y="435" font-size="19" fill="#162F48" font-weight="700" text-anchor="start">Кандидат в запись</text>
+<text x="786" y="462" font-size="16" fill="#475F73" font-weight="500" text-anchor="start">Ответственный проверяет факт</text>
+<rect x="24" y="505" width="1092" height="82" rx="9" fill="#FAE9D7" stroke="none"/>
+<text x="44" y="537" font-size="19" fill="#9A490C" font-weight="700" text-anchor="start">Решения с последствиями</text>
+<text x="44" y="565" font-size="18" fill="#162F48" font-weight="400" text-anchor="start">Участие, цена, внешняя отправка и подпись остаются за уполномоченными сотрудниками.</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="532" viewBox="0 0 1140 532" role="img" aria-labelledby="n d" font-family="Arial, sans-serif"><title id="n">Очередь поручений   /   один рабочий день</title><desc id="d">Учебный пример. В работе четыре поручения, два из них заблокированы. Входящая очередь в WIP не входит.</desc>
+<rect x="0" y="0" width="1140" height="532" rx="14" fill="#F2F7F9" stroke="none"/>
+<rect x="0" y="0" width="1140" height="64" rx="12" fill="#162F48" stroke="none"/>
+<rect x="0" y="53" width="1140" height="11" rx="0" fill="#162F48" stroke="none"/>
+<text x="25" y="41" font-size="25" fill="white" font-weight="700" text-anchor="start">Очередь поручений   /   один рабочий день</text>
+<text x="1112" y="40" font-size="16" fill="#95EADD" font-weight="700" text-anchor="end">KANBAN</text>
+<rect x="15" y="87" width="214" height="363" rx="10" fill="#DFEAF0" stroke="none"/>
+<text x="27" y="115" font-size="17" fill="#162F48" font-weight="700" text-anchor="start">Входящие</text>
+<text x="27" y="138" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">2 в очереди</text>
+<rect x="23" y="156" width="198" height="87" rx="6" fill="#FFF" stroke="none"/>
+<rect x="23" y="168" width="4" height="62" rx="2" fill="#205374" stroke="none"/>
+<text x="35" y="179" font-size="14" fill="#205374" font-weight="700" text-anchor="start">Q07</text>
+<text x="35" y="203" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Форма заказчика</text>
+<text x="35" y="225" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">Срок завтра</text>
+<rect x="23" y="252" width="198" height="87" rx="6" fill="#FFF" stroke="none"/>
+<rect x="23" y="264" width="4" height="62" rx="2" fill="#205374" stroke="none"/>
+<text x="35" y="275" font-size="14" fill="#205374" font-weight="700" text-anchor="start">Q08</text>
+<text x="35" y="299" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Проверка модели</text>
+<text x="35" y="321" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">Срок через 3 дня</text>
+<rect x="238" y="87" width="214" height="363" rx="10" fill="#DFEAF0" stroke="none"/>
+<text x="250" y="115" font-size="17" fill="#162F48" font-weight="700" text-anchor="start">Разбор</text>
+<text x="250" y="138" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">1 из 2</text>
+<rect x="246" y="156" width="198" height="87" rx="6" fill="#FFF" stroke="none"/>
+<rect x="246" y="168" width="4" height="62" rx="2" fill="#205374" stroke="none"/>
+<text x="258" y="179" font-size="14" fill="#205374" font-weight="700" text-anchor="start">Q04</text>
+<text x="258" y="203" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Состав пакета</text>
+<text x="258" y="225" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">Изучаем условия</text>
+<rect x="461" y="87" width="214" height="363" rx="10" fill="#DFEAF0" stroke="none"/>
+<text x="473" y="115" font-size="17" fill="#162F48" font-weight="700" text-anchor="start">Черновик</text>
+<text x="473" y="138" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">2 из 2</text>
+<rect x="469" y="156" width="198" height="87" rx="6" fill="#FFF" stroke="none"/>
+<rect x="469" y="168" width="4" height="62" rx="2" fill="#9D4A0C" stroke="none"/>
+<text x="481" y="179" font-size="14" fill="#9D4A0C" font-weight="700" text-anchor="start">Q03</text>
+<text x="481" y="203" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Нет паспорта</text>
+<text x="481" y="225" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">Ждём эксперта</text>
+<rect x="469" y="252" width="198" height="87" rx="6" fill="#FFF" stroke="none"/>
+<rect x="469" y="264" width="4" height="62" rx="2" fill="#9D4A0C" stroke="none"/>
+<text x="481" y="275" font-size="14" fill="#9D4A0C" font-weight="700" text-anchor="start">Q05</text>
+<text x="481" y="299" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Две редакции</text>
+<text x="481" y="321" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">Ждём уточнения</text>
+<rect x="684" y="87" width="214" height="363" rx="10" fill="#DFEAF0" stroke="none"/>
+<text x="696" y="115" font-size="17" fill="#162F48" font-weight="700" text-anchor="start">Проверка</text>
+<text x="696" y="138" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">1 из 1</text>
+<rect x="692" y="156" width="198" height="87" rx="6" fill="#FFF" stroke="none"/>
+<rect x="692" y="168" width="4" height="62" rx="2" fill="#205374" stroke="none"/>
+<text x="704" y="179" font-size="14" fill="#205374" font-weight="700" text-anchor="start">Q06</text>
+<text x="704" y="203" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Новая редакция</text>
+<text x="704" y="225" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">Нужна приёмка</text>
+<rect x="907" y="87" width="214" height="363" rx="10" fill="#DFEAF0" stroke="none"/>
+<text x="919" y="115" font-size="17" fill="#162F48" font-weight="700" text-anchor="start">Принято</text>
+<text x="919" y="138" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">2 за день</text>
+<rect x="915" y="156" width="198" height="87" rx="6" fill="#FFF" stroke="none"/>
+<rect x="915" y="168" width="4" height="62" rx="2" fill="#086F67" stroke="none"/>
+<text x="927" y="179" font-size="14" fill="#086F67" font-weight="700" text-anchor="start">Q01</text>
+<text x="927" y="203" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Сверка таблицы</text>
+<text x="927" y="225" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">Согласовано</text>
+<rect x="915" y="252" width="198" height="87" rx="6" fill="#FFF" stroke="none"/>
+<rect x="915" y="264" width="4" height="62" rx="2" fill="#086F67" stroke="none"/>
+<text x="927" y="275" font-size="14" fill="#086F67" font-weight="700" text-anchor="start">Q02</text>
+<text x="927" y="299" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Список вложений</text>
+<text x="927" y="321" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">Согласовано</text>
+<text x="24" y="486" font-size="17" fill="#162F48" font-weight="600" text-anchor="start">Учебный пример. В работе четыре поручения, два из них заблокированы. Входящая очередь в WIP не входит.</text>
+<text x="24" y="512" font-size="16" fill="#475F73" font-weight="400" text-anchor="start">Охра — блокировка или условие, которое требует решения человека.</text>
+</svg>

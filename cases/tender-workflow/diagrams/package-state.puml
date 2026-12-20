@@ -1,0 +1,45 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+!pragma layout smetana
+skinparam StateBackgroundColor #EBF5FB
+skinparam StateBorderColor #24597B
+title Работа с черновиком
+state "Получено поручение" as New
+state "Сверка оснований" as Check
+state "Нужно уточнение" as Wait #FFF1CF
+state "Проверка специалистом" as Review
+state "Готово по решению специалиста" as Ready #D9F6EB
+state "Редакция устарела" as Old #FFF1CF
+state "Снято с подготовки" as Stop
+[*] --> New
+New --> Check : переданы файлы
+Check --> Wait : пробел или конфликт
+Wait --> Check : новое основание
+Check --> Review : черновик и ссылки
+Review --> Wait : замечание
+Review --> Ready : принято человеком
+Review --> Old : замена приложения
+Ready --> Old : условия изменились
+Old --> Check : открыть новую версию
+Wait --> Stop : сотрудник отменил
+Ready --> [*] : передано на подачу
+Stop --> [*]
+@enduml

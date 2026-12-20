@@ -1,0 +1,50 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+hide footbox
+autonumber
+actor "Специалист" as U
+participant "Продажи" as S
+participant "Документы" as D
+participant "ИИ-помощник" as A
+title TO-BE   /   Контроль новой редакции
+U -> S : Запросить решение по закупке
+S --> U : Участие подтверждено
+U -> A : Сверить пакет, не отправлять
+A -> D : Найти извещение и приложения
+D --> A : Редакция 2 и подтверждения
+A -> A : Сравнить пункты с редакцией 1
+alt Есть пробел или конфликт
+ A --> U : Источник, расхождение, вопрос
+ U -> S : Запросить решение и паспорт
+ S --> U : Уточнение от специалиста
+ U -> A : Повторить проверку
+ A -> D : Открыть новый паспорт
+ D --> A : Значение для выбранной модели
+else Комплект подтверждён
+ A -> A : Проверить структуру формы
+end
+A --> U : Версия черновика и статус каждого пункта
+U -> U : Подтвердить или вернуть
+note over U,A
+ Только сотрудник решает, готов ли пакет.
+ Подача в эту проверку не входит.
+end note
+@enduml

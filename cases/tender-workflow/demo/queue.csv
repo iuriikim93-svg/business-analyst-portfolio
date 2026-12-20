@@ -1,0 +1,9 @@
+id,stage,started,finished,blocker
+Q01,accepted,2030-10-04,2030-10-07,
+Q02,accepted,2030-10-06,2030-10-07,
+Q03,draft,2030-10-02,,passport
+Q04,analysis,2030-10-07,,
+Q05,draft,2030-10-05,,revision
+Q06,review,2030-10-06,,
+Q07,waiting,,,
+Q08,waiting,,,

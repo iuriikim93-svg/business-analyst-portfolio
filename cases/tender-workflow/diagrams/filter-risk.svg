@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="434" viewBox="0 0 1140 434" role="img" aria-labelledby="n d" font-family="Arial, sans-serif"><title id="n">Какие успешные закупки мы могли не заметить</title><desc id="d">Процент отсеянных в одной и той же группе исторически успешных закрытий. Три версии правил по названию.</desc>
+<rect x="0" y="0" width="1140" height="434" rx="14" fill="#F2F7F9" stroke="none"/>
+<rect x="0" y="0" width="1140" height="64" rx="12" fill="#162F48" stroke="none"/>
+<rect x="0" y="53" width="1140" height="11" rx="0" fill="#162F48" stroke="none"/>
+<text x="25" y="41" font-size="25" fill="white" font-weight="700" text-anchor="start">Какие успешные закупки мы могли не заметить</text>
+<text x="1112" y="40" font-size="15" fill="#99E1D8" font-weight="700" text-anchor="end">ПРОВЕРКА НА ИСТОРИИ</text>
+<text x="26" y="103" font-size="20" fill="#475F73" font-weight="400" text-anchor="start">Доля ошибочно отсеянных среди всех успешных закрытий одной выгрузки</text>
+<rect x="462" y="153" width="1" height="189" rx="0" fill="#C7D9DF" stroke="none"/>
+<text x="462" y="143" font-size="15" fill="#475F73" font-weight="500" text-anchor="middle">0%</text>
+<rect x="564" y="153" width="1" height="189" rx="0" fill="#C7D9DF" stroke="none"/>
+<text x="564" y="143" font-size="15" fill="#475F73" font-weight="500" text-anchor="middle">5%</text>
+<rect x="666" y="153" width="1" height="189" rx="0" fill="#C7D9DF" stroke="none"/>
+<text x="666" y="143" font-size="15" fill="#475F73" font-weight="500" text-anchor="middle">10%</text>
+<rect x="768" y="153" width="1" height="189" rx="0" fill="#C7D9DF" stroke="none"/>
+<text x="768" y="143" font-size="15" fill="#475F73" font-weight="500" text-anchor="middle">15%</text>
+<rect x="870" y="153" width="1" height="189" rx="0" fill="#C7D9DF" stroke="none"/>
+<text x="870" y="143" font-size="15" fill="#475F73" font-weight="500" text-anchor="middle">20%</text>
+<rect x="972" y="153" width="1" height="189" rx="0" fill="#C7D9DF" stroke="none"/>
+<text x="972" y="143" font-size="15" fill="#475F73" font-weight="500" text-anchor="middle">25%</text>
+<rect x="26" y="167" width="40" height="40" rx="8" fill="#B0521A" stroke="none"/>
+<text x="46" y="194" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">A</text>
+<text x="83" y="183" font-size="19" fill="#162F48" font-weight="700" text-anchor="start">Буквальное правило</text>
+<text x="83" y="205" font-size="16" fill="#475F73" font-weight="400" text-anchor="start">Приоритет признака «услуга»</text>
+<rect x="462" y="174" width="482.089552238806" height="25" rx="2" fill="#B0521A" stroke="none"/>
+<text x="1109" y="194" font-size="24" fill="#B0521A" font-weight="700" text-anchor="end">23,6%</text>
+<rect x="26" y="231" width="40" height="40" rx="8" fill="#315B80" stroke="none"/>
+<text x="46" y="258" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">B</text>
+<text x="83" y="247" font-size="19" fill="#162F48" font-weight="700" text-anchor="start">Предмет закупки</text>
+<text x="83" y="269" font-size="16" fill="#475F73" font-weight="400" text-anchor="start">Сначала проверяем товар</text>
+<rect x="462" y="238" width="25.373134328358205" height="25" rx="2" fill="#315B80" stroke="none"/>
+<text x="1109" y="258" font-size="24" fill="#315B80" font-weight="700" text-anchor="end">1,2%</text>
+<rect x="26" y="295" width="40" height="40" rx="8" fill="#096D63" stroke="none"/>
+<text x="46" y="322" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">C</text>
+<text x="83" y="311" font-size="19" fill="#162F48" font-weight="700" text-anchor="start">Исключение для сервиса</text>
+<text x="83" y="333" font-size="16" fill="#475F73" font-weight="400" text-anchor="start">Учитываем услугу из своей линейки</text>
+<rect x="462" y="302" width="10.149253731343283" height="25" rx="2" fill="#096D63" stroke="none"/>
+<text x="1109" y="322" font-size="24" fill="#096D63" font-weight="700" text-anchor="end">0,5%</text>
+<rect x="22" y="366" width="1096" height="49" rx="8" fill="#D9ECE9" stroke="none"/>
+<text x="42" y="397" font-size="19" fill="#086F67" font-weight="700" text-anchor="start">Ошибка осталась даже у версии C. Решение — дать подсказку и сохранить карточку в очереди.</text>
+</svg>

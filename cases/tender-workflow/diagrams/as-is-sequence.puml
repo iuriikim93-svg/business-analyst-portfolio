@@ -1,0 +1,45 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+hide footbox
+autonumber
+actor "Специалист" as U
+participant "Продажи" as S
+participant "Документы" as D
+title AS-IS   /   Кто проверит вторую редакцию
+U -> D : Найти требования и форму
+D --> U : Текущая редакция и приложения
+U -> S : Запросить решение по закупке
+alt Участвуем
+ S --> U : Модель и условия
+ U -> U : Сопоставить строки вручную
+ U -> D : Заполнить рабочую копию
+ opt Пришло изменение
+  D --> U : Новое приложение
+  U -> U : Найти затронутые поля
+  U -> S : Проверить выбранную модель
+  S --> U : Уточнённые сведения
+  U -> D : Пересобрать комплект
+ end
+ U -> U : Сверить основания и комплект
+else Отказ от участия
+ S --> U : Решение и причина
+end
+@enduml

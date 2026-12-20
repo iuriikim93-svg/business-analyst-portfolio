@@ -1,0 +1,50 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+skinparam ActivityBackgroundColor #EAF6FB
+skinparam ActivityBorderColor #2A6B90
+skinparam ActivityDiamondBackgroundColor #FFF1CF
+skinparam ActivityDiamondBorderColor #A76815
+title Как проверять одно требование
+start
+:Найти пункт и действующую редакцию;
+if (Редакция однозначна?) then (да)
+  :Прочитать подтверждение;
+  if (Тип и модель совпадают?) then (да)
+    if (Значение подтверждено?) then (да)
+      :Привести единицы к сопоставимому виду;
+      if (Условие выполнено?) then (да)
+        :Показать значение и источник;
+      else (нет)
+        :Показать обе границы и разрыв;
+      endif
+    else (нет)
+      :Запросить недостающее значение;
+    endif
+  else (нет)
+    :Вернуть причину замены документа;
+  endif
+else (нет)
+  :Запросить актуальное основание;
+endif
+:Записать результат в черновик;
+:Передать решение специалисту;
+stop
+@enduml

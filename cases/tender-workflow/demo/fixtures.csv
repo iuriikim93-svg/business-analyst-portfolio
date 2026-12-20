@@ -1,0 +1,11 @@
+id,revision,minimum,maximum,document,expected_range,expected_document,expected_action
+T1,1,-15,55,reference,pass,missing,clarify
+T2,2,-15,55,reference,fail,missing,clarify
+T3,2,,,reference,unknown,missing,clarify
+T4,2,-25,55,matching_passport,pass,pass,review
+T5,2,-25,55,reference,pass,missing,clarify
+T6,2,-25,55,other_passport,pass,mismatch,clarify
+T7,2,-20,50,matching_passport,pass,pass,review
+T8,2,-25,49,matching_passport,fail,pass,clarify
+T9,conflict,-25,55,matching_passport,unknown,pass,clarify
+T10,2,-15,55,matching_passport,fail,pass,clarify
