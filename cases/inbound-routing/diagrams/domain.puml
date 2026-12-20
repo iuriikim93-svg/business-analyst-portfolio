@@ -1,0 +1,70 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+skinparam ActivityBackgroundColor #EAF6FB
+skinparam ActivityBorderColor #2A6B90
+skinparam ActivityDiamondBackgroundColor #FFF1CF
+skinparam ActivityDiamondBorderColor #A76815
+title Что можно доказать по данным
+hide methods
+hide circle
+skinparam nodesep 42
+skinparam ranksep 44
+skinparam classBackgroundColor #E8F4F4
+skinparam classBorderColor #216257
+class "Входящее обращение" as Call {
+  ID вызова
+  интервал
+  признак ответа
+}
+class "Плечо" as Leg {
+  тип и этап
+  время начала и конца
+  отметка ответа
+}
+class "Возможная связь" as Match {
+  ключ сопоставления
+  разница во времени
+}
+class "Исходящий" as Out {
+  ID вызова
+  начало
+  признак ответа
+}
+class "Карточка CRM" as CRM {
+  клиент
+  предмет
+}
+class "Попытка передачи" as Transfer {
+  получатель
+  итог перевода
+}
+class "Задача" as Work {
+  ответственный
+  срок и результат
+}
+Call "1" *-- "1..*" Leg
+Call "1" -- "0..*" Match
+Match "0..*" -- "1" Out
+Call "0..*" -- "0..1" CRM
+CRM "1" -- "0..*" Work
+Call "1" -- "0..*" Transfer
+Transfer "0..*" -- "0..1" Work
+@enduml

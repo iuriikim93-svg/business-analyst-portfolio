@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="389" viewBox="0 0 1080 389" role="img" aria-labelledby="n d" font-family="Arial, sans-serif">
+<title id="n">Сколько звонков потерялось?</title><desc id="d">Учебный пример. Одна из шести попыток удалась. Потерянных обращений нет.</desc>
+<rect width="1080" height="389" rx="14" fill="#F2F6F8"/>
+<path d="M0 66V14Q0 0 14 0H1066Q1080 0 1080 14V66Z" fill="#102F46"/>
+<text x="30" y="43" fill="#FFFFFF" font-size="26" font-weight="700">Сколько звонков потерялось?</text>
+<text x="32" y="108" font-size="20" font-weight="700" fill="#21558E" text-anchor="start">Один учебный вызов · шесть попыток соединения</text>
+<rect x="30" y="136" width="157" height="92" rx="6" fill="#F8E4DA"/>
+<text x="108" y="170" font-size="18" font-weight="700" fill="#21558E" text-anchor="middle">Плечо 1</text>
+<text x="108" y="204" font-size="19" font-weight="700" fill="#B1461B" text-anchor="middle">Без ответа</text>
+<rect x="202" y="136" width="157" height="92" rx="6" fill="#F8E4DA"/>
+<text x="280" y="170" font-size="18" font-weight="700" fill="#21558E" text-anchor="middle">Плечо 2</text>
+<text x="280" y="204" font-size="19" font-weight="700" fill="#B1461B" text-anchor="middle">Без ответа</text>
+<rect x="374" y="136" width="157" height="92" rx="6" fill="#F8E4DA"/>
+<text x="452" y="170" font-size="18" font-weight="700" fill="#21558E" text-anchor="middle">Плечо 3</text>
+<text x="452" y="204" font-size="19" font-weight="700" fill="#B1461B" text-anchor="middle">Без ответа</text>
+<rect x="546" y="136" width="157" height="92" rx="6" fill="#D8EDE7"/>
+<text x="624" y="170" font-size="18" font-weight="700" fill="#21558E" text-anchor="middle">Плечо 4</text>
+<text x="624" y="204" font-size="19" font-weight="700" fill="#096B61" text-anchor="middle">Ответ</text>
+<rect x="718" y="136" width="157" height="92" rx="6" fill="#F8E4DA"/>
+<text x="796" y="170" font-size="18" font-weight="700" fill="#21558E" text-anchor="middle">Плечо 5</text>
+<text x="796" y="204" font-size="19" font-weight="700" fill="#B1461B" text-anchor="middle">Без ответа</text>
+<rect x="890" y="136" width="157" height="92" rx="6" fill="#F8E4DA"/>
+<text x="968" y="170" font-size="18" font-weight="700" fill="#21558E" text-anchor="middle">Плечо 6</text>
+<text x="968" y="204" font-size="19" font-weight="700" fill="#B1461B" text-anchor="middle">Без ответа</text>
+<rect x="30" y="260" width="495" height="100" rx="6" fill="white"/>
+<rect x="543" y="260" width="505" height="100" rx="6" fill="white"/>
+<text x="52" y="298" font-size="21" font-weight="700" fill="#21558E" text-anchor="start">По строкам</text>
+<text x="52" y="334" font-size="21" font-weight="700" fill="#B1461B" text-anchor="start">5 из 6 попыток без ответа</text>
+<text x="566" y="298" font-size="21" font-weight="700" fill="#21558E" text-anchor="start">По идентификатору вызова</text>
+<text x="566" y="334" font-size="21" font-weight="700" fill="#096B61" text-anchor="start">1 принятое обращение, 0 потерь</text>
+
+</svg>

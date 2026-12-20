@@ -1,0 +1,45 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+skinparam ActivityBackgroundColor #EAF6FB
+skinparam ActivityBorderColor #2A6B90
+skinparam ActivityDiamondBackgroundColor #FFF1CF
+skinparam ActivityDiamondBorderColor #A76815
+title Как вопрос попал в CRM
+actor "Клиент" as C
+participant "АТС" as P
+actor "Дежурный" as M
+actor "Инженер" as T
+database "CRM" as D
+actor "Продажи" as S
+C -> P : Общий номер
+P -> M : Вызов на рабочий аппарат
+P -> M : Дозвон на мобильный
+note over P,M : Один адресат, два плеча.\nОтвета нет
+T -> P : Новый исходящий
+P -> C : Соединение
+C --> T : Вопрос по тендеру
+P -> D : Запись разговора
+note over D : Лид есть. Кто клиент?
+S -> D : Просмотреть карточку
+S -> T : Уточнить вопрос через поддержку
+T --> S : Компания и предмет запроса
+note over D,S : Принятие в работу и исход\nсделки требуют проверки
+@enduml

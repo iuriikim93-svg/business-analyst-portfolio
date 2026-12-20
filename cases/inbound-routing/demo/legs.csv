@@ -1,0 +1,10 @@
+leg_id,entry_id,contact,kind,stage,finish_min,answered
+L01,V07,C06,external,ring,530,0
+L02,V01,C01,external,ring,540,0
+L03,V01,C01,internal,ring,541,1
+L04,V02,C02,external,menu,550,0
+L05,V03,C03,external,queue,560,0
+L06,V04,C02,external,ring,574,0
+L07,V04,C02,external,ring,575,0
+L08,V05,C04,external,ring,584,1
+L09,V06,C05,external,queue,1975,0

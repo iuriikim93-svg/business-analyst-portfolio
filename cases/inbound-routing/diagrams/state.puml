@@ -1,0 +1,44 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+skinparam ActivityBackgroundColor #EAF6FB
+skinparam ActivityBorderColor #2A6B90
+skinparam ActivityDiamondBackgroundColor #FFF1CF
+skinparam ActivityDiamondBorderColor #A76815
+title Состояния коммерческого запроса
+hide empty description
+state "Получен сигнал" as N
+state "Контакт установлен" as C
+state "Ожидает возврата" as R
+state "Передаётся" as T
+state "Принят в работу" as A
+state "Результат записан" as F
+[*] --> N
+N --> C : Первая линия ответила
+N --> R : Не ответила
+C --> F : Решён на месте
+C --> T : Нужен специалист
+T --> R : Нет ответа
+T --> A : Принят с контекстом
+R --> R : Попытка без результата
+R --> C : Состоялся контакт
+A --> F : Оформлен результат
+F --> [*]
+@enduml

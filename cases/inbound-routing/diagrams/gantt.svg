@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="600" viewBox="0 0 1080 600" role="img" aria-labelledby="n d" font-family="Arial, sans-serif">
+<title id="n">Федеральная линия продаж · календарь проекта</title><desc id="d">С сентября 2025 года по ноябрь 2026 года. Этапы работ.</desc>
+<rect width="1080" height="600" rx="14" fill="#F2F6F8"/>
+<path d="M0 66V14Q0 0 14 0H1066Q1080 0 1080 14V66Z" fill="#102F46"/>
+<text x="30" y="43" fill="#FFFFFF" font-size="26" font-weight="700">Федеральная линия продаж · календарь проекта</text>
+<text x="345" y="104" font-size="18" font-weight="700" fill="#21558E" text-anchor="start">2025</text>
+<text x="533" y="104" font-size="18" font-weight="700" fill="#21558E" text-anchor="start">2026</text>
+<rect x="342" y="118" width="45" height="406" rx="1" fill="#DEE8F1"/>
+<text x="364" y="143" font-size="16" font-weight="600" fill="#21558E" text-anchor="middle">Сен</text>
+<rect x="389" y="118" width="45" height="406" rx="1" fill="#DEE8F1"/>
+<text x="411" y="143" font-size="16" font-weight="600" fill="#21558E" text-anchor="middle">Окт</text>
+<rect x="436" y="118" width="45" height="406" rx="1" fill="#DEE8F1"/>
+<text x="458" y="143" font-size="16" font-weight="600" fill="#21558E" text-anchor="middle">Ноя</text>
+<rect x="483" y="118" width="45" height="406" rx="1" fill="#DEE8F1"/>
+<text x="505" y="143" font-size="16" font-weight="600" fill="#21558E" text-anchor="middle">Дек</text>
+<rect x="530" y="118" width="45" height="406" rx="1" fill="#E3ECE9"/>
+<text x="552" y="143" font-size="16" font-weight="600" fill="#21558E" text-anchor="middle">Янв</text>
+<rect x="577" y="118" width="45" height="406" rx="1" fill="#E3ECE9"/>
+<text x="599" y="143" font-size="16" font-weight="600" fill="#21558E" text-anchor="middle">Фев</text>
+<rect x="624" y="118" width="45" height="406" rx="1" fill="#E3ECE9"/>
+<text x="646" y="143" font-size="16" font-weight="600" fill="#21558E" text-anchor="middle">Мар</text>
+<rect x="671" y="118" width="45" height="406" rx="1" fill="#E3ECE9"/>
+<text x="693" y="143" font-size="16" font-weight="600" fill="#21558E" text-anchor="middle">Апр</text>
+<rect x="718" y="118" width="45" height="406" rx="1" fill="#E3ECE9"/>
+<text x="740" y="143" font-size="16" font-weight="600" fill="#21558E" text-anchor="middle">Май</text>
+<rect x="765" y="118" width="45" height="406" rx="1" fill="#E3ECE9"/>
+<text x="787" y="143" font-size="16" font-weight="600" fill="#21558E" text-anchor="middle">Июн</text>
+<rect x="812" y="118" width="45" height="406" rx="1" fill="#E3ECE9"/>
+<text x="834" y="143" font-size="16" font-weight="600" fill="#21558E" text-anchor="middle">Июл</text>
+<rect x="859" y="118" width="45" height="406" rx="1" fill="#E3ECE9"/>
+<text x="881" y="143" font-size="16" font-weight="600" fill="#21558E" text-anchor="middle">Авг</text>
+<rect x="906" y="118" width="45" height="406" rx="1" fill="#E3ECE9"/>
+<text x="928" y="143" font-size="16" font-weight="600" fill="#21558E" text-anchor="middle">Сен</text>
+<rect x="953" y="118" width="45" height="406" rx="1" fill="#E3ECE9"/>
+<text x="975" y="143" font-size="16" font-weight="600" fill="#21558E" text-anchor="middle">Окт</text>
+<rect x="1000" y="118" width="45" height="406" rx="1" fill="#E3ECE9"/>
+<text x="1022" y="143" font-size="16" font-weight="600" fill="#21558E" text-anchor="middle">Ноя</text>
+<text x="23" y="181" font-size="18" font-weight="500" fill="#17334A" text-anchor="start">Постановка и концепция</text>
+<rect x="345" y="160" width="86" height="29" rx="6" fill="#21558E"/>
+<text x="23" y="226" font-size="18" font-weight="500" fill="#17334A" text-anchor="start">Смежный пилот мобильной связи</text>
+<rect x="439" y="205" width="86" height="29" rx="6" fill="#21558E"/>
+<text x="23" y="271" font-size="18" font-weight="500" fill="#17334A" text-anchor="start">Роли и группы отделов</text>
+<rect x="674" y="250" width="86" height="29" rx="6" fill="#096B61"/>
+<text x="23" y="316" font-size="18" font-weight="500" fill="#17334A" text-anchor="start">Выбор отдельного входа</text>
+<rect x="768" y="295" width="133" height="29" rx="6" fill="#096B61"/>
+<text x="23" y="361" font-size="18" font-weight="500" fill="#17334A" text-anchor="start">Оформление номера</text>
+<rect x="862" y="340" width="39" height="29" rx="6" fill="#096B61"/>
+<text x="23" y="406" font-size="18" font-weight="500" fill="#17334A" text-anchor="start">Аудит и памятка</text>
+<rect x="909" y="385" width="39" height="29" rx="6" fill="#B1461B"/>
+<text x="23" y="451" font-size="18" font-weight="500" fill="#17334A" text-anchor="start">Сверка и передача</text>
+<rect x="956" y="430" width="39" height="29" rx="6" fill="#B1461B"/>
+<text x="23" y="496" font-size="18" font-weight="500" fill="#17334A" text-anchor="start">Повторный расчёт</text>
+<rect x="1003" y="475" width="39" height="29" rx="6" fill="#B1461B"/>
+<text x="30" y="565" font-size="18" font-weight="500" fill="#17334A" text-anchor="start">Отмечены месяцы подтверждённых вех. Интервалы между ними не оценивают простой или трудозатраты.</text>
+
+</svg>
