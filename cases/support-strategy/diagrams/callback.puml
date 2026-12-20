@@ -1,0 +1,51 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+hide footbox
+autonumber
+title Пропущенный звонок и восстановление контакта
+actor "Клиент" as Client
+participant "Телефония" as PBX
+participant "Helpdesk" as HD
+participant "Дежурный" as Agent
+Client -> PBX : Входящий без ответа
+PBX -> HD : Зарегистрировать пропуск
+HD -> Agent : Поставить в очередь
+alt Клиент первым дозвонился сам
+ Client -> PBX : Повторное обращение
+ PBX -> Agent : Соединение
+ Agent --> Client : Ответ
+ PBX -> HD : Успешный входящий
+ HD -> HD : Зафиксировать инициативу клиента
+else Специалист первым связался с клиентом
+ Agent -> PBX : Исходящий звонок
+ PBX -> Client : Соединение
+ Client --> Agent : Разговор состоялся
+ PBX -> HD : Успешный исходящий
+ HD -> HD : Зафиксировать перезвон
+else Успешного разговора пока нет
+ Agent -> HD : Записать попытку
+ HD -> Agent : Оставить в работе
+end
+note over HD, Agent
+  Успешный разговор и решение вопроса
+  подтверждаются разными событиями.
+end note
+@enduml

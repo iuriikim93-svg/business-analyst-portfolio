@@ -1,0 +1,55 @@
+<section class="exercise" aria-label="Учебный расчёт доступности инженеров" id="transfer">
+  <h3>Можно ли отпустить инженера в сервисный центр?</h3>
+  <div class="selectors">
+    <label>Кого переводим
+      <select id="leaving">
+        <option>Никого</option>
+        <option selected>E1 · ранняя смена</option>
+        <option>E5 · поздняя смена</option>
+        <option>E1 и E5 · оба инженера</option>
+      </select>
+    </label>
+    <label>Кто готов работать самостоятельно
+      <select id="trained">
+        <option>Только опытные инженеры</option>
+        <option>Ещё N1 · оптика утром</option>
+        <option>Ещё N2 · ПО утром</option>
+        <option>Ещё N3 · оптика вечером</option>
+      </select>
+    </label>
+  </div>
+  <div id="capacity" aria-live="polite" aria-atomic="true">
+    <div class="slots">
+      <span>Утро · оптика<b></b></span><span>Утро · ПО<b></b></span>
+      <span>Вечер · оптика<b></b></span><span>Вечер · ПО<b></b></span>
+    </div>
+    <strong id="verdict"></strong>
+    <p id="reason"></p>
+  </div>
+  <small>Учебная модель. Попробуйте перевести обоих и по очереди допустить N2 и N1. Сколько человек останется на линии в каждом случае?</small>
+  <script>
+  (() => {
+    const scenarios = {{SCENARIOS}};
+    const leaving = document.getElementById('leaving');
+    const trained = document.getElementById('trained');
+    function update() {
+      const [count, covered, allowed] = scenarios[leaving.selectedIndex * trained.length + trained.selectedIndex];
+      document.querySelectorAll('#capacity .slots b').forEach((el, i) => {
+        el.textContent = covered[i] ? 'Есть инженер' : 'Нет инженера';
+        el.parentElement.classList.toggle('gap', !covered[i]);
+      });
+      const action = !leaving.selectedIndex ? 'Исходная смена' :
+        (allowed ? 'Перевод возможен' : 'Отложить перевод');
+      document.getElementById('verdict').textContent = action + ' · На линии ' + count + ' при минимуме 7';
+      const reasons = [];
+      if (count < 7) reasons.push('Численность ниже порога.');
+      if (covered.includes(false)) reasons.push('Утром некому принять вопрос по оптике. Нужен специалист с этим допуском в ранней смене.');
+      if (allowed) reasons.push('В обеих сменах есть специалисты по оптике и ПО. До решения проверьте фактическую нагрузку на каждого.');
+      document.getElementById('reason').textContent = reasons.join(' ');
+    }
+    leaving.addEventListener('change', update);
+    trained.addEventListener('change', update);
+    update();
+  })();
+  </script>
+</section>

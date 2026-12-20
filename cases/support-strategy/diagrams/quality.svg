@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="464" viewBox="0 0 1120 464" role="img" aria-labelledby="n m" font-family="Arial, sans-serif"><title id="n">Качество и скорость   /   первые кварталы</title><desc id="m">Сравнение одинаковых месяцев двух лет. Доля оценок отлично и доля нарушения SLA первого ответа имеют разные знаменатели.</desc>
+<rect x="0" y="0" width="1120" height="464" rx="13" fill="#F1F6F8"/>
+<rect x="0" y="0" width="1120" height="66" rx="12" fill="#112E3D"/>
+<rect x="0" y="53" width="1120" height="13" rx="0" fill="#112E3D"/>
+<text x="27" y="43" font-size="25" fill="white" font-weight="700" text-anchor="start">Качество и скорость   /   первые кварталы</text>
+<text x="1088" y="41" font-size="17" fill="#96E6D5" font-weight="700" text-anchor="end">2025   /   2026</text>
+<rect x="20" y="87" width="530" height="297" rx="11" fill="white"/>
+<text x="42" y="122" font-size="21" fill="#12364D" font-weight="700" text-anchor="start">«Отлично» среди оценивших</text>
+<text x="41" y="176" font-size="16" fill="#234A60" font-weight="600" text-anchor="start">Янв</text>
+<rect x="93" y="148" width="324.445" height="18" rx="3" fill="#667F98"/>
+<text x="426.445" y="163" font-size="15" fill="#244562" font-weight="700" text-anchor="start">93,5%</text>
+<rect x="93" y="171" width="341.795" height="18" rx="3" fill="#0C7866"/>
+<text x="443.795" y="186" font-size="15" fill="#08675B" font-weight="700" text-anchor="start">98,5%</text>
+<text x="41" y="253" font-size="16" fill="#234A60" font-weight="600" text-anchor="start">Фев</text>
+<rect x="93" y="225" width="308.48" height="18" rx="3" fill="#667F98"/>
+<text x="410.48" y="240" font-size="15" fill="#244562" font-weight="700" text-anchor="start">88,9%</text>
+<rect x="93" y="248" width="332.426" height="18" rx="3" fill="#0C7866"/>
+<text x="434.426" y="263" font-size="15" fill="#08675B" font-weight="700" text-anchor="start">95,8%</text>
+<text x="41" y="330" font-size="16" fill="#234A60" font-weight="600" text-anchor="start">Мар</text>
+<rect x="93" y="302" width="301.89" height="18" rx="3" fill="#667F98"/>
+<text x="403.89" y="317" font-size="15" fill="#244562" font-weight="700" text-anchor="start">87,0%</text>
+<rect x="93" y="325" width="342.836" height="18" rx="3" fill="#0C7866"/>
+<text x="444.836" y="340" font-size="15" fill="#08675B" font-weight="700" text-anchor="start">98,8%</text>
+<rect x="570" y="87" width="530" height="297" rx="11" fill="white"/>
+<text x="592" y="122" font-size="21" fill="#12364D" font-weight="700" text-anchor="start">Нарушен срок первого ответа</text>
+<text x="591" y="176" font-size="16" fill="#234A60" font-weight="600" text-anchor="start">Янв</text>
+<rect x="643" y="148" width="240" height="18" rx="3" fill="#667F98"/>
+<text x="892" y="163" font-size="15" fill="#244562" font-weight="700" text-anchor="start">3,0%</text>
+<rect x="643" y="171" width="48" height="18" rx="3" fill="#0C7866"/>
+<text x="700" y="186" font-size="15" fill="#08675B" font-weight="700" text-anchor="start">0,6%</text>
+<text x="591" y="253" font-size="16" fill="#234A60" font-weight="600" text-anchor="start">Фев</text>
+<rect x="643" y="225" width="328" height="18" rx="3" fill="#667F98"/>
+<text x="980" y="240" font-size="15" fill="#244562" font-weight="700" text-anchor="start">4,1%</text>
+<rect x="643" y="248" width="56" height="18" rx="3" fill="#0C7866"/>
+<text x="708" y="263" font-size="15" fill="#08675B" font-weight="700" text-anchor="start">0,7%</text>
+<text x="591" y="330" font-size="16" fill="#234A60" font-weight="600" text-anchor="start">Мар</text>
+<rect x="643" y="302" width="184" height="18" rx="3" fill="#667F98"/>
+<text x="836" y="317" font-size="15" fill="#244562" font-weight="700" text-anchor="start">2,3%</text>
+<rect x="643" y="325" width="88" height="18" rx="3" fill="#0C7866"/>
+<text x="740" y="340" font-size="15" fill="#08675B" font-weight="700" text-anchor="start">1,1%</text>
+<rect x="28" y="405" width="20" height="16" rx="2" fill="#667F98"/>
+<text x="57" y="419" font-size="17" fill="#152F46" font-weight="500" text-anchor="start">2025</text>
+<rect x="127" y="405" width="20" height="16" rx="2" fill="#0C7866"/>
+<text x="155" y="419" font-size="17" fill="#152F46" font-weight="500" text-anchor="start">2026</text>
+<text x="249" y="419" font-size="17" fill="#152F46" font-weight="500" text-anchor="start">У диаграмм разные шкалы. Обе начинаются с нуля.</text>
+<text x="28" y="446" font-size="16" fill="#38596D" font-weight="500" text-anchor="start">Слева выше — лучше. Справа ниже — лучше. Использованы месяцы работы, а не даты презентаций.</text>
+</svg>

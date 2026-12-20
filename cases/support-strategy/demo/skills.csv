@@ -1,0 +1,12 @@
+agent,window,profile,independent
+E1,early,optics,1
+E2,early,software,1
+E3,early,software,1
+E4,early,software,1
+E5,late,optics,1
+E6,late,software,1
+E7,late,software,1
+E8,late,optics,1
+N1,early,optics,0
+N2,early,software,0
+N3,late,optics,0

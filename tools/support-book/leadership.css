@@ -1,0 +1,51 @@
+/* Локальные настройки обложки и практикума этой книги. */
+#readme .numbers {grid-template-columns:1.24fr .9fr 1.32fr}
+#readme .numbers b {margin-bottom:4px}
+#readme .subtitle {font-size:19px;max-width:760px}
+#readme .kicker a:hover {text-decoration:underline}
+#readme h2:first-of-type + p {max-width:800px}
+#readme .table-scroll:first-of-type td:first-child {width:42%}
+#decisions p {max-width:78ch}
+.exercise {margin:24px 0;padding:24px;border:1px solid #c5d7cf;border-radius:10px;background:#f5f8f6}
+.exercise h3 {margin-top:0;line-height:1.3}
+.exercise .selectors,.exercise .slots {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.exercise label {font-size:15px;font-weight:600;display:flex;flex-direction:column;justify-content:space-between}
+.exercise select {display:block;width:100%;margin-top:6px;border:1px solid #99b4ac;background:#fff;color:var(--ink);padding:10px 6px;font:400 16px 'Segoe UI',sans-serif;border-radius:5px}
+.exercise .slots {grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0;gap:6px}
+.exercise .slots span {font-size:14px;color:#245049;background:#e1eee8;padding:10px;border-radius:4px}
+.exercise .slots span.gap {color:#853509;background:#fce7d7}
+.exercise .slots b {display:block}
+.exercise p {margin:.3em 0 .85em}
+.exercise small {display:block;color:#3b5c63;line-height:1.5}
+@media (max-width:1150px) {
+  .exercise .slots {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .exercise .selectors {grid-template-columns:1fr}
+}
+@media (max-width:690px) {
+  #readme .numbers {grid-template-columns:1fr;padding:6px 0;gap:0;margin-bottom:16px}
+  #readme .numbers a {display:grid;grid-template-columns:112px 1fr;align-items:center;font-size:14px;min-height:44px;padding:8px 0;overflow-wrap:normal}
+  #readme .numbers a+a {border-left:0;border-top:1px solid #e3e5e0}
+  #readme .numbers b {font-size:21px;margin:0}
+  #readme .kicker {gap:6px;margin-bottom:18px}
+  #readme .kicker a {font-size:14px;padding:9px}
+  #readme .subtitle,#readme .numbers+p {font-size:17px}
+  .exercise {padding:14px}
+  .exercise .slots span {padding:8px;font-size:13px}
+}
+@media (max-width:365px) {
+  #readme .numbers a {grid-template-columns:92px 1fr}
+  #readme .numbers b {font-size:18px}
+}
+@media print {.exercise {break-inside:avoid}}
+
+@media (max-width:690px) {
+  #readme .tag {letter-spacing:.08em;font-size:11px}
+  #readme .table-scroll {overflow:visible}
+  #readme table,#readme tbody,#readme td,#readme tr {display:block;min-width:0;width:100%}
+  #readme .table-scroll:first-of-type td:first-child {width:auto}
+  #readme tr {padding:12px 0;border-bottom:1px solid var(--rule)}
+  #readme table thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #readme td {padding:5px 0;border:none}
+  #readme td:first-child {color:var(--navy)}
+  #readme td strong {color:#065349}
+}

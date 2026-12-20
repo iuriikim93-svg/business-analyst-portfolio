@@ -1,0 +1,48 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+hide footbox
+autonumber
+title Передача смены без потери истории
+actor "Клиент" as Client
+participant "Первая смена" as First
+participant "Общая очередь" as Queue
+participant "Эксперт" as Next
+Client -> First : Не удалось выполнить операцию
+First -> Queue : Жалоба и уже проверенные причины
+First -> Queue : Требуемый навык и срок контакта
+alt Эксперт доступен
+ Queue -> Next : Предложить дело с историей
+ Next -> Queue : Подтвердить приём
+ Queue --> First : Ответственный изменён
+ Next -> Client : Продолжить со следующего теста
+ alt Есть подтверждение результата
+   Client --> Next : Операция выполнена
+   Next -> Queue : Закрыть с подтверждением
+ else Нужна мастерская
+   Next -> Queue : Приложить карту проверки
+   Next -> Client : Объяснить передачу в сервис
+ end
+else Замена не подтверждена
+ Queue --> First : Сохранить владельца
+ First -> Client : Назвать время следующего контакта
+ First -> Queue : Назначить контроль срока
+end
+@enduml

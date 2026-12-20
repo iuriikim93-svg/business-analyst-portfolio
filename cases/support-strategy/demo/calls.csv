@@ -1,0 +1,14 @@
+episode,at,event
+A,2030-08-01T10:00,missed
+A,2030-08-01T10:04,inbound_connected
+B,2030-08-01T10:05,missed
+B,2030-08-01T10:08,outbound_attempt
+B,2030-08-01T10:15,outbound_connected
+C,2030-08-01T10:10,missed
+C,2030-08-01T10:15,missed
+C,2030-08-01T10:25,outbound_attempt
+D,2030-08-01T10:20,missed
+D,2030-08-01T10:38,inbound_connected
+D,2030-08-01T10:40,outbound_connected
+E,2030-08-01T11:50,missed
+E,2030-08-01T12:05,outbound_connected
