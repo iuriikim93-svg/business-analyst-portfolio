@@ -1,0 +1,125 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Два счёта на одного клиента</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><style>
+*{box-sizing:border-box}html{--navy:#1F3543;--teal:#0F655E;--paper:#FFFEFB;--rule:#dedfd6;--ink:#19313d;--nav:#edf4f2;scroll-padding-top:80px}
+body{margin:0;font:17px/1.6 'Segoe UI',Arial,sans-serif;background:var(--paper);color:var(--ink)}a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}
+header{height:62px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:21px;padding:0 3vw;position:sticky;top:0;z-index:5}
+header a{color:white;text-decoration:none;font-size:15px}header b{font-weight:600;letter-spacing:.03em}header .gold{color:#FCC77C;font-size:12px;letter-spacing:.14em}header div{flex:1}
+button{color:inherit;border:1px solid #79919a;background:transparent;border-radius:6px;font:inherit;cursor:pointer;padding:4px 12px;font-size:15px}
+#progress{height:3px;position:fixed;left:0;top:59px;background:#F8B361;z-index:8}
+.wrap{max-width:1530px;margin:auto;display:grid;grid-template-columns:280px 1fr}
+aside{position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto;background:var(--nav);padding:16px 14px 70px;border-right:1px solid var(--rule);scrollbar-width:thin}
+aside h3{margin:24px 12px 8px;color:#42607A;font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+aside a{display:block;color:#264449;font-size:15px;padding:7px 12px;line-height:1.32;text-decoration:none;border-radius:5px}
+aside a:hover{background:#DCE7EF}aside a.sel{background:#0B635B;color:white}
+main{min-width:0;padding:52px clamp(20px,5vw,85px) 95px}
+article{max-width:920px;margin:auto}article.story{max-width:720px;font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1.76}
+article p{margin:1em 0}article.story p:first-child,article.story p:last-child,article.story p:has(strong:first-child){font:16px/1.65 'Segoe UI',Arial,sans-serif}
+article.story p:first-child{margin:0 0 2.4em}
+h1,h2,h3{line-height:1.15;text-wrap:balance;color:var(--navy)}h1,h2{font-family:Georgia,serif}
+h1{font-size:clamp(35px,4vw,60px);font-weight:500;letter-spacing:-.03em;margin:12px 0 24px}
+h2{font-size:clamp(26px,2.4vw,36px);font-weight:500;letter-spacing:-.02em;margin:1.6em 0 .45em}
+h3{margin:1.5em 0 .5em;font-size:20px}
+.tag{font:700 13px/1.4 'Segoe UI',sans-serif;color:var(--teal);letter-spacing:.13em;text-transform:uppercase}
+.kicker{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}.kicker a{background:#085F58;color:white;padding:10px 20px;font-size:16px;border-radius:5px;text-decoration:none}.kicker a+a{background:#E1EDF5;color:#154760}
+#readme .numbers+p{font:20px/1.5 Georgia,serif}#readme h2:first-of-type{margin-top:1em}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:10px 0 26px;padding:14px 0 18px;border-block:1px solid #C4D5DF}.numbers a{font:15px/1.34 'Segoe UI',sans-serif;color:#314f59;text-decoration:none;padding:0 12px}.numbers a+a{border-left:1px solid #C4D5DF;padding-left:22px}.numbers a:hover{color:#0F655E}.numbers b{display:block;color:#085F58;font:700 33px/1.28 Georgia,serif}.numbers a:first-child{padding-left:0}
+@media(max-width:600px){.numbers{gap:4px}.numbers a,.numbers a+a{padding:0 6px;font-size:13px;overflow-wrap:anywhere}.numbers b{font-size:27px}}
+.table-scroll{overflow:auto;margin:20px 0}table{border-collapse:collapse;font-size:16px;line-height:1.47;width:100%;min-width:550px}td,th{padding:13px 15px;border-bottom:1px solid #d5dfdd;vertical-align:top;text-align:left}th{background:#163848;color:white;font-weight:600}tr:nth-child(even){background:#f1f5f2}td{min-width:110px}
+img{max-width:100%;cursor:zoom-in;display:block;margin:20px auto;border:1px solid var(--rule);border-radius:8px}blockquote{border-left:3px solid #c76a38;padding-left:22px;margin:2em 0}hr{border:none;border-top:1px solid var(--rule);margin:2em 0}pre{background:#ecf0ee;padding:18px;overflow:auto}code{font-size:14px}a[download]::after{content:" ↓";font-size:.85em}
+#menu{display:none}dialog{border:none;width:97vw;max-width:97vw;height:94vh;border-radius:12px;padding:0;color:white;background:#fff}dialog::backdrop{background:#0b2338cc}dialog form{background:#173944;padding:10px;display:flex;justify-content:space-between;align-items:center}#viewer{overflow:auto;height:calc(100% - 55px)}#viewer img{max-height:calc(94vh - 84px);height:auto;margin:12px auto;border:none}#viewer img.full{max-height:none;max-width:none;width:max(1350px,130%);cursor:zoom-out}
+@media(max-width:900px){#menu{display:block}.wrap{display:block}aside{display:none;position:fixed;z-index:4;width:min(330px,90vw);box-shadow:0 0 60px #102d4638}aside.open{display:block}header .gold{display:none}main{padding-top:32px}article.story{font-size:19px}header{gap:12px}header a{font-size:14px}}
+@media(max-width:530px){header b{display:none}body{font-size:16px}.kicker a{padding:10px 12px}td,th{font-size:15px;padding:10px 12px}.tag{font-size:12px}}
+@media print{aside,header,#progress,dialog,.kicker{display:none}.wrap{display:block}main{padding:0}article.story{font-size:12pt}.table-scroll{overflow:visible}table{min-width:0}td,th{font-size:10pt;padding:4px;color:black;min-width:0}tr,img{break-inside:avoid}h2,h3{break-after:avoid}}
+#lab{background:#edf4f7;border:1px solid #c4d7e1;border-radius:12px;padding:24px;margin:25px 0}
+#lab h2{margin:.5em 0;font-size:30px}
+#lab .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+#lab label{font-size:14px;color:#294a60;font-weight:600}
+#lab select{display:block;width:100%;margin-top:5px;font:15px 'Segoe UI',sans-serif;color:#17364a;background:#fff;border:1px solid #a6bcc9;border-radius:5px;padding:10px 6px}
+#decision{background:#fffaf0;border-left:4px solid #b75c19;padding:14px 18px;font-size:16px;margin:18px 0}
+#decision.ok{background:#e2f5ee;border-left-color:#08725a}
+#lab .presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}#lab button{background:#fff;border-color:#95b5c5;padding:6px 12px}
+#lab small{color:#405f71;line-height:1.45;display:block}#lab button:hover{background:#163848;color:white}
+@media(max-width:550px){#lab{padding:16px}#lab h2{font-size:25px}}
+#metrics>div{display:grid;grid-template-columns:1fr auto;column-gap:15px;align-items:center;margin-top:12px}
+#metrics progress{grid-column:1/-1;width:100%;height:13px;border:0;border-radius:4px;overflow:hidden;background:#d3dfe4}
+#metrics progress::-webkit-progress-bar{background:#d3dfe4}
+#metrics progress::-webkit-progress-value{background:#126b66}
+#metrics>div:first-child progress::-webkit-progress-value{background:#3a5774}
+#lab small{margin-top:14px}#lab select{max-width:100%}#lab .fields{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+@media(max-width:600px){#metrics>div{font-size:14px}#metrics strong{white-space:nowrap}#lab select{font-size:14px}}
+</style></head><body>
+<header><button id="menu">Разделы</button><a href="#readme"><b>CRM и продажи</b></a><span class="gold">ПОРТФОЛИО БИЗНЕС-АНАЛИТИКА</span><div></div><a href="#story-01-invoices">История</a><a href="#results">Результаты</a><a href="#process-map">Схемы</a></header><div id="progress"></div>
+<div class="wrap"><aside id="side">{{SIDEBAR}}</aside><main>{{ARTICLES}}</main></div>
+<dialog id="modal"><form method="dialog"><button id="zoom" type="button">Масштаб ±</button><button>Закрыть ×</button></form><div id="viewer"><img alt="Просмотр схемы"></div></dialog>
+<template id="practice"><section id="lab" aria-label="Учебный аудит передачи">
+  <div class="tag">Интерактивная сверка · вымышленные данные</div>
+  <h2>Кому передали контакт 06?</h2>
+  <p>Меняйте получателя и сравнивайте три счётчика для одних и тех же 12 карточек.</p>
+  <div class="fields">
+    <label>Действие с контактом 06<select id="change"><option value="shop">Оставить в онлайн-канале</option><option value="neutral">Перенести на служебный аккаунт</option><option value="sales_a">Назначить менеджеру</option><option value="accepted">Менеджер принял карточку</option></select></label>
+    <label>Допустимые роли<select id="rules"><option value="wide">Менеджеры и руководители</option><option value="narrow">Только менеджеры</option></select></label>
+  </div>
+  <div id="metrics" aria-live="polite"></div>
+  <div id="decision" aria-live="polite"></div>
+  <button id="reset">Вернуть исходные условия</button>
+  <small>«Принято» требует готовой карточки и подтверждения от допустимого получателя. В исторических снимках такого подтверждения нет.</small>
+</section></template>
+<script>const assets={{ASSETS}};
+const $=q=>document.querySelector(q), modal=$('#modal'), zoomed=$('#viewer img'), side=$('#side');
+$('#demo-analysis h1').after($('#practice').content.cloneNode(true));
+const sample={{ROWS}};
+function countCards(sample,change,roles) {
+  const key = row => row.kind+'-'+row.id;
+  const byKey = new Map(sample.followup.map(r => [key(r), r]));
+  const users = new Map(sample.users.map(r => [r.owner,r]));
+  const out = {moved:0, sales:0, confirmed:0};
+  for (const before of sample.baseline) {
+    const after = byKey.get(key(before));
+    if(!after || after.record_state !== 'visible') continue;
+    const target = key(before)==='contact-06';
+    const owner = target ? (change==='accepted'?'sales_a':change) : after.owner;
+    const accepted = target ? change==='accepted' : after.accepted==='1';
+    const u=users.get(owner);
+    if(!u || owner===before.owner) continue;
+    out.moved++;
+    if(u.active==='1' && (u.role==='manager'||(roles==='wide'&&u.role==='sales_head'))) {
+      out.sales++;
+      if(before.ready==='1' && accepted)out.confirmed++;
+    }
+  }
+  return out;
+}
+function updateLab(){
+  const change=$('#change').value, roles=$('#rules').value;
+  const rows=countCards(sample,change,roles), n=sample.baseline.length;
+  const labels={moved:'Сменился ответственный',sales:'Назначено в продажи',confirmed:'Принято по учебному критерию'};
+  const box=$('#metrics'); box.replaceChildren();
+  for(const [k,v] of Object.entries(rows)){
+    const row=document.createElement('div'), t=document.createElement('span'), b=document.createElement('strong'), bar=document.createElement('progress');
+    t.textContent=labels[k];b.textContent=v+' / '+n+'  ·  '+(100*v/n).toFixed(1).replace('.',',')+'%';
+    bar.max=n;bar.value=v;bar.setAttribute('aria-label',labels[k]);row.append(t,b,bar);box.append(row);
+  }
+  const msg={shop:'Это исходный срез. Попробуйте выбрать служебный аккаунт.',neutral:'Движение выросло на одну запись. Менеджер у этого клиента так и не появился.',sales_a:'Менеджер назначен. Пока нет подтверждения, третья строка не меняется.',accepted:'У контакта 06 есть и менеджер, и подтверждение принятия. Это ещё не звонок клиенту.'};
+  $('#decision').textContent=msg[change]+(roles==='narrow'?' Из двух нижних показателей исключён контакт 07 у руководителя.':'');
+  $('#decision').classList.toggle('ok',change==='accepted');
+}
+document.querySelectorAll('#lab select').forEach(el=>el.onchange=updateLab);
+$('#reset').onclick=()=>{$('#change').value='shop';$('#rules').value='wide';updateLab()};
+updateLab();
+function show(n){zoomed.src=assets[n];zoomed.className='';modal.showModal();$('#viewer').scrollTo(0,0)}
+$('#zoom').onclick=zoomed.onclick=()=>zoomed.classList.toggle('full');
+document.querySelectorAll('[data-asset]').forEach(x=>{let key=x.dataset.asset;
+ if(x.tagName=='IMG'){x.src=assets[key];x.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(key)}}}
+ if(x.hasAttribute('download')){x.href=assets[key]}else{x.onclick=e=>{e.preventDefault();show(key)}}});
+function progress(){let m=document.documentElement.scrollHeight-innerHeight;$('#progress').style.width=(m?100*scrollY/m:0)+'%'}
+function route(){let anchor=decodeURIComponent(location.hash.slice(1))||'readme',page=anchor.split('~')[0];
+ if(!document.getElementById(page))page='readme';
+ document.querySelectorAll('article').forEach(el=>el.hidden=el.id!==page);
+ document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('sel',a.hash==='#'+page));
+ let here=document.getElementById(anchor);if(!here||page===anchor)scrollTo(0,0);else here.scrollIntoView();
+ document.title=$('article:not([hidden]) h1').textContent+' · CRM и продажи';
+ side.classList.remove('open');let sel=$('aside .sel');if(sel)side.scrollTop=Math.max(0,sel.offsetTop-230);progress()}
+$('#menu').onclick=()=>side.classList.toggle('open');side.onclick=()=>side.classList.remove('open');
+window.addEventListener('hashchange',route);window.addEventListener('scroll',progress);window.addEventListener('resize',progress);
+window.addEventListener('load',route);route();
+</script></body></html>

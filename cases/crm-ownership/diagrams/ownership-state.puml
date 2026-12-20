@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+!pragma layout smetana
+skinparam StateBackgroundColor #EBF5FB
+skinparam StateBorderColor #24597B
+title Статус передачи   /   учебный контроль
+state "В очереди" as Backlog
+state "Нужны сведения" as Missing #FFF1CF
+state "Проверка получателя" as Review
+state "Служебная очередь" as Service #FFF1CF
+state "Назначено в продажи" as Assigned #D9F6EB
+state "Запрос принят" as Ack
+state "Связались с клиентом" as Done
+[*] --> Backlog
+Backlog --> Review : проверены поля
+Backlog --> Missing : данных мало
+Missing --> Review : получено уточнение
+Review --> Service : нет получателя
+Service --> Review : найден кандидат
+Review --> Assigned : роль и статус подходят
+Assigned --> Review : сотрудник выбыл
+Assigned --> Ack : менеджер подтвердил
+Ack --> Done : есть касание
+Done --> [*]
+@enduml

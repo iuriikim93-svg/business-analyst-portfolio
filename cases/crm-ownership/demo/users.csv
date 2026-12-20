@@ -1,0 +1,9 @@
+owner,role,active
+tech,support,1
+shop,online,1
+training,training,1
+neutral,service_account,1
+sales_a,manager,1
+sales_b,manager,1
+head,sales_head,1
+former,manager,0

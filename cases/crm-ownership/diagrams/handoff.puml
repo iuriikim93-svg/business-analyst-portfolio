@@ -1,0 +1,48 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+hide footbox
+autonumber
+actor "Клиент" as Customer
+participant "Поддержка" as Help
+participant "CRM" as CRM
+participant "Менеджер" as Sales
+participant "Руководитель" as Head
+title Контакт известен   /   Две ответственности
+Customer -> Help : Технический вопрос
+Help -> Customer : Помощь по обращению
+Help -> CRM : Связать лид с контактом
+alt Есть интерес к покупке
+ Help -> CRM : Суть, адресат и запись
+ CRM -> Sales : Уведомить владельца
+ Help -> CRM : Закрыть свой лид
+ alt Реакция есть
+  Sales -> Customer : Обсудить предложение
+  Sales -> CRM : Зафиксировать действие
+ else Ответа нет
+  Help -> Sales : Напомнить в карточке
+  opt Запрос остаётся без реакции
+   Help -> Head : Вынести случай на разбор
+  end
+ end
+else Только техническая помощь
+ Help -> CRM : Закрыть лид с классификацией
+end
+@enduml

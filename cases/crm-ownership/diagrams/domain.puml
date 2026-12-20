@@ -1,0 +1,67 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+!pragma layout smetana
+hide circle
+hide methods
+skinparam classBackgroundColor #F0F7FB
+skinparam classBorderColor #24718A
+skinparam classHeaderBackgroundColor #D4ECF4
+title Модель данных   /   связи для проверки
+class "Контакт CRM" as Person {
+  contact_id
+  phone_keys
+  company_id
+  owner_id
+}
+class "Компания" as Company {
+  company_id
+  region
+  owner_id
+}
+class "Лид" as Lead {
+  lead_id
+  contact_id
+  purpose
+  closed_at
+}
+class "Контакт в 1С" as Record {
+  record_id
+  crm_contact_id
+}
+class "Сотрудник" as Employee {
+  user_id
+  role
+  active
+}
+class "Передача" as Event {
+  event_id
+  lead_id
+  recipient_id
+  sent_at
+  accepted_at
+}
+Employee "1" -- "0..*" Person : ведёт
+Employee "1" -- "0..*" Company : отвечает
+Company "0..1" -right- "0..*" Person : связь
+Person "0..1" -- "0..*" Lead : источник истории
+Person "0..1" -- "0..1" Record : синхронизация
+Lead "1" -- "0..*" Event : уведомления
+@enduml

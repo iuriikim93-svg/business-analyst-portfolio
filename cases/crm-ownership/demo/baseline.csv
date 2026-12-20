@@ -1,0 +1,13 @@
+kind,id,channel,owner,ready
+contact,01,service,tech,1
+contact,02,service,tech,0
+company,01,service,tech,1
+contact,03,service,tech,1
+company,02,service,tech,1
+contact,04,online,shop,1
+contact,05,online,shop,0
+company,03,online,shop,1
+contact,06,online,shop,1
+contact,07,other,training,1
+company,04,other,training,0
+contact,08,other,training,1

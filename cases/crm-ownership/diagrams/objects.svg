@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="439" viewBox="0 0 1140 439" role="img" aria-labelledby="n d" font-family="Arial, sans-serif"><title id="n">Один звонок   /   три разных объекта</title><desc id="d">Разделение клиента, лида и продажи. У каждой записи свой ответственный и доказательство завершения.</desc>
+<rect x="0" y="0" width="1140" height="439" rx="14" fill="#F2F7F9" stroke="none"/>
+<rect x="0" y="0" width="1140" height="64" rx="12" fill="#162F48" stroke="none"/>
+<rect x="0" y="53" width="1140" height="11" rx="0" fill="#162F48" stroke="none"/>
+<text x="25" y="41" font-size="25" fill="white" font-weight="700" text-anchor="start">Один звонок   /   три разных объекта</text>
+<text x="1111" y="41" font-size="15" fill="#A9ECE4" font-weight="700" text-anchor="end">МОДЕЛЬ РОЛЕЙ</text>
+<rect x="27" y="90" width="351" height="281" rx="10" fill="#FFFFFF" stroke="#C7D9DF"/>
+<text x="46" y="126" font-size="18" fill="#086F67" font-weight="700" text-anchor="start">01</text>
+<text x="91" y="128" font-size="24" fill="#162F48" font-weight="700" text-anchor="start">Лид</text>
+<text x="46" y="164" font-size="19" fill="#475F73" font-weight="400" text-anchor="start">Что произошло?</text>
+<rect x="45" y="185" width="308" height="1" rx="0" fill="#C7D9DF" stroke="none"/>
+<text x="46" y="215" font-size="18" fill="#162F48" font-weight="700" text-anchor="start">Первая линия</text>
+<text x="46" y="248" font-size="17" fill="#162F48" font-weight="400" text-anchor="start">Связать с контактом,</text>
+<text x="46" y="272" font-size="17" fill="#162F48" font-weight="400" text-anchor="start">классифицировать и закрыть</text>
+<rect x="42" y="304" width="321" height="46" rx="6" fill="#DDF1EC" stroke="none"/>
+<text x="58" y="333" font-size="17" fill="#086F67" font-weight="700" text-anchor="start">Обработка завершена</text>
+<rect x="393" y="90" width="351" height="281" rx="10" fill="#FFFFFF" stroke="#C7D9DF"/>
+<text x="412" y="126" font-size="18" fill="#086F67" font-weight="700" text-anchor="start">02</text>
+<text x="457" y="128" font-size="24" fill="#162F48" font-weight="700" text-anchor="start">Контакт</text>
+<text x="412" y="164" font-size="19" fill="#475F73" font-weight="400" text-anchor="start">Кто обратился?</text>
+<rect x="411" y="185" width="308" height="1" rx="0" fill="#C7D9DF" stroke="none"/>
+<text x="412" y="215" font-size="18" fill="#162F48" font-weight="700" text-anchor="start">Ответственный из продаж</text>
+<text x="412" y="248" font-size="17" fill="#162F48" font-weight="400" text-anchor="start">Сохранить историю,</text>
+<text x="412" y="272" font-size="17" fill="#162F48" font-weight="400" text-anchor="start">принять коммерческий запрос</text>
+<rect x="408" y="304" width="321" height="46" rx="6" fill="#DDF1EC" stroke="none"/>
+<text x="424" y="333" font-size="17" fill="#086F67" font-weight="700" text-anchor="start">Есть владелец и контекст</text>
+<rect x="759" y="90" width="351" height="281" rx="10" fill="#FFFFFF" stroke="#C7D9DF"/>
+<text x="778" y="126" font-size="18" fill="#086F67" font-weight="700" text-anchor="start">03</text>
+<text x="823" y="128" font-size="24" fill="#162F48" font-weight="700" text-anchor="start">Сделка</text>
+<text x="778" y="164" font-size="19" fill="#475F73" font-weight="400" text-anchor="start">О чём договорились?</text>
+<rect x="777" y="185" width="308" height="1" rx="0" fill="#C7D9DF" stroke="none"/>
+<text x="778" y="215" font-size="18" fill="#162F48" font-weight="700" text-anchor="start">Исполнитель продажи</text>
+<text x="778" y="248" font-size="17" fill="#162F48" font-weight="400" text-anchor="start">Подтвердить намерение,</text>
+<text x="778" y="272" font-size="17" fill="#162F48" font-weight="400" text-anchor="start">вести условия и результат</text>
+<rect x="774" y="304" width="321" height="46" rx="6" fill="#DDF1EC" stroke="none"/>
+<text x="790" y="333" font-size="17" fill="#086F67" font-weight="700" text-anchor="start">Есть исход продажи</text>
+<text x="27" y="411" font-size="17" fill="#162F48" font-weight="400" text-anchor="start">Техническая консультация может закончиться без сделки. Передача контекста не требует смены владельца.</text>
+</svg>

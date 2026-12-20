@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+hide footbox
+autonumber
+actor "Клиент" as User
+participant "CRM" as CRM
+participant "Обмен" as Sync
+participant "Учётная система" as ERP
+actor "Менеджер" as Sales
+title AS-IS   /   Одинаковый номер, разные связи
+CRM -> Sync : Контакт A01
+Sync -> ERP : Запись K01 со ссылкой на A01
+Sales -> ERP : Создать K02 с тем же номером
+ERP --> Sales : Есть совпадение
+Sales -> ERP : Подтвердить создание
+... Очередной обмен ...
+ERP -> Sync : K02 без ссылки на контакт
+Sync -> CRM : Создать A02
+CRM --> Sync : Идентификатор A02
+Sync -> ERP : Связать K02 с A02
+User -> CRM : Новый звонок
+CRM -> CRM : Записать событие у A01
+Sales -> CRM : Открыть A02
+CRM --> Sales : История без последнего звонка
+@enduml

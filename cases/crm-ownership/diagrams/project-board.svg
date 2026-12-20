@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="488" viewBox="0 0 1140 488" role="img" aria-labelledby="n d" font-family="Arial, sans-serif"><title id="n">Где остановилась передача   /   20 октября</title><desc id="d">Реконструкция очереди изменений на дату аудита. Подготовка процедуры отделена от фактического результата.</desc>
+<rect x="0" y="0" width="1140" height="488" rx="14" fill="#F2F7F9" stroke="none"/>
+<rect x="0" y="0" width="1140" height="64" rx="12" fill="#162F48" stroke="none"/>
+<rect x="0" y="53" width="1140" height="11" rx="0" fill="#162F48" stroke="none"/>
+<text x="25" y="41" font-size="25" fill="white" font-weight="700" text-anchor="start">Где остановилась передача   /   20 октября</text>
+<text x="1112" y="40" font-size="16" fill="#95EADD" font-weight="700" text-anchor="end">KANBAN   /   2026</text>
+<rect x="15" y="90" width="214" height="278" rx="10" fill="#DFEAF0" stroke="none"/>
+<text x="27" y="122" font-size="18" fill="#162F48" font-weight="700" text-anchor="start">К решению</text>
+<rect x="23" y="142" width="198" height="96" rx="6" fill="#FFF" stroke="none"/>
+<rect x="23" y="155" width="5" height="70" rx="2" fill="#9D4A0C" stroke="none"/>
+<text x="36" y="167" font-size="14" fill="#9D4A0C" font-weight="700" text-anchor="start">B07</text>
+<text x="36" y="193" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Темп передачи</text>
+<text x="36" y="218" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">Нужен приоритет</text>
+<rect x="23" y="248" width="198" height="96" rx="6" fill="#FFF" stroke="none"/>
+<rect x="23" y="261" width="5" height="70" rx="2" fill="#9D4A0C" stroke="none"/>
+<text x="36" y="273" font-size="14" fill="#9D4A0C" font-weight="700" text-anchor="start">B08</text>
+<text x="36" y="299" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">База без владельца</text>
+<text x="36" y="324" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">Определить порядок</text>
+<rect x="238" y="90" width="214" height="278" rx="10" fill="#DFEAF0" stroke="none"/>
+<text x="250" y="122" font-size="18" fill="#162F48" font-weight="700" text-anchor="start">Анализ</text>
+<rect x="246" y="142" width="198" height="96" rx="6" fill="#FFF" stroke="none"/>
+<rect x="246" y="155" width="5" height="70" rx="2" fill="#205374" stroke="none"/>
+<text x="259" y="167" font-size="14" fill="#205374" font-weight="700" text-anchor="start">B05</text>
+<text x="259" y="193" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Саморегистрация</text>
+<text x="259" y="218" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">Сверка личности</text>
+<rect x="246" y="248" width="198" height="96" rx="6" fill="#FFF" stroke="none"/>
+<rect x="246" y="261" width="5" height="70" rx="2" fill="#9D4A0C" stroke="none"/>
+<text x="259" y="273" font-size="14" fill="#9D4A0C" font-weight="700" text-anchor="start">B06</text>
+<text x="259" y="299" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Автоназначение</text>
+<text x="259" y="324" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">Проверить все пути</text>
+<rect x="461" y="90" width="214" height="278" rx="10" fill="#DFEAF0" stroke="none"/>
+<text x="473" y="122" font-size="18" fill="#162F48" font-weight="700" text-anchor="start">Внедрение</text>
+<rect x="469" y="142" width="198" height="96" rx="6" fill="#FFF" stroke="none"/>
+<rect x="469" y="155" width="5" height="70" rx="2" fill="#205374" stroke="none"/>
+<text x="482" y="167" font-size="14" fill="#205374" font-weight="700" text-anchor="start">B04</text>
+<text x="482" y="193" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Передача в каналах</text>
+<text x="482" y="218" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">Проверять статус</text>
+<rect x="684" y="90" width="214" height="278" rx="10" fill="#DFEAF0" stroke="none"/>
+<text x="696" y="122" font-size="18" fill="#162F48" font-weight="700" text-anchor="start">Проверено</text>
+<rect x="692" y="142" width="198" height="96" rx="6" fill="#FFF" stroke="none"/>
+<rect x="692" y="155" width="5" height="70" rx="2" fill="#086F67" stroke="none"/>
+<text x="705" y="167" font-size="14" fill="#086F67" font-weight="700" text-anchor="start">B01</text>
+<text x="705" y="193" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Воспроизвести дубль</text>
+<text x="705" y="218" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">Есть контроль</text>
+<rect x="692" y="248" width="198" height="96" rx="6" fill="#FFF" stroke="none"/>
+<rect x="692" y="261" width="5" height="70" rx="2" fill="#086F67" stroke="none"/>
+<text x="705" y="273" font-size="14" fill="#086F67" font-weight="700" text-anchor="start">B03</text>
+<text x="705" y="299" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Сравнить два среза</text>
+<text x="705" y="324" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">Исходы сведены</text>
+<rect x="907" y="90" width="214" height="278" rx="10" fill="#DFEAF0" stroke="none"/>
+<text x="919" y="122" font-size="18" fill="#162F48" font-weight="700" text-anchor="start">Выпущено</text>
+<rect x="915" y="142" width="198" height="96" rx="6" fill="#FFF" stroke="none"/>
+<rect x="915" y="155" width="5" height="70" rx="2" fill="#086F67" stroke="none"/>
+<text x="928" y="167" font-size="14" fill="#086F67" font-weight="700" text-anchor="start">B02</text>
+<text x="928" y="193" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Порядок для ТП</text>
+<text x="928" y="218" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">Памятка и примеры</text>
+<rect x="915" y="248" width="198" height="96" rx="6" fill="#FFF" stroke="none"/>
+<rect x="915" y="261" width="5" height="70" rx="2" fill="#086F67" stroke="none"/>
+<text x="928" y="273" font-size="14" fill="#086F67" font-weight="700" text-anchor="start">B09</text>
+<text x="928" y="299" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Правило владения</text>
+<text x="928" y="324" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">Объявлено</text>
+<text x="25" y="413" font-size="20" fill="#162F48" font-weight="700" text-anchor="start">Объявление правила завершено. Работа по старым карточкам продолжается.</text>
+<text x="25" y="450" font-size="17" fill="#475F73" font-weight="400" text-anchor="start">Охра — вопрос к руководителю или ИТ. Состояние восстановлено по документам, колонки и номера условные.</text>
+</svg>
