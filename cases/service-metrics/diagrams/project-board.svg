@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="488" viewBox="0 0 1140 488" role="img" aria-labelledby="n d" font-family="Arial, sans-serif"><title id="n">Готовность отчёта   /   4 декабря</title><desc id="d">Проверка расчёта, передача и регулярное использование различаются. Срез реконструирован для портфолио.</desc>
+<rect x="0" y="0" width="1140" height="488" rx="14" fill="#F2F7F9" stroke="none"/>
+<rect x="0" y="0" width="1140" height="64" rx="12" fill="#162F48" stroke="none"/>
+<rect x="0" y="53" width="1140" height="11" rx="0" fill="#162F48" stroke="none"/>
+<text x="25" y="41" font-size="25" fill="white" font-weight="700" text-anchor="start">Готовность отчёта   /   4 декабря</text>
+<text x="1112" y="40" font-size="16" fill="#95EADD" font-weight="700" text-anchor="end">KANBAN   /   2026</text>
+<rect x="15" y="90" width="214" height="278" rx="10" fill="#DFEAF0" stroke="none"/>
+<text x="27" y="122" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Решение владельца</text>
+<rect x="23" y="142" width="198" height="96" rx="6" fill="#FFF" stroke="none"/>
+<rect x="23" y="155" width="5" height="70" rx="2" fill="#9D4A0C" stroke="none"/>
+<text x="36" y="167" font-size="14" fill="#9D4A0C" font-weight="700" text-anchor="start">B07</text>
+<text x="36" y="193" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Ответ бота</text>
+<text x="36" y="218" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">Чей срок измеряем?</text>
+<rect x="23" y="248" width="198" height="96" rx="6" fill="#FFF" stroke="none"/>
+<rect x="23" y="261" width="5" height="70" rx="2" fill="#9D4A0C" stroke="none"/>
+<text x="36" y="273" font-size="14" fill="#9D4A0C" font-weight="700" text-anchor="start">B08</text>
+<text x="36" y="299" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Второй флаг</text>
+<text x="36" y="324" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">Когда применим?</text>
+<rect x="238" y="90" width="214" height="278" rx="10" fill="#DFEAF0" stroke="none"/>
+<text x="250" y="122" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Следующий замер</text>
+<rect x="246" y="142" width="198" height="96" rx="6" fill="#FFF" stroke="none"/>
+<rect x="246" y="155" width="5" height="70" rx="2" fill="#9D4A0C" stroke="none"/>
+<text x="259" y="167" font-size="14" fill="#9D4A0C" font-weight="700" text-anchor="start">B09</text>
+<text x="259" y="193" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Активное время</text>
+<text x="259" y="218" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">Нужна серия</text>
+<rect x="246" y="248" width="198" height="96" rx="6" fill="#FFF" stroke="none"/>
+<rect x="246" y="261" width="5" height="70" rx="2" fill="#9D4A0C" stroke="none"/>
+<text x="259" y="273" font-size="14" fill="#9D4A0C" font-weight="700" text-anchor="start">B10</text>
+<text x="259" y="299" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Теневой выпуск</text>
+<text x="259" y="324" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">Нужна приёмка</text>
+<rect x="461" y="90" width="214" height="278" rx="10" fill="#DFEAF0" stroke="none"/>
+<text x="473" y="122" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Проверено</text>
+<rect x="469" y="142" width="198" height="96" rx="6" fill="#FFF" stroke="none"/>
+<rect x="469" y="155" width="5" height="70" rx="2" fill="#205374" stroke="none"/>
+<text x="482" y="167" font-size="14" fill="#205374" font-weight="700" text-anchor="start">B01</text>
+<text x="482" y="193" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Флаги и события</text>
+<text x="482" y="218" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">Две выборки</text>
+<rect x="469" y="248" width="198" height="96" rx="6" fill="#FFF" stroke="none"/>
+<rect x="469" y="261" width="5" height="70" rx="2" fill="#205374" stroke="none"/>
+<text x="482" y="273" font-size="14" fill="#205374" font-weight="700" text-anchor="start">B02</text>
+<text x="482" y="299" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Старые выпуски</text>
+<text x="482" y="324" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">Семь протоколов</text>
+<rect x="684" y="90" width="214" height="278" rx="10" fill="#DFEAF0" stroke="none"/>
+<text x="696" y="122" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Передано</text>
+<rect x="692" y="142" width="198" height="96" rx="6" fill="#FFF" stroke="none"/>
+<rect x="692" y="155" width="5" height="70" rx="2" fill="#086F67" stroke="none"/>
+<text x="705" y="167" font-size="14" fill="#086F67" font-weight="700" text-anchor="start">B03</text>
+<text x="705" y="193" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Интервал и группы</text>
+<text x="705" y="218" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">Проверка параметров</text>
+<rect x="692" y="248" width="198" height="96" rx="6" fill="#FFF" stroke="none"/>
+<rect x="692" y="261" width="5" height="70" rx="2" fill="#086F67" stroke="none"/>
+<text x="705" y="273" font-size="14" fill="#086F67" font-weight="700" text-anchor="start">B04</text>
+<text x="705" y="299" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Дни сбоя</text>
+<text x="705" y="324" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">Пробный расчёт</text>
+<rect x="907" y="90" width="214" height="278" rx="10" fill="#DFEAF0" stroke="none"/>
+<text x="919" y="122" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Подтверждено</text>
+<rect x="915" y="142" width="198" height="96" rx="6" fill="#FFF" stroke="none"/>
+<rect x="915" y="155" width="5" height="70" rx="2" fill="#086F67" stroke="none"/>
+<text x="928" y="167" font-size="14" fill="#086F67" font-weight="700" text-anchor="start">B05</text>
+<text x="928" y="193" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Перенос данных</text>
+<text x="928" y="218" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">На проверочной копии</text>
+<rect x="915" y="248" width="198" height="96" rx="6" fill="#FFF" stroke="none"/>
+<rect x="915" y="261" width="5" height="70" rx="2" fill="#086F67" stroke="none"/>
+<text x="928" y="273" font-size="14" fill="#086F67" font-weight="700" text-anchor="start">B06</text>
+<text x="928" y="299" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Обновление</text>
+<text x="928" y="324" font-size="15" fill="#475F73" font-weight="400" text-anchor="start">У исполнителя</text>
+<text x="25" y="413" font-size="19" fill="#162F48" font-weight="700" text-anchor="start">Инструмент установлен. Изменение методики и экономия времени требуют отдельных решений.</text>
+<text x="25" y="450" font-size="17" fill="#475F73" font-weight="400" text-anchor="start">Охра — открытый вопрос. Состояние восстановлено по документам, колонки и номера условные.</text>
+</svg>

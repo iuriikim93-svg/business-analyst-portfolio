@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="594" viewBox="0 0 1140 594" role="img" aria-labelledby="n d" font-family="Arial, sans-serif"><title id="n">Путь от журнала событий до отчёта</title><desc id="d">Обращения, журналы и оценки поступают в локальную базу. На выходе сохраняются счётчики и версия расчёта.</desc>
+<rect x="0" y="0" width="1140" height="594" rx="14" fill="#F2F7F9" stroke="none"/>
+<rect x="0" y="0" width="1140" height="64" rx="12" fill="#162F48" stroke="none"/>
+<rect x="0" y="53" width="1140" height="11" rx="0" fill="#162F48" stroke="none"/>
+<text x="25" y="41" font-size="25" fill="white" font-weight="700" text-anchor="start">Путь от журнала событий до отчёта</text>
+<text x="1109" y="41" font-size="16" fill="#95EADD" font-weight="700" text-anchor="end">АРХИТЕКТУРА</text>
+<text x="26" y="110" font-size="16" fill="#475F73" font-weight="700" text-anchor="start">ИСТОЧНИКИ</text>
+<rect x="22" y="132" width="250" height="94" rx="7" fill="#FFFFFF" stroke="#C7D9DF"/>
+<text x="35" y="169" font-size="18" fill="#162F48" font-weight="700" text-anchor="start">Заявки и оценки</text>
+<text x="35" y="199" font-size="16" fill="#475F73" font-weight="400" text-anchor="start">ID, дата, отдел, балл</text>
+<rect x="22" y="243" width="250" height="94" rx="7" fill="#FFFFFF" stroke="#C7D9DF"/>
+<text x="35" y="280" font-size="18" fill="#162F48" font-weight="700" text-anchor="start">Журнал нарушений</text>
+<text x="35" y="310" font-size="16" fill="#475F73" font-weight="400" text-anchor="start">Вид события и время</text>
+<rect x="22" y="354" width="250" height="94" rx="7" fill="#FFFFFF" stroke="#C7D9DF"/>
+<text x="35" y="391" font-size="18" fill="#162F48" font-weight="700" text-anchor="start">Ручной экспорт</text>
+<text x="35" y="421" font-size="16" fill="#475F73" font-weight="400" text-anchor="start">Проверка и резерв</text>
+<path d="M277 286h12v-6l10 8-10 8v-6h-12Z" fill="#086F67"/>
+<text x="307" y="110" font-size="16" fill="#475F73" font-weight="700" text-anchor="start">ПОДГОТОВКА</text>
+<rect x="303" y="132" width="250" height="94" rx="7" fill="#FFFFFF" stroke="#C7D9DF"/>
+<text x="316" y="169" font-size="18" fill="#162F48" font-weight="700" text-anchor="start">Локальная база SQLite</text>
+<text x="316" y="199" font-size="16" fill="#475F73" font-weight="400" text-anchor="start">Загрузка изменений</text>
+<rect x="303" y="243" width="250" height="94" rx="7" fill="#FFFFFF" stroke="#C7D9DF"/>
+<text x="316" y="280" font-size="18" fill="#162F48" font-weight="700" text-anchor="start">Полнота и связи</text>
+<text x="316" y="310" font-size="16" fill="#475F73" font-weight="400" text-anchor="start">Пропуски, дубли, ID</text>
+<rect x="303" y="354" width="250" height="94" rx="7" fill="#FFFFFF" stroke="#C7D9DF"/>
+<text x="316" y="391" font-size="18" fill="#162F48" font-weight="700" text-anchor="start">Параметры выпуска</text>
+<text x="316" y="421" font-size="16" fill="#475F73" font-weight="400" text-anchor="start">Даты, группы, исключения</text>
+<path d="M558 286h12v-6l10 8-10 8v-6h-12Z" fill="#086F67"/>
+<text x="588" y="110" font-size="16" fill="#475F73" font-weight="700" text-anchor="start">РАСЧЁТ</text>
+<rect x="584" y="132" width="250" height="94" rx="7" fill="#D8F0EC" stroke="#C7D9DF"/>
+<text x="597" y="169" font-size="18" fill="#162F48" font-weight="700" text-anchor="start">Когорта заявок</text>
+<text x="597" y="199" font-size="16" fill="#475F73" font-weight="400" text-anchor="start">Время создания</text>
+<rect x="584" y="243" width="250" height="94" rx="7" fill="#D8F0EC" stroke="#C7D9DF"/>
+<text x="597" y="280" font-size="18" fill="#162F48" font-weight="700" text-anchor="start">События на момент</text>
+<text x="597" y="310" font-size="16" fill="#475F73" font-weight="400" text-anchor="start">Два флага и оценки</text>
+<rect x="584" y="354" width="250" height="94" rx="7" fill="#D8F0EC" stroke="#C7D9DF"/>
+<text x="597" y="391" font-size="18" fill="#162F48" font-weight="700" text-anchor="start">Счётчики по группам</text>
+<text x="597" y="421" font-size="16" fill="#475F73" font-weight="400" text-anchor="start">Округление в конце</text>
+<path d="M839 286h12v-6l10 8-10 8v-6h-12Z" fill="#086F67"/>
+<text x="869" y="110" font-size="16" fill="#475F73" font-weight="700" text-anchor="start">РЕЗУЛЬТАТ</text>
+<rect x="865" y="132" width="250" height="94" rx="7" fill="#FFFFFF" stroke="#C7D9DF"/>
+<text x="878" y="169" font-size="18" fill="#162F48" font-weight="700" text-anchor="start">Диаграммы и текст</text>
+<text x="878" y="199" font-size="16" fill="#475F73" font-weight="400" text-anchor="start">Проверяет сотрудник</text>
+<rect x="865" y="243" width="250" height="94" rx="7" fill="#FFFFFF" stroke="#C7D9DF"/>
+<text x="878" y="280" font-size="18" fill="#162F48" font-weight="700" text-anchor="start">Сводная по периодам</text>
+<text x="878" y="310" font-size="16" fill="#475F73" font-weight="400" text-anchor="start">Суммы до деления</text>
+<rect x="865" y="354" width="250" height="94" rx="7" fill="#FFFFFF" stroke="#C7D9DF"/>
+<text x="878" y="391" font-size="18" fill="#162F48" font-weight="700" text-anchor="start">Архив и сверка</text>
+<text x="878" y="421" font-size="16" fill="#475F73" font-weight="400" text-anchor="start">Входы, правила, итоги</text>
+<rect x="22" y="477" width="1095" height="91" rx="7" fill="#F9E8D8" stroke="none"/>
+<text x="43" y="511" font-size="19" fill="#9A490C" font-weight="700" text-anchor="start">Критическая развилка</text>
+<text x="43" y="544" font-size="18" fill="#162F48" font-weight="400" text-anchor="start">Пустой журнал при полном чтении означает отсутствие событий. Непрочитанный журнал требует проверки.</text>
+</svg>

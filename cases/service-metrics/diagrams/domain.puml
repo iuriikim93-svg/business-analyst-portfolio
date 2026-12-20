@@ -1,0 +1,67 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+!pragma layout smetana
+hide circle
+hide methods
+skinparam classBackgroundColor #F0F7FB
+skinparam classBorderColor #24718A
+skinparam classHeaderBackgroundColor #D4ECF4
+title Что хранится для повторного расчёта
+class "Выпуск" as Run {
+  run_id
+  start
+  end_exclusive
+  snapshot
+  group_version
+}
+class "Исключение" as Exclude {
+  start_day
+  end_day
+  reason
+}
+class "Строка выпуска" as Row {
+  run_id
+  ticket_id
+  group_at_cut
+  first_bad
+  follow_bad
+  follow_count
+}
+class "Обращение" as Ticket {
+  ticket_id
+  created_at
+  department
+}
+class "Нарушение" as Breach {
+  event_id
+  kind
+  happened_at
+}
+class "Оценка" as Rating {
+  rating
+  rated_at
+}
+Run "1" -- "0..*" Row : состав
+Run "1" -right- "0..*" Exclude : правила
+Row "0..*" -- "1" Ticket : запись
+Ticket "1" -- "0..*" Breach : журнал
+Ticket "1" -- "0..1" Rating : отзыв
+@enduml

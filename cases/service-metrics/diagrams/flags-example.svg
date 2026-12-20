@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="510" viewBox="0 0 1000 510" role="img" aria-labelledby="n d" font-family="Arial, sans-serif">
+<title id="n">Два ответа на один вопрос о сроках</title>
+<desc id="d">В срок выполнены шесть из восьми проверок SLA. Без просрочек прошли две из четырёх заявок. Три просрочки по S03 дают один невыполненный флаг.</desc>
+<rect width="1000" height="510" rx="14" fill="#F2F7F9"/>
+<path d="M0 64V14 Q0 0 14 0 H986 Q1000 0 1000 14 V64Z" fill="#162F48"/>
+<text x="24" y="41" font-size="25" fill="white" font-weight="700">Четыре заявки, восемь проверок срока</text>
+<text x="976" y="40" font-size="15" fill="#99E1D8" font-weight="700" text-anchor="end">УЧЕБНЫЙ ПРИМЕР · S01–S04</text>
+<g fill="#162F48" font-size="19" font-weight="700" text-anchor="middle">
+<text x="80" y="105">Заявка</text><text x="254" y="105">Первый ответ</text>
+<text x="529" y="105">Последующие ответы</text><text x="838" y="105">Без просрочек?</text>
+</g>
+<text x="80" y="151" font-size="21" font-weight="700" text-anchor="middle" fill="#162F48">S01</text>
+<rect x="144" y="123" width="220" height="43" rx="6" fill="#D8EFED"/>
+<text x="254" y="151" font-size="20" font-weight="500" text-anchor="middle" fill="#065D57">В срок</text>
+<rect x="374" y="123" width="310" height="43" rx="6" fill="#D8EFED"/>
+<text x="529" y="151" font-size="20" font-weight="500" text-anchor="middle" fill="#065D57">В срок</text>
+<rect x="696" y="123" width="284" height="43" rx="6" fill="#D8EFED"/>
+<text x="838" y="151" font-size="20" font-weight="500" text-anchor="middle" fill="#065D57">Да</text>
+<text x="80" y="202" font-size="21" font-weight="700" text-anchor="middle" fill="#162F48">S02</text>
+<rect x="144" y="174" width="220" height="43" rx="6" fill="#FFE8D8"/>
+<text x="254" y="202" font-size="20" font-weight="700" text-anchor="middle" fill="#9D3A0E">Просрочка</text>
+<rect x="374" y="174" width="310" height="43" rx="6" fill="#D8EFED"/>
+<text x="529" y="202" font-size="20" font-weight="500" text-anchor="middle" fill="#065D57">В срок</text>
+<rect x="696" y="174" width="284" height="43" rx="6" fill="#FFE8D8"/>
+<text x="838" y="202" font-size="20" font-weight="700" text-anchor="middle" fill="#9D3A0E">Нет</text>
+<text x="80" y="253" font-size="21" font-weight="700" text-anchor="middle" fill="#162F48">S03</text>
+<rect x="144" y="225" width="220" height="43" rx="6" fill="#D8EFED"/>
+<text x="254" y="253" font-size="20" font-weight="500" text-anchor="middle" fill="#065D57">В срок</text>
+<rect x="374" y="225" width="310" height="43" rx="6" fill="#FFE8D8"/>
+<text x="529" y="253" font-size="20" font-weight="700" text-anchor="middle" fill="#9D3A0E">3 просрочки → 1 флаг</text>
+<rect x="696" y="225" width="284" height="43" rx="6" fill="#FFE8D8"/>
+<text x="838" y="253" font-size="20" font-weight="700" text-anchor="middle" fill="#9D3A0E">Нет</text>
+<text x="80" y="304" font-size="21" font-weight="700" text-anchor="middle" fill="#162F48">S04</text>
+<rect x="144" y="276" width="220" height="43" rx="6" fill="#D8EFED"/>
+<text x="254" y="304" font-size="20" font-weight="500" text-anchor="middle" fill="#065D57">В срок</text>
+<rect x="374" y="276" width="310" height="43" rx="6" fill="#D8EFED"/>
+<text x="529" y="304" font-size="20" font-weight="500" text-anchor="middle" fill="#065D57">В срок</text>
+<rect x="696" y="276" width="284" height="43" rx="6" fill="#D8EFED"/>
+<text x="838" y="304" font-size="20" font-weight="500" text-anchor="middle" fill="#065D57">Да</text>
+<g font-weight="700">
+<rect x="144" y="341" width="540" height="90" rx="9" fill="#0B756D"/>
+<rect x="696" y="341" width="284" height="90" rx="9" fill="#223C56"/>
+<g fill="white" text-anchor="middle">
+<text x="414" y="376" font-size="24">SLA · 6 из 8 = 75%</text>
+<text x="414" y="408" font-size="18">Выполненные проверки</text>
+<text x="838" y="376" font-size="24">2 из 4 = 50%</text>
+<text x="838" y="408" font-size="18">Заявки без просрочек</text>
+</g></g>
+<text x="25" y="475" font-size="18" fill="#284761">В расчёте «в срок» означает, что в полном журнале нет события о нарушении соответствующего типа.</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="541" viewBox="0 0 1140 541" role="img" aria-labelledby="n d" font-family="Arial, sans-serif"><title id="n">Почему у одного отчёта два времени</title><desc id="d">12 и 13 июня — период создания. 14 июня приходят новые события. Меняется результат проверки без изменения когорты.</desc>
+<rect x="0" y="0" width="1140" height="541" rx="14" fill="#F2F7F9" stroke="none"/>
+<rect x="0" y="0" width="1140" height="64" rx="12" fill="#162F48" stroke="none"/>
+<rect x="0" y="53" width="1140" height="11" rx="0" fill="#162F48" stroke="none"/>
+<text x="25" y="41" font-size="25" fill="white" font-weight="700" text-anchor="start">Почему у одного отчёта два времени</text>
+<text x="1112" y="40" font-size="15" fill="#99E1D8" font-weight="700" text-anchor="end">УЧЕБНЫЙ ПРИМЕР   /   UTC</text>
+<text x="28" y="103" font-size="21" fill="#162F48" font-weight="700" text-anchor="start">01   Какие заявки созданы в периоде?</text>
+<rect x="255" y="118" width="236" height="38" rx="4" fill="#D8E9ED" stroke="none"/>
+<text x="375" y="143" font-size="18" fill="#162F48" font-weight="600" text-anchor="middle">12 июня</text>
+<rect x="255" y="162" width="1" height="149" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="495" y="118" width="236" height="38" rx="4" fill="#D8E9ED" stroke="none"/>
+<text x="615" y="143" font-size="18" fill="#162F48" font-weight="600" text-anchor="middle">13 июня</text>
+<rect x="495" y="162" width="1" height="149" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="735" y="118" width="346" height="38" rx="4" fill="#E3E7ED" stroke="none"/>
+<text x="910" y="143" font-size="18" fill="#162F48" font-weight="600" text-anchor="middle">14 июня</text>
+<rect x="735" y="162" width="1" height="149" rx="0" fill="#C7D9DF" stroke="none"/>
+<text x="27" y="204" font-size="19" fill="#162F48" font-weight="700" text-anchor="start">Старый SLA</text>
+<rect x="255" y="181" width="240" height="35" rx="4" fill="#B65620" stroke="none"/>
+<text x="375" y="205" font-size="17" fill="white" font-weight="700" text-anchor="middle">P01</text>
+<text x="27" y="257" font-size="19" fill="#162F48" font-weight="700" text-anchor="start">Общий период</text>
+<rect x="255" y="234" width="480" height="35" rx="4" fill="#0B746E" stroke="none"/>
+<text x="495" y="258" font-size="17" fill="white" font-weight="700" text-anchor="middle">P01, P02 и P03</text>
+<text x="27" y="304" font-size="18" fill="#162F48" font-weight="600" text-anchor="start">Заявка P03</text>
+<text x="255" y="304" font-size="18" fill="#475F73" font-weight="400" text-anchor="start">Создана 13 июня в 23:59</text>
+<text x="760" y="304" font-size="17" fill="#9A490C" font-weight="600" text-anchor="start">P04 в 00:00 уже за границей</text>
+<text x="522" y="202" font-size="18" fill="#9A490C" font-weight="400" text-anchor="start">Выгрузка остановилась в самом начале 13 июня</text>
+<text x="756" y="257" font-size="17" fill="#086F67" font-weight="600" text-anchor="start">Конец — 14 июня в 00:00</text>
+<rect x="28" y="328" width="1084" height="1" rx="0" fill="#C7D9DF" stroke="none"/>
+<text x="28" y="366" font-size="21" fill="#162F48" font-weight="700" text-anchor="start">02   Какие события уже известны?</text>
+<rect x="28" y="384" width="262" height="91" rx="8" fill="white" stroke="#C7D9DF"/>
+<text x="43" y="418" font-size="22" fill="#086F67" font-weight="700" text-anchor="start">12:00</text>
+<text x="43" y="451" font-size="19" fill="#162F48" font-weight="600" text-anchor="start">SLA 5/6  ·  CSAT 1/2</text>
+<rect x="301" y="384" width="262" height="91" rx="8" fill="white" stroke="#C7D9DF"/>
+<text x="316" y="418" font-size="22" fill="#9A490C" font-weight="700" text-anchor="start">13:00</text>
+<text x="316" y="451" font-size="19" fill="#162F48" font-weight="600" text-anchor="start">P03  ·  просрочка</text>
+<rect x="574" y="384" width="262" height="91" rx="8" fill="white" stroke="#C7D9DF"/>
+<text x="589" y="418" font-size="22" fill="#9A490C" font-weight="700" text-anchor="start">14:00</text>
+<text x="589" y="451" font-size="19" fill="#162F48" font-weight="600" text-anchor="start">P03  ·  оценка 4</text>
+<rect x="847" y="384" width="262" height="91" rx="8" fill="white" stroke="#C7D9DF"/>
+<text x="862" y="418" font-size="22" fill="#086F67" font-weight="700" text-anchor="start">15:00</text>
+<text x="862" y="451" font-size="19" fill="#162F48" font-weight="600" text-anchor="start">SLA 4/6  ·  CSAT 2/3</text>
+<text x="28" y="509" font-size="18" fill="#475F73" font-weight="400" text-anchor="start">14 июня. Между снимками состав один и тот же. У P03 успели появиться нарушение и оценка.</text>
+</svg>

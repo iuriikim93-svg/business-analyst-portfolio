@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="539" viewBox="0 0 1140 539" role="img" aria-labelledby="n d" font-family="Arial, sans-serif"><title id="n">От демонстрации до обновления у исполнителя</title><desc id="d">Вехи ноября и декабря 2026 года по записям проекта. Шкала событий, не учёт трудозатрат.</desc>
+<rect x="0" y="0" width="1140" height="539" rx="14" fill="#F2F7F9" stroke="none"/>
+<rect x="0" y="0" width="1140" height="64" rx="12" fill="#162F48" stroke="none"/>
+<rect x="0" y="53" width="1140" height="11" rx="0" fill="#162F48" stroke="none"/>
+<text x="25" y="41" font-size="25" fill="white" font-weight="700" text-anchor="start">От демонстрации до обновления у исполнителя</text>
+<text x="1109" y="41" font-size="16" fill="#95EADD" font-weight="700" text-anchor="end">2026   /   ВЕХИ</text>
+<rect x="388" y="79" width="75" height="34" rx="5" fill="#DCE9F0" stroke="none"/>
+<text x="425" y="102" font-size="17" fill="#162F48" font-weight="700" text-anchor="middle">16.11</text>
+<rect x="467" y="79" width="75" height="34" rx="5" fill="#DCE9F0" stroke="none"/>
+<text x="504" y="102" font-size="17" fill="#162F48" font-weight="700" text-anchor="middle">17.11</text>
+<rect x="546" y="79" width="75" height="34" rx="5" fill="#DCE9F0" stroke="none"/>
+<text x="583" y="102" font-size="17" fill="#162F48" font-weight="700" text-anchor="middle">18.11</text>
+<rect x="625" y="79" width="75" height="34" rx="5" fill="#DCE9F0" stroke="none"/>
+<text x="662" y="102" font-size="17" fill="#162F48" font-weight="700" text-anchor="middle">20.11</text>
+<rect x="704" y="79" width="75" height="34" rx="5" fill="#DCE9F0" stroke="none"/>
+<text x="741" y="102" font-size="17" fill="#162F48" font-weight="700" text-anchor="middle">27.11</text>
+<rect x="783" y="79" width="75" height="34" rx="5" fill="#DCE9F0" stroke="none"/>
+<text x="820" y="102" font-size="17" fill="#162F48" font-weight="700" text-anchor="middle">04.12</text>
+<text x="28" y="103" font-size="17" fill="#475F73" font-weight="700" text-anchor="start">Работа</text>
+<text x="886" y="103" font-size="17" fill="#475F73" font-weight="700" text-anchor="start">Контрольная точка</text>
+<rect x="14" y="126" width="1112" height="45" rx="5" fill="#FFF" stroke="none"/>
+<text x="25" y="155" font-size="15" fill="#086F67" font-weight="700" text-anchor="start">01</text>
+<text x="56" y="155" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Демонстрация и требования</text>
+<text x="885" y="155" font-size="16" fill="#162F48" font-weight="400" text-anchor="start">черновик ТЗ</text>
+<rect x="388" y="126" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="467" y="126" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="546" y="126" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="625" y="126" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="704" y="126" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="783" y="126" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="862" y="126" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="398" y="141" width="46" height="16" rx="5" fill="#5E87AB" stroke="none"/>
+<path d="M444 138l11 11 -11 11 -11 -11Z" fill="#162F48"/>
+<rect x="14" y="173" width="1112" height="45" rx="5" fill="#EDF4F7" stroke="none"/>
+<text x="25" y="202" font-size="15" fill="#086F67" font-weight="700" text-anchor="start">02</text>
+<text x="56" y="202" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Выбор источника SLA</text>
+<text x="885" y="202" font-size="16" fill="#162F48" font-weight="400" text-anchor="start">сверка журнала</text>
+<rect x="388" y="173" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="467" y="173" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="546" y="173" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="625" y="173" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="704" y="173" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="783" y="173" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="862" y="173" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="398" y="188" width="125" height="16" rx="5" fill="#5E87AB" stroke="none"/>
+<path d="M523 185l11 11 -11 11 -11 -11Z" fill="#162F48"/>
+<rect x="14" y="220" width="1112" height="45" rx="5" fill="#FFF" stroke="none"/>
+<text x="25" y="249" font-size="15" fill="#086F67" font-weight="700" text-anchor="start">03</text>
+<text x="56" y="249" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Прототип и первые эталоны</text>
+<text x="885" y="249" font-size="16" fill="#162F48" font-weight="400" text-anchor="start">шесть проверок</text>
+<rect x="388" y="220" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="467" y="220" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="546" y="220" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="625" y="220" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="704" y="220" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="783" y="220" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="862" y="220" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="477" y="235" width="46" height="16" rx="5" fill="#5E87AB" stroke="none"/>
+<path d="M523 232l11 11 -11 11 -11 -11Z" fill="#162F48"/>
+<rect x="14" y="267" width="1112" height="45" rx="5" fill="#EDF4F7" stroke="none"/>
+<text x="25" y="296" font-size="15" fill="#086F67" font-weight="700" text-anchor="start">04</text>
+<text x="56" y="296" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Окно и произвольный период</text>
+<text x="885" y="296" font-size="16" fill="#162F48" font-weight="400" text-anchor="start">пакет исполнителю</text>
+<rect x="388" y="267" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="467" y="267" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="546" y="267" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="625" y="267" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="704" y="267" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="783" y="267" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="862" y="267" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="556" y="282" width="46" height="16" rx="5" fill="#5E87AB" stroke="none"/>
+<path d="M602 279l11 11 -11 11 -11 -11Z" fill="#162F48"/>
+<rect x="14" y="314" width="1112" height="45" rx="5" fill="#FFF" stroke="none"/>
+<text x="25" y="343" font-size="15" fill="#086F67" font-weight="700" text-anchor="start">05</text>
+<text x="56" y="343" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">История за прошлый квартал</text>
+<text x="885" y="343" font-size="16" fill="#162F48" font-weight="400" text-anchor="start">седьмая проверка</text>
+<rect x="388" y="314" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="467" y="314" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="546" y="314" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="625" y="314" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="704" y="314" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="783" y="314" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="862" y="314" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="556" y="329" width="125" height="16" rx="5" fill="#27978A" stroke="none"/>
+<path d="M681 326l11 11 -11 11 -11 -11Z" fill="#086F67"/>
+<rect x="14" y="361" width="1112" height="45" rx="5" fill="#EDF4F7" stroke="none"/>
+<text x="25" y="390" font-size="15" fill="#086F67" font-weight="700" text-anchor="start">06</text>
+<text x="56" y="390" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Обновление на копии</text>
+<text x="885" y="390" font-size="16" fill="#162F48" font-weight="400" text-anchor="start">сохранены данные</text>
+<rect x="388" y="361" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="467" y="361" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="546" y="361" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="625" y="361" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="704" y="361" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="783" y="361" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="862" y="361" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="714" y="376" width="46" height="16" rx="5" fill="#27978A" stroke="none"/>
+<path d="M760 373l11 11 -11 11 -11 -11Z" fill="#086F67"/>
+<rect x="14" y="408" width="1112" height="45" rx="5" fill="#FFF" stroke="none"/>
+<text x="25" y="437" font-size="15" fill="#086F67" font-weight="700" text-anchor="start">07</text>
+<text x="56" y="437" font-size="16" fill="#162F48" font-weight="700" text-anchor="start">Исключения и установка</text>
+<text x="885" y="437" font-size="16" fill="#162F48" font-weight="400" text-anchor="start">получено подтверждение</text>
+<rect x="388" y="408" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="467" y="408" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="546" y="408" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="625" y="408" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="704" y="408" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="783" y="408" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="862" y="408" width="1" height="45" rx="0" fill="#C7D9DF" stroke="none"/>
+<rect x="793" y="423" width="46" height="16" rx="5" fill="#27978A" stroke="none"/>
+<path d="M839 420l11 11 -11 11 -11 -11Z" fill="#086F67"/>
+<text x="25" y="486" font-size="17" fill="#162F48" font-weight="500" text-anchor="start">Шкала по контрольным датам. Интервалы между колонками различны по числу календарных дней.</text>
+<text x="25" y="515" font-size="16" fill="#475F73" font-weight="400" text-anchor="start">Ромб обозначает последнее подтверждение в строке. Отдельный сентябрьский разбор CSAT предшествовал проекту.</text>
+</svg>
