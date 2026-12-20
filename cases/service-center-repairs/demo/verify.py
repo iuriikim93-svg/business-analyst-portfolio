@@ -2,6 +2,7 @@
 import csv
 from datetime import date
 from pathlib import Path
+from statistics import median
 import unittest
 
 BASE = Path(__file__).resolve().parent
@@ -92,7 +93,49 @@ def warranty_points(days):
     return 100 if days <= 4 else 80 if days <= 8 else 50
 
 
+def flow(rows):
+    """Один эпизод на ID. Дело с ошибкой остаётся в очереди до сверки."""
+    rows = list(distinct(rows, "repair_id"))
+    _, completed, _ = repairs(rows)
+    ages, times = {}, []
+    opening = 0
+    for row in rows:
+        accepted = date.fromisoformat(row["accepted_at"])
+        if accepted >= END:
+            continue
+        rid = row["repair_id"]
+        close = row["closed_at"]
+        if close and close < START.isoformat():
+            if all(row[k] and accepted.isoformat() <= row[k] <= close
+                   for k in ("issued_at", "documents_at")):
+                continue
+        if accepted < START:
+            opening += 1
+        if rid in completed:
+            times.append((date.fromisoformat(close) - accepted).days)
+        else:
+            ages[rid] = (END - accepted).days - 1
+    return opening, ages, sorted(times)
+
+
 class Checks(unittest.TestCase):
+    def test_kanban(self):
+        rows = load("repairs.csv")
+        incoming, closed, _ = repairs(rows)
+        opening, ages, times = flow(rows)
+        self.assertEqual(opening, 1)
+        self.assertEqual(opening + len(incoming) - len(closed), len(ages))
+        self.assertEqual(ages, {"R03": 28, "R04": 24, "R05": 20, "R06": 18, "R09": 12})
+        self.assertEqual(times, [3, 6, 7, 10])
+        self.assertEqual(median(times), 6.5)
+
+    def test_month_boundary(self):
+        rows = load("repairs.csv")
+        prior = dict(rows[0], repair_id="old", issued_at="2030-07-30",
+                     documents_at="2030-07-31", closed_at="2030-07-31")
+        future = dict(rows[2], repair_id="future", accepted_at="2030-09-01")
+        self.assertEqual(flow(rows + [prior, future, rows[1]]), flow(rows))
+
     def test_calendar_window(self):
         incoming, closed, errors = repairs(load("repairs.csv"))
         self.assertEqual(incoming, {f"R0{i}" for i in range(2, 10)})
@@ -138,6 +181,10 @@ def report():
     print(f"Август 2030. Принято {len(incoming)}. Закрыто {len(closed)}:", *sorted(closed))
     print("Закрытия входящего потока:", share(len(incoming & closed), len(incoming)))
     print("Проверить документы и выдачу:", *sorted(errors))
+    opening, ages, times = flow(load("repairs.csv"))
+    print(f"WIP: {opening} + {len(incoming)} - {len(closed)} = {len(ages)}")
+    print("Возраст открытых дел в днях:", ages)
+    print("Медиана цикла в днях:", median(times) if times else "н/д")
     print("Решено без направления:", share(len(solved), len(decided)))
     print("Охват решениями:", share(len(decided), len(decided | g["unknown"])))
     print(f"Статьи. Всего {total}, в формуле {included}. Вне диапазона:", *omitted)

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="594" viewBox="0 0 1240 594" role="img" aria-labelledby="title description" font-family="Arial, sans-serif"><title id="title">Поток ремонтов   /   31 августа 2030</title><desc id="description">Возраст указан с даты приёмки. Незавершённых дел 5. В первую очередь разгружаем закрытие и выясняем причину R09.</desc>
+<rect x="0" y="0" width="1240" height="594" rx="14" fill="#F1F6F8" stroke="none"/>
+<rect x="0" y="0" width="1240" height="64" rx="12" fill="#102D46" stroke="none"/>
+<rect x="0" y="48" width="1240" height="16" rx="0" fill="#102D46" stroke="none"/>
+<text x="26" y="41" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="start">Поток ремонтов   /   31 августа 2030</text>
+<text x="1210" y="40" font-size="16" fill="#82E1CC" font-weight="700" text-anchor="end">УЧЕБНЫЙ СРЕЗ</text>
+<rect x="18" y="84" width="234" height="439" rx="10" fill="#E1EBF0" stroke="none"/>
+<text x="32" y="115" font-size="18" fill="#143C52" font-weight="700" text-anchor="start">Диагностика</text>
+<text x="32" y="138" font-size="15" fill="#426078" font-weight="400" text-anchor="start">0 в работе · лимит 2</text>
+<rect x="260" y="84" width="234" height="439" rx="10" fill="#E1EBF0" stroke="none"/>
+<text x="274" y="115" font-size="18" fill="#143C52" font-weight="700" text-anchor="start">Ремонт</text>
+<text x="274" y="138" font-size="15" fill="#426078" font-weight="400" text-anchor="start">1 в работе · лимит 2</text>
+<rect x="268" y="156" width="218" height="111" rx="8" fill="#FFFFFF" stroke="none"/>
+<rect x="268" y="169" width="5" height="85" rx="2" fill="#AB5600" stroke="none"/>
+<text x="283" y="180" font-size="15" fill="#AB5600" font-weight="700" text-anchor="start">R03   /   28 дней</text>
+<text x="283" y="206" font-size="17" fill="#102E48" font-weight="700" text-anchor="start">Ожидание детали</text>
+<text x="283" y="228" font-size="17" fill="#102E48" font-weight="700" text-anchor="start">Подмена выдана</text>
+<text x="283" y="253" font-size="14" fill="#AB5600" font-weight="500" text-anchor="start">Блокировка · поставка</text>
+<rect x="502" y="84" width="234" height="439" rx="10" fill="#E1EBF0" stroke="none"/>
+<text x="516" y="115" font-size="18" fill="#143C52" font-weight="700" text-anchor="start">Выдача</text>
+<text x="516" y="138" font-size="15" fill="#426078" font-weight="400" text-anchor="start">1 в работе · лимит 2</text>
+<rect x="510" y="156" width="218" height="111" rx="8" fill="#FFFFFF" stroke="none"/>
+<rect x="510" y="169" width="5" height="85" rx="2" fill="#225976" stroke="none"/>
+<text x="525" y="180" font-size="15" fill="#225976" font-weight="700" text-anchor="start">R04   /   24 дня</text>
+<text x="525" y="206" font-size="17" fill="#102E48" font-weight="700" text-anchor="start">Работы закончены</text>
+<text x="525" y="228" font-size="17" fill="#102E48" font-weight="700" text-anchor="start">Нужно выдать</text>
+<text x="525" y="253" font-size="14" fill="#225976" font-weight="500" text-anchor="start">Проверить срок выдачи</text>
+<rect x="744" y="84" width="234" height="439" rx="10" fill="#E1EBF0" stroke="none"/>
+<text x="758" y="115" font-size="18" fill="#143C52" font-weight="700" text-anchor="start">Закрытие</text>
+<text x="758" y="138" font-size="15" fill="#426078" font-weight="400" text-anchor="start">3 в работе · лимит 2</text>
+<rect x="752" y="156" width="218" height="111" rx="8" fill="#FFFFFF" stroke="none"/>
+<rect x="752" y="169" width="5" height="85" rx="2" fill="#225976" stroke="none"/>
+<text x="767" y="180" font-size="15" fill="#225976" font-weight="700" text-anchor="start">R05   /   20 дней</text>
+<text x="767" y="206" font-size="17" fill="#102E48" font-weight="700" text-anchor="start">Прибор выдан</text>
+<text x="767" y="228" font-size="17" fill="#102E48" font-weight="700" text-anchor="start">Нет закрытия</text>
+<text x="767" y="253" font-size="14" fill="#225976" font-weight="500" text-anchor="start">Проверить запись</text>
+<rect x="752" y="276" width="218" height="111" rx="8" fill="#FFFFFF" stroke="none"/>
+<rect x="752" y="289" width="5" height="85" rx="2" fill="#225976" stroke="none"/>
+<text x="767" y="300" font-size="15" fill="#225976" font-weight="700" text-anchor="start">R06   /   18 дней</text>
+<text x="767" y="326" font-size="17" fill="#102E48" font-weight="700" text-anchor="start">Документы готовы</text>
+<text x="767" y="348" font-size="17" fill="#102E48" font-weight="700" text-anchor="start">Дело открыто</text>
+<text x="767" y="373" font-size="14" fill="#225976" font-weight="500" text-anchor="start">На дату среза</text>
+<rect x="752" y="396" width="218" height="111" rx="8" fill="#FFFFFF" stroke="none"/>
+<rect x="752" y="409" width="5" height="85" rx="2" fill="#AB5600" stroke="none"/>
+<text x="767" y="420" font-size="15" fill="#AB5600" font-weight="700" text-anchor="start">R09   /   12 дней</text>
+<text x="767" y="446" font-size="17" fill="#102E48" font-weight="700" text-anchor="start">Есть закрытие</text>
+<text x="767" y="468" font-size="17" fill="#102E48" font-weight="700" text-anchor="start">Нет документов</text>
+<text x="767" y="493" font-size="14" fill="#AB5600" font-weight="500" text-anchor="start">Блокировка · сверка</text>
+<rect x="986" y="84" width="234" height="439" rx="10" fill="#E1EBF0" stroke="none"/>
+<text x="1000" y="115" font-size="18" fill="#143C52" font-weight="700" text-anchor="start">Завершено</text>
+<text x="1000" y="138" font-size="15" fill="#426078" font-weight="400" text-anchor="start">4 за август</text>
+<rect x="994" y="156" width="218" height="111" rx="8" fill="#FFFFFF" stroke="none"/>
+<rect x="994" y="169" width="5" height="85" rx="2" fill="#006D61" stroke="none"/>
+<text x="1009" y="180" font-size="15" fill="#006D61" font-weight="700" text-anchor="start">R01   /   R02</text>
+<text x="1009" y="206" font-size="17" fill="#102E48" font-weight="700" text-anchor="start">Принят в июле /</text>
+<text x="1009" y="228" font-size="17" fill="#102E48" font-weight="700" text-anchor="start">принят в августе</text>
+<text x="1009" y="253" font-size="14" fill="#006D61" font-weight="500" text-anchor="start">Оба закрыты в августе</text>
+<rect x="994" y="276" width="218" height="111" rx="8" fill="#FFFFFF" stroke="none"/>
+<rect x="994" y="289" width="5" height="85" rx="2" fill="#006D61" stroke="none"/>
+<text x="1009" y="300" font-size="15" fill="#006D61" font-weight="700" text-anchor="start">R07   /   R08</text>
+<text x="1009" y="326" font-size="17" fill="#102E48" font-weight="700" text-anchor="start">Приняты и закрыты</text>
+<text x="1009" y="348" font-size="17" fill="#102E48" font-weight="700" text-anchor="start">в августе</text>
+<text x="1009" y="373" font-size="14" fill="#006D61" font-weight="500" text-anchor="start">Подтверждено</text>
+<text x="25" y="563" font-size="17" fill="#294E64" font-weight="400" text-anchor="start">Возраст указан с даты приёмки. Незавершённых дел 5. В первую очередь разгружаем закрытие и выясняем причину R09.</text>
+</svg>
