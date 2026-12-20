@@ -1,0 +1,52 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+skinparam ActivityBackgroundColor #EAF6FB
+skinparam ActivityBorderColor #2A6B90
+skinparam ActivityDiamondBackgroundColor #FFF1CF
+skinparam ActivityDiamondBorderColor #A76815
+title Проверка до выдачи · логическая модель
+actor "Менеджер" as M
+participant "Процесс CRM" as P
+database "Данные сделки" as D
+actor "Сопровождение" as S
+M -> P : Запуск для одной сделки
+P -> D : Товары и связанные устройства
+D --> P : Позиции, количества и типы
+opt Есть комплектное ПО
+ P -> D : Получить записи по оборудованию
+ D --> P : Комплектные позиции
+end
+P -> D : Найти прямые связи со сделкой
+D --> P : Отдельные позиции
+P -> P : Сверить назначения и количество
+alt Критичное расхождение
+ P --> M : Остановить и объяснить
+ M -> S : Запросить исправление
+ S -> D : Уточнить связь
+ note over M,P : Нужен новый запуск
+else Только предупреждение
+ P --> M : Показать причину
+ M -> P : Подтвердить или отказаться
+ P --> M : Готово либо остановлено
+else Условия выполнены
+ P --> M : Состав готов
+end
+@enduml

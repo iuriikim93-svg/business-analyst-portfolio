@@ -1,0 +1,39 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+skinparam ActivityBackgroundColor #EAF6FB
+skinparam ActivityBorderColor #2A6B90
+skinparam ActivityDiamondBackgroundColor #FFF1CF
+skinparam ActivityDiamondBorderColor #A76815
+title Февраль 2024 · вторая позиция отправлена отдельно
+actor "Менеджер" as M
+participant "Процесс CRM" as P
+database "Записи сделки" as D
+actor "Поддержка" as T
+actor "Клиент" as C
+M -> P : Запустить выдачу
+P -> D : Найти оборудование и его ПО
+D --> P : Контроллер с комплектной лицензией
+P -> C : Письмо с одной позицией
+note over P,D : Отдельное ПО не вошло\nв состав письма
+T -> D : Сопоставить товары и выданное
+T -> D : Подготовить прямую связь со сделкой
+T -> C : Дослать дополнительную позицию
+@enduml
