@@ -18,7 +18,12 @@ MIME = {
     ".bpmn": "application/xml",
     ".puml": "text/plain",
 }
-REFERENCES = ("https://www.iiba.org/", "https://scrumguides.org/", "https://kanbanguides.org/")
+REFERENCES = (
+    "https://www.iiba.org/",
+    "https://scrumguides.org/",
+    "https://kanbanguides.org/",
+    "https://iuriikim93-svg.github.io/business-analyst-portfolio/service-center-repairs/",
+)
 
 
 def page_id(path):
