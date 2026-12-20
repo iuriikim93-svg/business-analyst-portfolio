@@ -2,7 +2,9 @@
 
 Я обследую бизнес-процессы, проверяю причины проблем по данным и довожу требования до испытаний. В каждом кейсе показываю, какое решение изменилось после проверки и что удалось подтвердить.
 
-**Рекомендую начать с [реорганизации сервисного центра](cases/service-center-repairs/README.md).** От незакрытых заказов до первого партнёрского сервиса. [За минуту — мой вклад и результаты](cases/service-center-repairs/README.md#за-минуту) · [Пять частей рассказа](cases/service-center-repairs/README.md#история-проекта) · [BPMN](cases/service-center-repairs/process-models.md) · [UML](cases/service-center-repairs/uml.md)
+**[Читать интерактивную книгу «От одного сервисного центра до партнёрской сети»](https://iuriikim93-svg.github.io/business-analyst-portfolio/service-center-repairs/)**
+
+Как я принял сервисный центр без полноценной передачи дел и подготовил его к работе с региональными партнёрами. [Мой вклад за минуту](cases/service-center-repairs/README.md#за-минуту) · [Результаты](cases/service-center-repairs/results.md) · [BPMN](cases/service-center-repairs/process-models.md) · [UML](cases/service-center-repairs/uml.md)
 
 | Кейс | Мой вклад и результат проверки | Артефакт для быстрого просмотра |
 |---|---|---|
