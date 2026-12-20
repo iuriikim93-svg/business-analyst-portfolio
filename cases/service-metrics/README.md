@@ -2,7 +2,7 @@
 
 **SLA и CSAT · Автоматизация отчётности поддержки · 2026**
 
-[Все кейсы](../../README.md) · [Сразу к результатам](results.md) · [Читать историю](story/01-friday.md) · [Проверить расчёт](demo/analysis.md)
+[Все кейсы](../../README.md) · **[Читать интерактивную книгу](https://iuriikim93-svg.github.io/business-analyst-portfolio/service-metrics/)** · [Сразу к результатам](results.md) · [Читать историю](story/01-friday.md) · [Проверить расчёт](demo/analysis.md)
 
 **8 242 обращения сверены по ID** · **83 обращения на границе квартала** · **7 проверок выпуска по эталонам**
 
