@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="600" viewBox="0 0 1080 600" role="img" aria-labelledby="n d" font-family="Arial, sans-serif">
+<title id="n">Создание службы и автоматизация · хронология по месяцам</title><desc id="d">Две части календаря. Выдача обратной связи происходит на месяц позже проверяемых обращений.</desc>
+<rect width="1080" height="600" rx="14" fill="#F8F5F0"/>
+<path d="M0 66V14Q0 0 14 0H1066Q1080 0 1080 14V66Z" fill="#382442"/>
+<text x="30" y="43" fill="#FFFFFF" font-size="26" font-weight="700">Создание службы и автоматизация · хронология по месяцам</text>
+<text x="310" y="104" font-size="18" font-weight="700" fill="#5B375C" text-anchor="start">2025</text>
+<text x="652" y="104" font-size="18" font-weight="700" fill="#5B375C" text-anchor="start">2026</text>
+<rect x="302" y="118" width="49" height="406" rx="1" fill="#EEE5ED"/>
+<text x="326" y="143" font-size="16" font-weight="600" fill="#5B375C" text-anchor="middle">Июл</text>
+<rect x="353" y="118" width="49" height="406" rx="1" fill="#EEE5ED"/>
+<text x="377" y="143" font-size="16" font-weight="600" fill="#5B375C" text-anchor="middle">Авг</text>
+<rect x="404" y="118" width="49" height="406" rx="1" fill="#EEE5ED"/>
+<text x="428" y="143" font-size="16" font-weight="600" fill="#5B375C" text-anchor="middle">Сен</text>
+<rect x="455" y="118" width="49" height="406" rx="1" fill="#EEE5ED"/>
+<text x="479" y="143" font-size="16" font-weight="600" fill="#5B375C" text-anchor="middle">Окт</text>
+<rect x="506" y="118" width="49" height="406" rx="1" fill="#EEE5ED"/>
+<text x="530" y="143" font-size="16" font-weight="600" fill="#5B375C" text-anchor="middle">Ноя</text>
+<rect x="557" y="118" width="49" height="406" rx="1" fill="#EEE5ED"/>
+<text x="581" y="143" font-size="16" font-weight="600" fill="#5B375C" text-anchor="middle">Дек</text>
+<rect x="645" y="118" width="49" height="406" rx="1" fill="#E3ECE9"/>
+<text x="669" y="143" font-size="16" font-weight="600" fill="#5B375C" text-anchor="middle">Апр</text>
+<rect x="696" y="118" width="49" height="406" rx="1" fill="#E3ECE9"/>
+<text x="720" y="143" font-size="16" font-weight="600" fill="#5B375C" text-anchor="middle">Май</text>
+<rect x="747" y="118" width="49" height="406" rx="1" fill="#E3ECE9"/>
+<text x="771" y="143" font-size="16" font-weight="600" fill="#5B375C" text-anchor="middle">Июн</text>
+<rect x="798" y="118" width="49" height="406" rx="1" fill="#E3ECE9"/>
+<text x="822" y="143" font-size="16" font-weight="600" fill="#5B375C" text-anchor="middle">Июл</text>
+<rect x="849" y="118" width="49" height="406" rx="1" fill="#E3ECE9"/>
+<text x="873" y="143" font-size="16" font-weight="600" fill="#5B375C" text-anchor="middle">Авг</text>
+<rect x="900" y="118" width="49" height="406" rx="1" fill="#E3ECE9"/>
+<text x="924" y="143" font-size="16" font-weight="600" fill="#5B375C" text-anchor="middle">Сен</text>
+<rect x="951" y="118" width="49" height="406" rx="1" fill="#E3ECE9"/>
+<text x="975" y="143" font-size="16" font-weight="600" fill="#5B375C" text-anchor="middle">Окт</text>
+<rect x="1002" y="118" width="49" height="406" rx="1" fill="#E3ECE9"/>
+<text x="1026" y="143" font-size="16" font-weight="600" fill="#5B375C" text-anchor="middle">Ноя</text>
+<text x="622" y="144" font-size="17" font-weight="700" fill="#5B375C" text-anchor="start">//</text>
+<text x="25" y="181" font-size="19" font-weight="500" fill="#372D42" text-anchor="start">Аудит и опрос клиентов</text>
+<rect x="305" y="160" width="43" height="29" rx="6" fill="#5B375C"/>
+<text x="25" y="226" font-size="19" font-weight="500" fill="#372D42" text-anchor="start">Стандарты и обучение</text>
+<rect x="407" y="205" width="196" height="29" rx="6" fill="#5B375C"/>
+<text x="25" y="271" font-size="19" font-weight="500" fill="#372D42" text-anchor="start">Правила контроля</text>
+<rect x="648" y="250" width="145" height="29" rx="6" fill="#096B61"/>
+<text x="25" y="316" font-size="19" font-weight="500" fill="#372D42" text-anchor="start">Месяц обращений</text>
+<rect x="750" y="295" width="145" height="29" rx="6" fill="#096B61"/>
+<text x="25" y="361" font-size="19" font-weight="500" fill="#372D42" text-anchor="start">Выдача результатов</text>
+<rect x="801" y="340" width="145" height="29" rx="6" fill="#096B61"/>
+<text x="25" y="406" font-size="19" font-weight="500" fill="#372D42" text-anchor="start">Обследование</text>
+<rect x="903" y="385" width="94" height="29" rx="6" fill="#A74322"/>
+<text x="25" y="451" font-size="19" font-weight="500" fill="#372D42" text-anchor="start">Подготовка инструмента</text>
+<rect x="954" y="430" width="94" height="29" rx="6" fill="#A74322"/>
+<text x="25" y="496" font-size="19" font-weight="500" fill="#372D42" text-anchor="start">Передача и поддержка</text>
+<rect x="1005" y="475" width="43" height="29" rx="6" fill="#A74322"/>
+<text x="30" y="566" font-size="18" font-weight="500" fill="#372D42" text-anchor="start">Январь–март 2026 года опущены. Полосы отмечают месяцы работ, а не занятость команды.</text>
+
+</svg>

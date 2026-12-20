@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="425" viewBox="0 0 1080 425" role="img" aria-labelledby="n d" font-family="Arial, sans-serif">
+<title id="n">Проверка расшифровки на 50 звонках</title><desc id="d">Сравнение объёма слов в сыром тексте до и после обработки аудио.</desc>
+<rect width="1080" height="425" rx="14" fill="#F8F5F0"/>
+<path d="M0 66V14Q0 0 14 0H1066Q1080 0 1080 14V66Z" fill="#382442"/>
+<text x="30" y="43" fill="#FFFFFF" font-size="26" font-weight="700">Проверка расшифровки на 50 звонках</text>
+<text x="30" y="105" font-size="21" font-weight="700" fill="#5B375C" text-anchor="start">Объём распознанного текста на одних и тех же записях</text>
+<text x="30" y="162" font-size="19" font-weight="500" fill="#372D42" text-anchor="start">Первый результат</text>
+<rect x="280" y="136" width="650" height="37" rx="6" fill="#E6DFD6"/>
+<rect x="280" y="136" width="456.44525752884886" height="37" rx="6" fill="#A74322"/>
+<text x="1042" y="162" font-size="22" font-weight="700" fill="#5B375C" text-anchor="end">12 475</text>
+<text x="30" y="230" font-size="19" font-weight="500" fill="#372D42" text-anchor="start">После подготовки звука</text>
+<rect x="280" y="204" width="650" height="37" rx="6" fill="#E6DFD6"/>
+<rect x="280" y="204" width="649.3048128342245" height="37" rx="6" fill="#096B61"/>
+<text x="1042" y="230" font-size="22" font-weight="700" fill="#5B375C" text-anchor="end">17 746</text>
+<text x="30" y="298" font-size="19" font-weight="500" fill="#372D42" text-anchor="start">Для сравнения</text>
+<rect x="280" y="272" width="650" height="37" rx="6" fill="#E6DFD6"/>
+<rect x="280" y="272" width="650" height="37" rx="6" fill="#5B375C"/>
+<text x="1042" y="298" font-size="22" font-weight="700" fill="#5B375C" text-anchor="end">17 765</text>
+<text x="30" y="361" font-size="21" font-weight="700" fill="#5B375C" text-anchor="start">Разница с контрольным прогоном сократилась с 5 290 до 19 слов.</text>
+<text x="30" y="395" font-size="19" font-weight="500" fill="#372D42" text-anchor="start">Точность отдельных реплик по объёму текста определить нельзя.</text>
+
+</svg>

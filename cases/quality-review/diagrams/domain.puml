@@ -1,0 +1,80 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+skinparam ActivityBackgroundColor #EAF6FB
+skinparam ActivityBorderColor #2A6B90
+skinparam ActivityDiamondBackgroundColor #FFF1CF
+skinparam ActivityDiamondBorderColor #A76815
+title От периода до основания оценки
+hide methods
+hide circle
+skinparam nodesep 55
+skinparam ranksep 46
+skinparam classBackgroundColor #E8F4F4
+skinparam classBorderColor #216257
+class "Месяц" as M {
+  период
+  версия
+}
+class "Редакция" as R {
+  действует с
+  набор критериев
+}
+class "Квота" as K {
+  сотрудник
+  канал
+  основные и резерв
+}
+class "Назначение" as N {
+  проверяющий
+  роль в наборе
+}
+class "Обращение" as T {
+  ID
+  канал
+}
+class "Замена" as X {
+  исходный ID
+  новый ID
+  причина
+}
+class "Карточка" as C {
+  статус
+  решение человека
+}
+class "Оценка" as O {
+  критерий
+  балл
+  основание
+}
+class "Отчёт" as D {
+  сотрудник
+  версия отчёта
+}
+M "0..*" -- "1" R
+M "1" -- "1..*" K
+K "1" -- "0..*" N
+N "0..*" -- "1" T
+N "1" -- "0..1" X
+N "1" -- "0..1" C
+C "1" *-- "1..*" O
+M "1" -- "0..*" D
+D "0..*" -- "1..*" C
+@enduml

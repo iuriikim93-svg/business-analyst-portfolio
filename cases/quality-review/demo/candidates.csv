@@ -1,0 +1,7 @@
+id,agent,channel,route,eligible
+Q01,A,text,main,1
+Q02,A,call,main,0
+Q03,A,text,special,1
+Q04,A,call,reserve,1
+Q05,B,call,main,1
+Q06,B,text,additional,1
