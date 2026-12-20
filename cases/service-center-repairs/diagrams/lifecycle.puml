@@ -1,0 +1,62 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 13
+skinparam roundcorner 12
+skinparam Padding 7
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #E1F1FA
+skinparam ParticipantBorderColor #2C678C
+skinparam ParticipantBackgroundColor #E6F3FA
+skinparam RectangleBorderColor #82A4BB
+skinparam UsecaseBackgroundColor #EFF8FB
+skinparam UsecaseBorderColor #327694
+skinparam ActivityBackgroundColor #EAF6FB
+skinparam ActivityBorderColor #2A6B90
+skinparam ActivityDiamondBackgroundColor #FFF1CF
+skinparam ActivityDiamondBorderColor #A76815
+skinparam StateBackgroundColor #EBF5FB
+skinparam StateBorderColor #24597B
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+!pragma layout smetana
+title Состояния обращения и ремонтного дела
+state "Удалённая диагностика" as Intake
+state "Решено удалённо" as Remote #D9F6EB
+state "Ожидает поступления" as Transit
+state "Диагностика в СЦ" as Diagnosis
+state "Ожидает согласования" as Approval
+state "Ожидает деталей" as Parts
+state "В работе" as Working
+state "Контроль" as Check
+state "Готово к выдаче" as Ready
+state "Выдано" as Issued
+state "Закрыто" as Closed #D9F6EB
+state "Отказ от сметы *" as Refused #FFF1CF
+[*] --> Intake
+Intake --> Remote : клиент подтвердил решение
+Remote --> [*]
+Intake --> Transit : направление согласовано
+Transit --> Diagnosis : приём зафиксирован
+Diagnosis --> Approval : требуется оплата
+Diagnosis --> Working : гарантия, детали есть
+Diagnosis --> Parts : гарантия, нужны детали
+Approval --> Refused : отказ клиента
+Refused --> [*] : граница примера
+Approval --> Parts : согласие и оплата, деталей нет
+Approval --> Working : согласие и оплата, всё в наличии
+Parts --> Working : комплект получен
+Working --> Check : работы завершены
+Check --> Working : повторный дефект *
+Check --> Ready : проверка пройдена
+Ready --> Issued : клиент получил прибор
+Issued --> Closed : документы оформлены, дело закрыто
+Closed --> [*]
+@enduml

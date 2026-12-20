@@ -1,0 +1,57 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+hide footbox
+autonumber
+actor "Клиент" as Client
+participant "Поддержка" as Help
+participant "Администратор" as Desk
+participant "Инженер СЦ" as Engineer
+title AS-IS   /   Диагноз после пересылки
+alt Обращение в поддержку
+ Client -> Help : Нет связи с прибором
+ Help --> Client : Отправьте прибор в сервис
+else Обращение в мастерскую
+ Client -> Desk : Нужен ремонт
+ Desk --> Client : Порядок отправки
+end
+Client -> Desk : Прибор и описание проблемы
+... Ожидание рейса из офиса ...
+Desk -> Engineer : Прибор и жалоба
+Engineer -> Engineer : Проверить канал связи
+alt Причина в настройках
+ Engineer -> Engineer : Исправить профиль подключения
+ note over Help, Engineer
+   Программную причину можно было
+   проверить до отправки.
+ end note
+else Дефект оборудования
+ Engineer -> Engineer : Ремонт после согласования
+end
+opt Клиент запрашивает статус
+ Client -> Help : Когда будет готово?
+ Help -> Desk : Уточнить состояние заказа
+ Desk --> Help : Текущий этап
+ Help --> Client : Передать ответ
+end
+... Обратный рейс ...
+Engineer --> Desk : Исправный прибор
+Desk --> Client : Выдача и документы
+@enduml

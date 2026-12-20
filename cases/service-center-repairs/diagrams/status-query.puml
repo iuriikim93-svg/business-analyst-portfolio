@@ -1,0 +1,54 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 13
+skinparam roundcorner 12
+skinparam Padding 7
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #E1F1FA
+skinparam ParticipantBorderColor #2C678C
+skinparam ParticipantBackgroundColor #E6F3FA
+skinparam RectangleBorderColor #82A4BB
+skinparam UsecaseBackgroundColor #EFF8FB
+skinparam UsecaseBorderColor #327694
+skinparam ActivityBackgroundColor #EAF6FB
+skinparam ActivityBorderColor #2A6B90
+skinparam ActivityDiamondBackgroundColor #FFF1CF
+skinparam ActivityDiamondBorderColor #A76815
+skinparam StateBackgroundColor #EBF5FB
+skinparam StateBorderColor #24597B
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+title Как клиент получает статус без звонка
+hide footbox
+autonumber
+actor "Клиент" as U
+boundary "Сайт или портал\nподдержки" as Web
+control "Сервис проверки\nстатуса" as S
+participant "Service Desk" as SD
+U -> Web : Ввести номер обращения
+Web -> S : Запросить статус по номеру
+S -> SD : Найти связанное дело
+alt Статус доступен
+ SD --> S : Текущий этап
+ S --> Web : Публичное название этапа
+ Web --> U : «В работе»
+else Нет доступного дела *
+ SD --> S : Нет результата
+ S --> Web : Нейтральное сообщение
+ Web --> U : Проверить номер или обратиться в ТП
+else Источник недоступен *
+ S --> Web : Время ожидания истекло
+ Web --> U : Повторить позже или обратиться в ТП
+end
+legend bottom
+  * Проектные исключения. Модель не задаёт интерфейс API или способ авторизации.
+endlegend
+@enduml

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="366" viewBox="0 0 1040 366" role="img" aria-labelledby="name desc" font-family="Arial, sans-serif">
+<title id="name">Годовая нагрузка сервисного центра и структура ремонтов</title>
+<desc id="desc">Число ремонтов в 2022 году принято за 100. В 2023 году индекс достиг 167. Доля гарантии увеличилась с 42 до 66 процентов.</desc>
+<rect width="1040" height="366" fill="#F2F7FA" rx="14"/>
+<g fill="#102D46">
+<text x="34" y="46" font-size="26" font-weight="700">Как изменилась нагрузка на мастерскую</text>
+<text x="34" y="79" font-size="17">Индекс объёма ремонтов · весь 2022 год = 100</text>
+<rect x="588" y="64" width="17" height="17" rx="3" fill="#11766E"/>
+<text x="615" y="79" font-size="17">Гарантийные</text>
+<rect x="765" y="64" width="17" height="17" rx="3" fill="#285578"/>
+<text x="792" y="79" font-size="17">Негарантийные</text>
+<path d="M34 104H1006 M34 290H1006" stroke="#C9D9E2"/>
+<g font-size="15" font-weight="700" fill="#496276" text-anchor="end">
+<text x="835" y="133">ВСЕГО</text><text x="1004" y="133">ДОЛЯ ГАРАНТИИ</text>
+</g>
+<g font-size="21" font-weight="700">
+<text x="34" y="183">2022</text><text x="34" y="255">2023</text>
+<path d="M111 148H268V202H111Z M111 220H520V274H111Z" fill="#11766E"/>
+<path d="M268 148H481V202H268Z M520 220H729V274H520Z" fill="#285578"/>
+<g text-anchor="middle" fill="#FFFFFF">
+<text x="190" y="183">42</text><text x="375" y="183">58</text><text x="316" y="255">110</text><text x="625" y="255">57</text>
+</g>
+<g text-anchor="end" font-size="25">
+<text x="835" y="184">100</text><text x="835" y="256">167</text>
+<text x="1002" y="184" fill="#11766E">42%</text><text x="1002" y="256" fill="#11766E">66%</text>
+</g></g>
+<text x="34" y="322" font-size="19" font-weight="700">Весь чистый прирост дали гарантийные ремонты.</text>
+<text x="34" y="348" font-size="16" fill="#496276">Единая база для обоих лет. Значения округлены. Источник — годовая сводка сервисного центра.</text>
+</g></svg>

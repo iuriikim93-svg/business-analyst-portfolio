@@ -1,0 +1,56 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+hide footbox
+autonumber
+actor "Клиент" as Client
+participant "Поддержка" as Help
+participant "Администратор" as Desk
+participant "Инженер СЦ" as Engineer
+title TO-BE   /   Общая история до отправки
+Client -> Help : Нет связи с прибором
+Help -> Client : Проверить настройки и кабель
+Client --> Help : Результат проверки
+opt Нужна консультация
+ Help -> Engineer : Жалоба и уже проверенные причины
+ Engineer --> Help : Дополнительный тест или осмотр
+end
+alt Настройки исправлены
+ Help -> Client : Повторите выгрузку
+ Client --> Help : Передача восстановлена
+ Help -> Help : Закрыть обращение без ремонта
+else Нужен очный осмотр
+ Help -> Desk : Карта ТП, прибор, результаты тестов
+ Help --> Client : Порядок отправки
+ Client -> Desk : Передать прибор
+ Desk -> Engineer : Прибор и карта ТП
+ Engineer --> Desk : Диагноз, гарантия, состав работ
+ opt Платная ветка
+   Desk -> Client : Смета с номером редакции
+   Client --> Desk : Согласие на эту редакцию
+   Desk -> Desk : Проверить подтверждение оплаты
+ end
+ Desk -> Engineer : Основание для работ
+ Engineer --> Desk : Результат и выходной контроль
+ Desk --> Client : Исправный прибор и документы
+ Client --> Desk : Подтверждение получения
+ Desk -> Desk : Закрыть дело
+end
+@enduml

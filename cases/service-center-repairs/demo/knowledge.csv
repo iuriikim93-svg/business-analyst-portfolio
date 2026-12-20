@@ -1,0 +1,6 @@
+batch,topic,articles,in_formula
+K01,diagnosis,3,1
+K02,assembly,2,1
+K03,inspection,1,1
+K04,calibration,2,0
+K05,field_test,1,0

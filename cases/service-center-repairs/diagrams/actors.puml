@@ -1,0 +1,58 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 13
+skinparam roundcorner 12
+skinparam Padding 7
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #E1F1FA
+skinparam ParticipantBorderColor #2C678C
+skinparam ParticipantBackgroundColor #E6F3FA
+skinparam RectangleBorderColor #82A4BB
+skinparam UsecaseBackgroundColor #EFF8FB
+skinparam UsecaseBorderColor #327694
+skinparam ActivityBackgroundColor #EAF6FB
+skinparam ActivityBorderColor #2A6B90
+skinparam ActivityDiamondBackgroundColor #FFF1CF
+skinparam ActivityDiamondBorderColor #A76815
+skinparam StateBackgroundColor #EBF5FB
+skinparam StateBorderColor #24597B
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+!pragma layout smetana
+left to right direction
+title Участники и цели обращения
+actor "Клиент" as User
+actor "Поддержка" as Help
+rectangle "Сопровождение ремонта" {
+ usecase "Заявить о проблеме" as Case
+ usecase "Определить необходимость\nотправки" as Check
+ usecase "Изучить карту\nдиагностики" as Read
+ usecase "Принять прибор" as Accept
+ usecase "Согласовать\nплатные работы" as Quote
+ usecase "Узнать статус" as Status
+ usecase "Внести результат\nремонта и проверки" as Log
+ usecase "Оформить выдачу" as Return
+}
+actor "Администратор СЦ" as Admin
+actor "Инженер СЦ" as Engineer
+User -- Case
+User -- Quote
+User -- Status
+Help -- Case
+Help -- Check
+Help -- Status
+Check -- Engineer
+Read -- Engineer
+Accept -- Admin
+Quote -- Admin
+Log -- Engineer
+Return -- Admin
+@enduml

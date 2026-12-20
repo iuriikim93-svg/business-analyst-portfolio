@@ -1,0 +1,231 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions" targetNamespace="urn:case:service:as-is">
+  <bpmn:process id="Process" name="Заявка на ремонт до проверки причины" isExecutable="false">
+    <bpmn:laneSet id="LaneSet">
+      <bpmn:lane id="Lane0" name="Поддержка">
+        <bpmn:flowNodeRef>N_a</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N_b</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane1" name="Администратор СЦ">
+        <bpmn:flowNodeRef>N_c</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N_d</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N_e</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N_f</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N_l</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N_m</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N_n</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane2" name="Инженер СЦ">
+        <bpmn:flowNodeRef>N_g</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N_h</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N_i</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N_j</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N_k</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="N_a" name="Запрос в ТП">
+      <bpmn:outgoing>Flow0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="N_b" name="Направить прибор в сервис">
+      <bpmn:incoming>Flow0</bpmn:incoming>
+      <bpmn:outgoing>Flow1</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:startEvent id="N_c" name="Запрос в СЦ">
+      <bpmn:outgoing>Flow2</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="N_d" gatewayDirection="Converging">
+      <bpmn:incoming>Flow1</bpmn:incoming>
+      <bpmn:incoming>Flow2</bpmn:incoming>
+      <bpmn:outgoing>Flow3</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="N_e" name="Принять прибор в офисе">
+      <bpmn:incoming>Flow3</bpmn:incoming>
+      <bpmn:outgoing>Flow4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="N_f" name="Дождаться рейса в мастерскую">
+      <bpmn:incoming>Flow4</bpmn:incoming>
+      <bpmn:outgoing>Flow5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="N_g" name="Провести диагностику">
+      <bpmn:incoming>Flow5</bpmn:incoming>
+      <bpmn:outgoing>Flow6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="N_h" name="Причина?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow6</bpmn:incoming>
+      <bpmn:outgoing>Flow7</bpmn:outgoing>
+      <bpmn:outgoing>Flow8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="N_i" name="Исправить настройки ПО">
+      <bpmn:incoming>Flow7</bpmn:incoming>
+      <bpmn:outgoing>Flow9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="N_j" name="Выполнить аппаратный ремонт">
+      <bpmn:incoming>Flow8</bpmn:incoming>
+      <bpmn:outgoing>Flow10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="N_k" gatewayDirection="Converging">
+      <bpmn:incoming>Flow9</bpmn:incoming>
+      <bpmn:incoming>Flow10</bpmn:incoming>
+      <bpmn:outgoing>Flow11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="N_l" name="Дождаться обратного рейса">
+      <bpmn:incoming>Flow11</bpmn:incoming>
+      <bpmn:outgoing>Flow12</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="N_m" name="Оформить выдачу клиенту">
+      <bpmn:incoming>Flow12</bpmn:incoming>
+      <bpmn:outgoing>Flow13</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="N_n" name="Выдано">
+      <bpmn:incoming>Flow13</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow0" sourceRef="N_a" targetRef="N_b"/>
+    <bpmn:sequenceFlow id="Flow1" sourceRef="N_b" targetRef="N_d"/>
+    <bpmn:sequenceFlow id="Flow2" sourceRef="N_c" targetRef="N_d"/>
+    <bpmn:sequenceFlow id="Flow3" sourceRef="N_d" targetRef="N_e"/>
+    <bpmn:sequenceFlow id="Flow4" sourceRef="N_e" targetRef="N_f"/>
+    <bpmn:sequenceFlow id="Flow5" sourceRef="N_f" targetRef="N_g"/>
+    <bpmn:sequenceFlow id="Flow6" sourceRef="N_g" targetRef="N_h"/>
+    <bpmn:sequenceFlow id="Flow7" sourceRef="N_h" targetRef="N_i" name="ПО"/>
+    <bpmn:sequenceFlow id="Flow8" sourceRef="N_h" targetRef="N_j" name="Узел"/>
+    <bpmn:sequenceFlow id="Flow9" sourceRef="N_i" targetRef="N_k"/>
+    <bpmn:sequenceFlow id="Flow10" sourceRef="N_j" targetRef="N_k"/>
+    <bpmn:sequenceFlow id="Flow11" sourceRef="N_k" targetRef="N_l"/>
+    <bpmn:sequenceFlow id="Flow12" sourceRef="N_l" targetRef="N_m"/>
+    <bpmn:sequenceFlow id="Flow13" sourceRef="N_m" targetRef="N_n"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Process">
+      <bpmndi:BPMNShape id="DI_Lane0" bpmnElement="Lane0" isHorizontal="true">
+        <dc:Bounds x="0" y="43" width="1695" height="206"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane1" bpmnElement="Lane1" isHorizontal="true">
+        <dc:Bounds x="0" y="249" width="1695" height="206"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane2" bpmnElement="Lane2" isHorizontal="true">
+        <dc:Bounds x="0" y="455" width="1695" height="267"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_N_a" bpmnElement="N_a">
+        <dc:Bounds x="69" y="128" width="34" height="34"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="31" y="172" width="110" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_N_b" bpmnElement="N_b">
+        <dc:Bounds x="156" y="107" width="184" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_N_c" bpmnElement="N_c">
+        <dc:Bounds x="69" y="333" width="34" height="34"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="31" y="377" width="110" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_N_d" bpmnElement="N_d" isMarkerVisible="true">
+        <dc:Bounds x="224" y="326" width="48" height="48"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_N_e" bpmnElement="N_e">
+        <dc:Bounds x="338" y="312" width="184" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_N_f" bpmnElement="N_f">
+        <dc:Bounds x="560" y="312" width="184" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_N_g" bpmnElement="N_g">
+        <dc:Bounds x="560" y="513" width="184" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_N_h" bpmnElement="N_h" isMarkerVisible="true">
+        <dc:Bounds x="811" y="527" width="48" height="48"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="780" y="487" width="110" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_N_i" bpmnElement="N_i">
+        <dc:Bounds x="938" y="468" width="184" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_N_j" bpmnElement="N_j">
+        <dc:Bounds x="938" y="604" width="184" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_N_k" bpmnElement="N_k" isMarkerVisible="true">
+        <dc:Bounds x="1181" y="527" width="48" height="48"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_N_l" bpmnElement="N_l">
+        <dc:Bounds x="1113" y="312" width="184" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_N_m" bpmnElement="N_m">
+        <dc:Bounds x="1328" y="312" width="184" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_N_n" bpmnElement="N_n">
+        <dc:Bounds x="1554" y="333" width="34" height="34"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1516" y="377" width="110" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow0" bpmnElement="Flow0">
+        <di:waypoint x="103" y="145"/>
+        <di:waypoint x="156" y="145"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow1" bpmnElement="Flow1">
+        <di:waypoint x="248" y="183"/>
+        <di:waypoint x="248" y="326"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow2" bpmnElement="Flow2">
+        <di:waypoint x="103" y="350"/>
+        <di:waypoint x="224" y="350"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow3" bpmnElement="Flow3">
+        <di:waypoint x="272" y="350"/>
+        <di:waypoint x="338" y="350"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow4" bpmnElement="Flow4">
+        <di:waypoint x="522" y="350"/>
+        <di:waypoint x="560" y="350"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow5" bpmnElement="Flow5">
+        <di:waypoint x="652" y="388"/>
+        <di:waypoint x="652" y="513"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow6" bpmnElement="Flow6">
+        <di:waypoint x="744" y="551"/>
+        <di:waypoint x="811" y="551"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow7" bpmnElement="Flow7">
+        <di:waypoint x="859" y="551"/>
+        <di:waypoint x="900" y="551"/>
+        <di:waypoint x="900" y="506"/>
+        <di:waypoint x="938" y="506"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="864" y="477" width="32" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow8" bpmnElement="Flow8">
+        <di:waypoint x="835" y="575"/>
+        <di:waypoint x="835" y="642"/>
+        <di:waypoint x="938" y="642"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="872" y="614" width="33" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow9" bpmnElement="Flow9">
+        <di:waypoint x="1122" y="506"/>
+        <di:waypoint x="1205" y="506"/>
+        <di:waypoint x="1205" y="527"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow10" bpmnElement="Flow10">
+        <di:waypoint x="1122" y="642"/>
+        <di:waypoint x="1205" y="642"/>
+        <di:waypoint x="1205" y="575"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow11" bpmnElement="Flow11">
+        <di:waypoint x="1205" y="527"/>
+        <di:waypoint x="1205" y="388"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow12" bpmnElement="Flow12">
+        <di:waypoint x="1297" y="350"/>
+        <di:waypoint x="1328" y="350"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow13" bpmnElement="Flow13">
+        <di:waypoint x="1512" y="350"/>
+        <di:waypoint x="1554" y="350"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

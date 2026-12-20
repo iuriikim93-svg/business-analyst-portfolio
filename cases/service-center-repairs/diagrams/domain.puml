@@ -1,0 +1,84 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+!pragma layout smetana
+hide circle
+hide methods
+skinparam classBackgroundColor #F0F7FB
+skinparam classBorderColor #24718A
+skinparam classHeaderBackgroundColor #D4ECF4
+skinparam ranksep 85
+skinparam nodesep 92
+title TO-BE   /   Объекты и связи одного эпизода
+class "Обращение ТП" as Contact {
+  ticket_id
+  reported_at
+  decision
+  verified_at
+}
+class "Карта ТП" as Card {
+  card_id
+  symptom
+  checks
+  conclusion
+}
+class "Ремонтное дело" as Repair {
+  repair_id
+  accepted_at
+  issued_at
+  documents_at
+  closed_at
+}
+class "Экземпляр" as Unit {
+  unit_id
+  model
+}
+class "Смета" as Quote {
+  quote_id
+  revision
+  amount
+  approved_at
+}
+class "Проверка" as Check {
+  check_id
+  type
+  attempt
+  result
+}
+class "Выдача подмены" as Loan {
+  loan_id
+  issued_at
+  returned_at
+}
+class "Операция склада" as Stock {
+  movement_id
+  part_id
+  operation
+  quantity
+}
+Contact "1" -right- "0..1" Card : проверка
+Contact "1" -down- "0..1" Repair
+Repair "0..*" -- "1" Unit : основной
+Repair "1" -- "0..*" Quote : цена
+Repair "1" -- "0..*" Check : тест
+Repair "1" -- "0..*" Stock : детали
+Repair "1" -right- "0..*" Loan : выдача
+Loan "0..*" -- "1" Unit : подмена
+@enduml

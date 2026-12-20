@@ -1,0 +1,10 @@
+ticket_id,decision,confirmed,window_elapsed,referred_again,is_test
+T-101,remote,1,1,0,0
+T-102,refer,0,1,0,0
+T-103,refer,0,1,0,0
+T-104,local,1,1,0,0
+T-105,remote,1,0,0,0
+T-106,remote,1,1,1,0
+T-107,unknown,0,0,0,0
+T-108,remote,1,1,0,1
+T-101,remote,1,1,0,0
