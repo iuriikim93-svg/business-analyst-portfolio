@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" targetNamespace="urn:portfolio:support:Target" id="Defs_Target">
+<bpmn:process id="Process_Target" name="Проверка передачи диалога" isExecutable="false">
+<bpmn:laneSet id="Lanes">
+<bpmn:lane id="Lane_bot" name="Бот"><bpmn:flowNodeRef>N_a</bpmn:flowNodeRef><bpmn:flowNodeRef>N_b</bpmn:flowNodeRef></bpmn:lane>
+<bpmn:lane id="Lane_sys" name="Система"><bpmn:flowNodeRef>N_c</bpmn:flowNodeRef><bpmn:flowNodeRef>N_d</bpmn:flowNodeRef><bpmn:flowNodeRef>N_e</bpmn:flowNodeRef><bpmn:flowNodeRef>N_i</bpmn:flowNodeRef><bpmn:flowNodeRef>N_j</bpmn:flowNodeRef><bpmn:flowNodeRef>N_k</bpmn:flowNodeRef></bpmn:lane>
+<bpmn:lane id="Lane_eng" name="Инженер"><bpmn:flowNodeRef>N_f</bpmn:flowNodeRef><bpmn:flowNodeRef>N_g</bpmn:flowNodeRef><bpmn:flowNodeRef>N_h</bpmn:flowNodeRef></bpmn:lane>
+</bpmn:laneSet>
+<bpmn:startEvent id="N_a" name="Нужен человек"><bpmn:outgoing>Flow_ab</bpmn:outgoing></bpmn:startEvent>
+<bpmn:task id="N_b" name="Передать контекст"><bpmn:incoming>Flow_ab</bpmn:incoming><bpmn:outgoing>Flow_bc</bpmn:outgoing></bpmn:task>
+<bpmn:task id="N_c" name="Проверить назначение"><bpmn:incoming>Flow_bc</bpmn:incoming><bpmn:outgoing>Flow_cd</bpmn:outgoing></bpmn:task>
+<bpmn:exclusiveGateway id="N_d" name="Один адресат в нужной линии?" gatewayDirection="Diverging"><bpmn:incoming>Flow_cd</bpmn:incoming><bpmn:outgoing>Flow_de</bpmn:outgoing><bpmn:outgoing>Flow_di</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:task id="N_e" name="Оповестить инженера"><bpmn:incoming>Flow_de</bpmn:incoming><bpmn:outgoing>Flow_ef</bpmn:outgoing></bpmn:task>
+<bpmn:task id="N_f" name="Проверить сигнал и приём"><bpmn:incoming>Flow_ef</bpmn:incoming><bpmn:outgoing>Flow_fg</bpmn:outgoing></bpmn:task>
+<bpmn:exclusiveGateway id="N_g" name="Принято?" gatewayDirection="Diverging"><bpmn:incoming>Flow_fg</bpmn:incoming><bpmn:outgoing>Flow_gh</bpmn:outgoing><bpmn:outgoing>Flow_gi</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:endEvent id="N_h" name="Диалог принят"><bpmn:incoming>Flow_gh</bpmn:incoming></bpmn:endEvent>
+<bpmn:exclusiveGateway id="N_i" gatewayDirection="Converging"><bpmn:incoming>Flow_gi</bpmn:incoming><bpmn:incoming>Flow_di</bpmn:incoming><bpmn:outgoing>Flow_ij</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:task id="N_j" name="Передать на контроль"><bpmn:incoming>Flow_ij</bpmn:incoming><bpmn:outgoing>Flow_jk</bpmn:outgoing></bpmn:task>
+<bpmn:endEvent id="N_k" name="Ручной разбор"><bpmn:incoming>Flow_jk</bpmn:incoming></bpmn:endEvent>
+<bpmn:sequenceFlow id="Flow_ab" sourceRef="N_a" targetRef="N_b"/>
+<bpmn:sequenceFlow id="Flow_bc" sourceRef="N_b" targetRef="N_c"/>
+<bpmn:sequenceFlow id="Flow_cd" sourceRef="N_c" targetRef="N_d"/>
+<bpmn:sequenceFlow id="Flow_de" sourceRef="N_d" targetRef="N_e" name="Да"/>
+<bpmn:sequenceFlow id="Flow_ef" sourceRef="N_e" targetRef="N_f"/>
+<bpmn:sequenceFlow id="Flow_fg" sourceRef="N_f" targetRef="N_g"/>
+<bpmn:sequenceFlow id="Flow_gh" sourceRef="N_g" targetRef="N_h" name="Да"/>
+<bpmn:sequenceFlow id="Flow_gi" sourceRef="N_g" targetRef="N_i" name="Нет"/>
+<bpmn:sequenceFlow id="Flow_di" sourceRef="N_d" targetRef="N_i" name="Нет"/>
+<bpmn:sequenceFlow id="Flow_ij" sourceRef="N_i" targetRef="N_j"/>
+<bpmn:sequenceFlow id="Flow_jk" sourceRef="N_j" targetRef="N_k"/>
+</bpmn:process>
+<bpmndi:BPMNDiagram id="Diagram_Target"><bpmndi:BPMNPlane id="Plane_Target" bpmnElement="Process_Target">
+<bpmndi:BPMNShape id="DI_Lane_bot" bpmnElement="Lane_bot"><dc:Bounds x="20" y="90" width="1400" height="142"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="DI_Lane_sys" bpmnElement="Lane_sys"><dc:Bounds x="20" y="232" width="1400" height="279"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="DI_Lane_eng" bpmnElement="Lane_eng"><dc:Bounds x="20" y="511" width="1400" height="203"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="DI_N_a" bpmnElement="N_a"><dc:Bounds x="131" y="137" width="38" height="38"/><bpmndi:BPMNLabel><dc:Bounds x="82.5" y="183" width="135" height="36"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="DI_N_b" bpmnElement="N_b"><dc:Bounds x="252" y="117" width="194" height="78"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="DI_N_c" bpmnElement="N_c"><dc:Bounds x="252" y="366" width="194" height="78"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="DI_N_d" bpmnElement="N_d"><dc:Bounds x="527" y="377" width="56" height="56"/><bpmndi:BPMNLabel><dc:Bounds x="472" y="452" width="166" height="36"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="DI_N_e" bpmnElement="N_e"><dc:Bounds x="673" y="366" width="194" height="78"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="DI_N_f" bpmnElement="N_f"><dc:Bounds x="673" y="561" width="194" height="78"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="DI_N_g" bpmnElement="N_g"><dc:Bounds x="959" y="572" width="56" height="56"/><bpmndi:BPMNLabel><dc:Bounds x="904" y="647" width="166" height="36"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="DI_N_h" bpmnElement="N_h"><dc:Bounds x="1211" y="581" width="38" height="38"/><bpmndi:BPMNLabel><dc:Bounds x="1162.5" y="627" width="135" height="36"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="DI_N_i" bpmnElement="N_i"><dc:Bounds x="959" y="267" width="56" height="56"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="DI_N_j" bpmnElement="N_j"><dc:Bounds x="1083" y="256" width="194" height="78"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="DI_N_k" bpmnElement="N_k"><dc:Bounds x="1331" y="276" width="38" height="38"/><bpmndi:BPMNLabel><dc:Bounds x="1282.5" y="322" width="135" height="36"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="DI_Flow_ab" bpmnElement="Flow_ab"><di:waypoint x="169" y="156"/><di:waypoint x="252" y="156"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="DI_Flow_bc" bpmnElement="Flow_bc"><di:waypoint x="349" y="195"/><di:waypoint x="349" y="366"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="DI_Flow_cd" bpmnElement="Flow_cd"><di:waypoint x="446" y="405"/><di:waypoint x="527" y="405"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="DI_Flow_de" bpmnElement="Flow_de"><di:waypoint x="583" y="405"/><di:waypoint x="673" y="405"/><bpmndi:BPMNLabel><dc:Bounds x="607" y="375" width="38" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="DI_Flow_ef" bpmnElement="Flow_ef"><di:waypoint x="770" y="444"/><di:waypoint x="770" y="561"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="DI_Flow_fg" bpmnElement="Flow_fg"><di:waypoint x="867" y="600"/><di:waypoint x="959" y="600"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="DI_Flow_gh" bpmnElement="Flow_gh"><di:waypoint x="1015" y="600"/><di:waypoint x="1211" y="600"/><bpmndi:BPMNLabel><dc:Bounds x="1082" y="568" width="38" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="DI_Flow_gi" bpmnElement="Flow_gi"><di:waypoint x="987" y="572"/><di:waypoint x="987" y="323"/><bpmndi:BPMNLabel><dc:Bounds x="1000" y="459" width="38" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="DI_Flow_di" bpmnElement="Flow_di"><di:waypoint x="555" y="377"/><di:waypoint x="555" y="295"/><di:waypoint x="959" y="295"/><bpmndi:BPMNLabel><dc:Bounds x="574" y="314" width="38" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="DI_Flow_ij" bpmnElement="Flow_ij"><di:waypoint x="1015" y="295"/><di:waypoint x="1083" y="295"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="DI_Flow_jk" bpmnElement="Flow_jk"><di:waypoint x="1277" y="295"/><di:waypoint x="1331" y="295"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>

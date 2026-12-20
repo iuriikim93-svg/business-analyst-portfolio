@@ -1,0 +1,21 @@
+ticket,line,topic,route,assigned_line,assignments,notice,accepted,outcome
+D01,A,Первый запуск,reply,,0,0,0,yes
+D02,A,Срок подписки,reply,,0,0,0,unknown
+D03,A,Обновление программы,reply,,0,0,0,yes
+D04,A,Подключение к сети,reply,,0,0,0,no
+D05,A,Замена лицензии,rule,,0,0,0,unknown
+D06,A,Контроллер не включается,rule,A,1,0,0,unknown
+D07,A,Проверка настройки,request,A,1,1,1,yes
+D08,A,Формат файла,unknown,A,1,1,1,yes
+D09,A,Гарантийный вопрос,request,A,1,1,0,unknown
+D10,A,Потеря сигнала,unknown,A,1,1,1,no
+D11,B,Номер версии,reply,,0,0,0,yes
+D12,B,Калибровка,reply,,0,0,0,unknown
+D13,B,Статус станции,reply,,0,0,0,yes
+D14,B,Личный кабинет,reply,,0,0,0,yes
+D15,B,Запрос на ремонт,rule,B,2,1,1,yes
+D16,B,Прибор упал,rule,B,1,1,1,yes
+D17,B,Настройка сети,request,B,1,1,1,yes
+D18,B,Запрос файла,unknown,A,1,1,1,unknown
+D19,B,Консультация по замене,request,B,1,1,1,unknown
+D20,B,Ошибка обновления,unknown,B,1,1,1,yes

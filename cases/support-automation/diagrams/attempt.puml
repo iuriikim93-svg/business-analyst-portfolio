@@ -1,0 +1,17 @@
+@startuml
+title Одна попытка передачи
+state "Запрошена" as Asked
+state "Назначена" as Assigned
+state "Доставлена" as Delivered
+state "Принята" as Accepted
+state "На контроле" as Control
+[*] --> Asked
+Asked --> Assigned : назначить [один сотрудник нужной линии]
+Assigned --> Delivered : уведомить
+Delivered --> Accepted : принять
+Asked --> Control : нет адресата или чужая линия
+Assigned --> Control : два назначения или нет сигнала
+Delivered --> Control : срок ожидания истёк
+Control --> [*] : передать на ручной разбор
+Accepted --> [*]
+@enduml

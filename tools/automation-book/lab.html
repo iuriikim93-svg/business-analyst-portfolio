@@ -1,0 +1,22 @@
+<section class="lab" aria-label="Интерактивная сверка передачи">
+<div class="labhead">
+  <div class="lab-title">Смена поддержки</div>
+  <div class="segments" role="group" aria-label="Выбор линии">
+    <button data-line="AB" aria-pressed="true">Обе</button>
+    <button data-line="A" aria-pressed="false">Линия A</button>
+    <button data-line="B" aria-pressed="false">Линия B</button>
+  </div>
+</div>
+<div class="labscores" id="scores" aria-live="polite"></div>
+<div class="worktop"><div>Выберите диалог</div><button id="fix">Исправить передачи</button></div>
+<div id="cells" role="group" aria-label="Учебные диалоги"></div>
+<div class="legend"><span>● Без перевода</span><span>✓ Приём</span><span>! Проверить</span></div>
+<div class="evidence" aria-live="polite">
+  <div id="caseName"></div>
+  <div id="caseRoute"></div>
+  <div id="steps"></div>
+  <div id="cause"></div>
+  <div id="nextcheck"></div>
+</div>
+<div id="explain"></div>
+</section>

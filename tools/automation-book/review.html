@@ -1,0 +1,23 @@
+<section class="lab review" aria-label="Учебная проверка ответов ИИ">
+  <div class="labhead">
+    <div class="lab-title">Решение за вами</div>
+    <div id="review-progress"></div>
+  </div>
+  <div class="reviewnav" role="group" aria-label="Выберите пример"></div>
+  <div class="evidence" id="question-card" aria-live="polite">
+    <div id="query-line"></div>
+    <p id="query"></p>
+    <div class="answer-card"><b>Ответ бота</b><div id="proposal"></div></div>
+    <div id="reference"></div>
+  </div>
+  <div id="judge">
+    <button id="approve" type="button">Принять ответ</button>
+    <button id="reject" type="button">Вернуть на доработку</button>
+  </div>
+  <div id="verdict" aria-live="polite" hidden>
+    <strong id="verdict-title"></strong>
+    <p id="verdict-reason"></p>
+    <button id="advance" type="button">Дальше →</button>
+  </div>
+  <div class="reviewfoot"><span id="score"></span><button id="review-reset" type="button">Начать заново</button></div>
+</section>
