@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="596" viewBox="0 0 1080 596" role="img" aria-labelledby="n d" font-family="Arial, sans-serif">
+<title id="n">Сроки задач проекта и открытие сайта</title><desc id="d">Пять подзадач и общий проект, диаграмма с мая 2022 до мая 2023 года.</desc>
+<rect width="1080" height="596" rx="14" fill="#F0F5F8"/>
+<path d="M0 66V14Q0 0 14 0H1066Q1080 0 1080 14V66Z" fill="#132B55"/>
+<text x="30" y="43" fill="#FFFFFF" font-size="26" font-weight="700">Сроки задач проекта и открытие сайта</text>
+<text x="284" y="106" font-size="18" font-weight="700" fill="#193E76" text-anchor="start">2022</text>
+<text x="790" y="105" font-size="18" font-weight="700" fill="#193E76" text-anchor="start">2023</text>
+<rect x="280" y="125" width="58.295000000000016" height="355" rx="0" fill="#E2EBF4"/>
+<text x="310.14750000000004" y="151" font-size="17" font-weight="700" fill="#193E76" text-anchor="middle">Май</text>
+<rect x="340.295" y="125" width="56.349999999999966" height="355" rx="0" fill="#E2EBF4"/>
+<text x="369.47" y="151" font-size="17" font-weight="700" fill="#193E76" text-anchor="middle">Июн</text>
+<rect x="398.645" y="125" width="58.295000000000016" height="355" rx="0" fill="#E2EBF4"/>
+<text x="428.7925" y="151" font-size="17" font-weight="700" fill="#193E76" text-anchor="middle">Июл</text>
+<rect x="458.94" y="125" width="58.295000000000016" height="355" rx="0" fill="#E2EBF4"/>
+<text x="489.0875" y="151" font-size="17" font-weight="700" fill="#193E76" text-anchor="middle">Авг</text>
+<rect x="519.235" y="125" width="56.35000000000002" height="355" rx="0" fill="#E2EBF4"/>
+<text x="548.4100000000001" y="151" font-size="17" font-weight="700" fill="#193E76" text-anchor="middle">Сен</text>
+<rect x="577.585" y="125" width="58.29499999999996" height="355" rx="0" fill="#E2EBF4"/>
+<text x="607.7325000000001" y="151" font-size="17" font-weight="700" fill="#193E76" text-anchor="middle">Окт</text>
+<rect x="637.88" y="125" width="56.35000000000002" height="355" rx="0" fill="#E2EBF4"/>
+<text x="667.0550000000001" y="151" font-size="17" font-weight="700" fill="#193E76" text-anchor="middle">Ноя</text>
+<rect x="696.23" y="125" width="58.29500000000007" height="355" rx="0" fill="#E2EBF4"/>
+<text x="726.3775" y="151" font-size="17" font-weight="700" fill="#193E76" text-anchor="middle">Дек</text>
+<rect x="756.5250000000001" y="125" width="58.29499999999996" height="355" rx="0" fill="#E3ECE9"/>
+<text x="786.6725000000001" y="151" font-size="17" font-weight="700" fill="#193E76" text-anchor="middle">Янв</text>
+<rect x="816.82" y="125" width="52.45999999999992" height="355" rx="0" fill="#E3ECE9"/>
+<text x="844.05" y="151" font-size="17" font-weight="700" fill="#193E76" text-anchor="middle">Фев</text>
+<rect x="871.28" y="125" width="58.29500000000007" height="355" rx="0" fill="#E3ECE9"/>
+<text x="901.4275" y="151" font-size="17" font-weight="700" fill="#193E76" text-anchor="middle">Мар</text>
+<rect x="931.575" y="125" width="56.35000000000002" height="355" rx="0" fill="#E3ECE9"/>
+<text x="960.75" y="151" font-size="17" font-weight="700" fill="#193E76" text-anchor="middle">Апр</text>
+<rect x="989.9250000000001" y="125" width="58.29499999999996" height="355" rx="0" fill="#E3ECE9"/>
+<text x="1020.0725" y="151" font-size="17" font-weight="700" fill="#193E76" text-anchor="middle">Май</text>
+<text x="26" y="196" font-size="18" font-weight="500" fill="#193E76" text-anchor="start">Вывод бренда</text>
+<rect x="287.78" y="177" width="707.98" height="24" rx="5" fill="#193E76"/>
+<text x="26" y="247" font-size="18" font-weight="500" fill="#193E76" text-anchor="start">Лендинг</text>
+<rect x="338.35" y="228" width="562.105" height="24" rx="5" fill="#6586A8"/>
+<text x="26" y="298" font-size="18" font-weight="500" fill="#193E76" text-anchor="start">Перевод руководств</text>
+<rect x="527.015" y="279" width="320.92500000000007" height="24" rx="5" fill="#6586A8"/>
+<text x="26" y="349" font-size="18" font-weight="500" fill="#193E76" text-anchor="start">Испытания техники</text>
+<rect x="614.54" y="330" width="272.30000000000007" height="24" rx="5" fill="#6586A8"/>
+<text x="26" y="400" font-size="18" font-weight="700" fill="#096B61" text-anchor="start">Линия поддержки</text>
+<rect x="628.155" y="381" width="270.355" height="24" rx="5" fill="#096B61"/>
+<text x="26" y="451" font-size="18" font-weight="500" fill="#193E76" text-anchor="start">Общие правила бренда</text>
+<rect x="807.095" y="432" width="238.90499999999997" height="24" rx="5" fill="#6586A8"/>
+<path d="M801.26 119V489" stroke="#BC5C24" stroke-dasharray="6 4" stroke-width="3"/>
+<text x="801.26" y="508" font-size="17" font-weight="700" fill="#9D4417" text-anchor="middle">24 января · сайт открыт</text>
+<text x="1037" y="448" font-size="22" font-weight="700" fill="#193E76" text-anchor="start">→</text>
+<text x="28" y="557" font-size="18" font-weight="500" fill="#17334A" text-anchor="start">Общая задача закрыта 4 мая 2023 года. Работа над правилами продолжалась до апреля 2024 года.</text>
+
+</svg>

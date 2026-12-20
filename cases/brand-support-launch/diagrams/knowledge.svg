@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="446" viewBox="0 0 1080 446" role="img" aria-labelledby="n d" font-family="Arial, sans-serif">
+<title id="n">Три читателя · три разные проверки</title><desc id="d">У покупателя, продавца и сотрудника на подмене разные вопросы и уровни доступа.</desc>
+<rect width="1080" height="446" rx="14" fill="#F0F5F8"/>
+<path d="M0 66V14Q0 0 14 0H1066Q1080 0 1080 14V66Z" fill="#132B55"/>
+<text x="30" y="43" fill="#FFFFFF" font-size="26" font-weight="700">Три читателя · три разные проверки</text>
+<rect x="25" y="95" width="1030" height="72" rx="6" fill="white"/>
+<rect x="25" y="95" width="8" height="72" rx="4" fill="#096B61"/>
+<text x="52" y="126" font-size="21" font-weight="700" fill="#193E76" text-anchor="start">Покупатель</text>
+<text x="52" y="150" font-size="17" font-weight="500" fill="#17334A" text-anchor="start">Как подключиться?</text>
+<text x="387" y="139" font-size="20" font-weight="650" fill="#096B61" text-anchor="start">Публичная инструкция</text>
+<text x="693" y="139" font-size="22" font-weight="700" fill="#193E76" text-anchor="start">→</text>
+<text x="742" y="139" font-size="19" font-weight="500" fill="#17334A" text-anchor="start">Проверить без входа</text>
+<rect x="25" y="180" width="1030" height="72" rx="6" fill="white"/>
+<rect x="25" y="180" width="8" height="72" rx="4" fill="#193E76"/>
+<text x="52" y="211" font-size="21" font-weight="700" fill="#193E76" text-anchor="start">Менеджер</text>
+<text x="52" y="235" font-size="17" font-weight="500" fill="#17334A" text-anchor="start">Что входит в услугу?</text>
+<text x="387" y="224" font-size="20" font-weight="650" fill="#096B61" text-anchor="start">Условия обслуживания</text>
+<text x="693" y="224" font-size="22" font-weight="700" fill="#193E76" text-anchor="start">→</text>
+<text x="742" y="224" font-size="19" font-weight="500" fill="#17334A" text-anchor="start">Сверить версию</text>
+<rect x="25" y="265" width="1030" height="72" rx="6" fill="white"/>
+<rect x="25" y="265" width="8" height="72" rx="4" fill="#9D4417"/>
+<text x="52" y="296" font-size="21" font-weight="700" fill="#193E76" text-anchor="start">Сотрудник на подмене</text>
+<text x="52" y="320" font-size="17" font-weight="500" fill="#17334A" text-anchor="start">Кому придёт вопрос?</text>
+<text x="387" y="309" font-size="20" font-weight="650" fill="#096B61" text-anchor="start">Внутренняя памятка</text>
+<text x="693" y="309" font-size="22" font-weight="700" fill="#193E76" text-anchor="start">→</text>
+<text x="742" y="309" font-size="19" font-weight="500" fill="#17334A" text-anchor="start">Пройти тестовый диалог</text>
+<text x="30" y="408" font-size="20" font-weight="600" fill="#9D4417" text-anchor="start">Для подмены показан проект проверки. Публикация самой памятки не подтверждена.</text>
+
+</svg>

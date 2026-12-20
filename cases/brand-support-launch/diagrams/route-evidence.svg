@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="406" viewBox="0 0 1080 406" role="img" aria-labelledby="n d" font-family="Arial, sans-serif">
+<title id="n">Кому пришёл вопрос · от ноября 2022 до марта 2023</title><desc id="d">Первоначальный специалист и наблюдаемый получатель различаются. Правило смены неизвестно.</desc>
+<rect width="1080" height="406" rx="14" fill="#F0F5F8"/>
+<path d="M0 66V14Q0 0 14 0H1066Q1080 0 1080 14V66Z" fill="#132B55"/>
+<text x="30" y="43" fill="#FFFFFF" font-size="26" font-weight="700">Кому пришёл вопрос · от ноября 2022 до марта 2023</text>
+<rect x="26" y="95" width="326" height="186" rx="6" fill="#FFFFFF"/>
+<text x="44" y="143" font-size="31" font-weight="700" fill="#193E76" text-anchor="start">Ноябрь</text>
+<text x="44" y="180" font-size="20" font-weight="700" fill="#193E76" text-anchor="start">Специалист подключён</text>
+<text x="44" y="212" font-size="18" font-weight="500" fill="#17334A" text-anchor="start">В декабре подтвердил</text>
+<text x="44" y="250" font-size="19" font-weight="700" fill="#096B61" text-anchor="start">Факт настройки</text>
+<rect x="376" y="95" width="326" height="186" rx="6" fill="#FFFFFF"/>
+<text x="394" y="143" font-size="31" font-weight="700" fill="#096B61" text-anchor="start">Февраль</text>
+<text x="394" y="180" font-size="20" font-weight="700" fill="#193E76" text-anchor="start">Я написал в бот</text>
+<text x="394" y="212" font-size="18" font-weight="500" fill="#17334A" text-anchor="start">Диалог у другого коллеги</text>
+<text x="394" y="250" font-size="19" font-weight="700" fill="#096B61" text-anchor="start">Факт доставки</text>
+<rect x="726" y="95" width="326" height="186" rx="6" fill="#FFFFFF"/>
+<text x="744" y="143" font-size="31" font-weight="700" fill="#193E76" text-anchor="start">Март</text>
+<text x="744" y="180" font-size="20" font-weight="700" fill="#193E76" text-anchor="start">ИТ изменил настройку</text>
+<text x="744" y="212" font-size="18" font-weight="500" fill="#17334A" text-anchor="start">Нужен повторный тест</text>
+<text x="744" y="250" font-size="19" font-weight="700" fill="#9D4417" text-anchor="start">Приёмка открыта</text>
+<rect x="47" y="308" width="973" height="3" rx="6" fill="#9EB4C8"/>
+<circle cx="49" cy="309" r="8" fill="#193E76"/><circle cx="400" cy="309" r="8" fill="#193E76"/><circle cx="748" cy="309" r="8" fill="#9D4417"/><circle cx="1020" cy="309" r="8" fill="#193E76"/><text x="28" y="364" font-size="21" font-weight="700" fill="#193E76" text-anchor="start">Чтобы оценить назначение, нужно знать, кто дежурил по правилу в момент проверки.</text>
+
+</svg>

@@ -1,0 +1,50 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+skinparam ActivityBackgroundColor #EAF6FB
+skinparam ActivityBorderColor #2A6B90
+skinparam ActivityDiamondBackgroundColor #FFF1CF
+skinparam ActivityDiamondBorderColor #A76815
+title Приёмочный сценарий для двух входов
+actor "Покупатель" as C
+participant "Сайт или бот" as W
+participant "Линия бренда" as Q
+actor "Дежурный" as A
+database "Материалы" as K
+C -> W : Выбрать бренд, задать вопрос
+W -> Q : Текст и контекст входа
+Q --> W : Регистрация диалога
+W --> C : Подтверждение приёма
+alt Есть сотрудник по графику
+ Q -> A : Передать диалог
+ A -> K : Найти применимую инструкцию
+ K --> A : Публичный материал
+ A -> Q : Ответ и ссылка
+ Q --> W : Вернуть ответ
+ W --> C : Показать сообщение
+else Никто не доступен
+ Q --> W : Предложить оставить запрос
+ C -> W : Согласиться
+ W -> Q : Сохранить для обработки
+ Q -> Q : Назначить ответственного за возврат
+ Q --> W : Результат регистрации
+ W --> C : Объяснить следующий шаг
+end
+@enduml

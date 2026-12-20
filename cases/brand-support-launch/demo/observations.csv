@@ -1,0 +1,5 @@
+step,version,channel,delivery,line_name,recipient,reply
+1,v1,bot,yes,N,A,yes
+1,v1,site,yes,N,B,yes
+2,v2,bot,yes,N,B,yes
+3,v2,site,yes,N,B,yes
