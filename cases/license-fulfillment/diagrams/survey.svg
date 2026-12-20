@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="370" viewBox="0 0 1080 370" role="img" aria-labelledby="n d" font-family="Arial, sans-serif">
+<title id="n">Опрос продавцов · май 2024 года</title><desc id="d">Опрос касался опыта продавца. У десяти из тринадцати такой опыт был.</desc>
+<rect width="1080" height="370" rx="14" fill="#F6F5EE"/>
+<path d="M0 66V14Q0 0 14 0H1066Q1080 0 1080 14V66Z" fill="#123E3C"/>
+<text x="30" y="43" fill="#FFFFFF" font-size="26" font-weight="700">Опрос продавцов · май 2024 года</text>
+<text x="30" y="114" font-size="23" font-weight="700" fill="#163C47" text-anchor="start">Продавали ли вы программу без оборудования хотя бы один раз за полгода?</text>
+<rect x="30" y="151" width="68" height="72" rx="6" fill="#096B61"/>
+<text x="64" y="195" font-size="21" font-weight="600" fill="white" text-anchor="middle">Да</text>
+<rect x="109" y="151" width="68" height="72" rx="6" fill="#096B61"/>
+<text x="143" y="195" font-size="21" font-weight="600" fill="white" text-anchor="middle">Да</text>
+<rect x="188" y="151" width="68" height="72" rx="6" fill="#096B61"/>
+<text x="222" y="195" font-size="21" font-weight="600" fill="white" text-anchor="middle">Да</text>
+<rect x="267" y="151" width="68" height="72" rx="6" fill="#096B61"/>
+<text x="301" y="195" font-size="21" font-weight="600" fill="white" text-anchor="middle">Да</text>
+<rect x="346" y="151" width="68" height="72" rx="6" fill="#096B61"/>
+<text x="380" y="195" font-size="21" font-weight="600" fill="white" text-anchor="middle">Да</text>
+<rect x="425" y="151" width="68" height="72" rx="6" fill="#096B61"/>
+<text x="459" y="195" font-size="21" font-weight="600" fill="white" text-anchor="middle">Да</text>
+<rect x="504" y="151" width="68" height="72" rx="6" fill="#096B61"/>
+<text x="538" y="195" font-size="21" font-weight="600" fill="white" text-anchor="middle">Да</text>
+<rect x="583" y="151" width="68" height="72" rx="6" fill="#096B61"/>
+<text x="617" y="195" font-size="21" font-weight="600" fill="white" text-anchor="middle">Да</text>
+<rect x="662" y="151" width="68" height="72" rx="6" fill="#096B61"/>
+<text x="696" y="195" font-size="21" font-weight="600" fill="white" text-anchor="middle">Да</text>
+<rect x="741" y="151" width="68" height="72" rx="6" fill="#096B61"/>
+<text x="775" y="195" font-size="21" font-weight="600" fill="white" text-anchor="middle">Да</text>
+<rect x="820" y="151" width="68" height="72" rx="6" fill="#E3E4DC"/>
+<text x="854" y="195" font-size="21" font-weight="600" fill="#163C47" text-anchor="middle">—</text>
+<rect x="899" y="151" width="68" height="72" rx="6" fill="#E3E4DC"/>
+<text x="933" y="195" font-size="21" font-weight="600" fill="#163C47" text-anchor="middle">—</text>
+<rect x="978" y="151" width="68" height="72" rx="6" fill="#E3E4DC"/>
+<text x="1012" y="195" font-size="21" font-weight="600" fill="#163C47" text-anchor="middle">—</text>
+<text x="29" y="280" font-size="37" font-weight="700" fill="#096B61" text-anchor="start">10 из 13</text>
+<text x="231" y="280" font-size="22" font-weight="700" fill="#163C47" text-anchor="start">менеджеров подтвердили такой опыт</text>
+<text x="30" y="330" font-size="19" font-weight="500" fill="#163C47" text-anchor="start">Условные отметки без привязки к людям. По ответам нельзя оценить долю сделок.</text>
+
+</svg>

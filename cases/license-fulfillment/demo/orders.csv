@@ -1,0 +1,8 @@
+sale,target,edition,units
+mixed,E01,A,1
+mixed,direct,A,1
+dual,E01,A,1
+dual,E02,A,1
+standalone,direct,A,2
+device,direct,A,1
+box,kit,A,1

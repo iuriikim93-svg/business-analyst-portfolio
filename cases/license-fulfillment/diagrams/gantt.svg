@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="600" viewBox="0 0 1080 600" role="img" aria-labelledby="n d" font-family="Arial, sans-serif">
+<title id="n">От неполного письма до правила для комплекта</title><desc id="d">Вехи от февраля до сентября 2024 года.</desc>
+<rect width="1080" height="600" rx="14" fill="#F6F5EE"/>
+<path d="M0 66V14Q0 0 14 0H1066Q1080 0 1080 14V66Z" fill="#123E3C"/>
+<text x="30" y="43" fill="#FFFFFF" font-size="26" font-weight="700">От неполного письма до правила для комплекта</text>
+<text x="300" y="106" font-size="18" font-weight="700" fill="#096B61" text-anchor="start">2024 год</text>
+<text x="1050" y="105" font-size="17" font-weight="500" fill="#163C47" text-anchor="end">Постановка  →  тест  →  уточнение правил</text>
+<rect x="290" y="123" width="88.19" height="404" rx="1" fill="#E3ECE9"/>
+<text x="335.095" y="150" font-size="17" font-weight="700" fill="#163C47" text-anchor="middle">Фев</text>
+<rect x="380.19" y="123" width="94.41000000000003" height="404" rx="1" fill="#EBEAE3"/>
+<text x="428.395" y="150" font-size="17" font-weight="700" fill="#163C47" text-anchor="middle">Мар</text>
+<rect x="476.6" y="123" width="91.29999999999995" height="404" rx="1" fill="#E3ECE9"/>
+<text x="523.25" y="150" font-size="17" font-weight="700" fill="#163C47" text-anchor="middle">Апр</text>
+<rect x="569.9" y="123" width="94.40999999999997" height="404" rx="1" fill="#EBEAE3"/>
+<text x="618.105" y="150" font-size="17" font-weight="700" fill="#163C47" text-anchor="middle">Май</text>
+<rect x="666.31" y="123" width="91.29999999999995" height="404" rx="1" fill="#E3ECE9"/>
+<text x="712.9599999999999" y="150" font-size="17" font-weight="700" fill="#163C47" text-anchor="middle">Июн</text>
+<rect x="759.6099999999999" y="123" width="94.41000000000008" height="404" rx="1" fill="#EBEAE3"/>
+<text x="807.8149999999999" y="150" font-size="17" font-weight="700" fill="#163C47" text-anchor="middle">Июл</text>
+<rect x="856.02" y="123" width="94.40999999999997" height="404" rx="1" fill="#E3ECE9"/>
+<text x="904.2249999999999" y="150" font-size="17" font-weight="700" fill="#163C47" text-anchor="middle">Авг</text>
+<rect x="952.43" y="123" width="91.30000000000007" height="404" rx="1" fill="#EBEAE3"/>
+<text x="999.0799999999999" y="150" font-size="17" font-weight="700" fill="#163C47" text-anchor="middle">Сен</text>
+<text x="22" y="188" font-size="18" font-weight="500" fill="#17334A" text-anchor="start">Обязательный порядок</text>
+<rect x="304.66" y="171" width="11" height="20" rx="5" fill="#163C47"/>
+<text x="325.66" y="187" font-size="17" font-weight="650" fill="#163C47" text-anchor="start">7 фев</text>
+<text x="22" y="233" font-size="18" font-weight="500" fill="#17334A" text-anchor="start">Инцидент и требования</text>
+<rect x="348.2" y="216" width="32.879999999999995" height="20" rx="5" fill="#163C47"/>
+<text x="394.08" y="232" font-size="17" font-weight="650" fill="#163C47" text-anchor="start">21–29 фев</text>
+<text x="22" y="278" font-size="18" font-weight="500" fill="#17334A" text-anchor="start">Тест и сверка</text>
+<rect x="376.19" y="261" width="39.099999999999966" height="20" rx="5" fill="#163C47"/>
+<text x="428.28999999999996" y="277" font-size="17" font-weight="650" fill="#163C47" text-anchor="start">1–11 мар</text>
+<text x="22" y="323" font-size="18" font-weight="500" fill="#17334A" text-anchor="start">Опрос продаж</text>
+<rect x="637.4300000000001" y="306" width="17.329999999999927" height="20" rx="5" fill="#096B61"/>
+<text x="667.76" y="322" font-size="17" font-weight="650" fill="#096B61" text-anchor="start">24–27 мая</text>
+<text x="22" y="368" font-size="18" font-weight="500" fill="#17334A" text-anchor="start">Только ПО</text>
+<rect x="702.74" y="351" width="11" height="20" rx="5" fill="#096B61"/>
+<text x="723.74" y="367" font-size="17" font-weight="650" fill="#096B61" text-anchor="start">14 июн</text>
+<text x="22" y="413" font-size="18" font-weight="500" fill="#17334A" text-anchor="start">Дополнительная лицензия</text>
+<rect x="743.17" y="396" width="11" height="20" rx="5" fill="#096B61"/>
+<text x="764.17" y="412" font-size="17" font-weight="650" fill="#096B61" text-anchor="start">27 июн</text>
+<text x="22" y="458" font-size="18" font-weight="500" fill="#17334A" text-anchor="start">Комплект</text>
+<rect x="917.3299999999999" y="441" width="20.440000000000055" height="20" rx="5" fill="#9D4417"/>
+<text x="907.3299999999999" y="457" font-size="17" font-weight="650" fill="#9D4417" text-anchor="end">22–26 авг</text>
+<text x="22" y="503" font-size="18" font-weight="500" fill="#17334A" text-anchor="start">Решение о запуске</text>
+<rect x="1004.41" y="486" width="11" height="20" rx="5" fill="#9D4417"/>
+<text x="994.41" y="502" font-size="17" font-weight="650" fill="#9D4417" text-anchor="end">19 сен</text>
+<text x="29" y="565" font-size="18" font-weight="500" fill="#17334A" text-anchor="start">Даты обозначают события в переписке. Между ними могла идти работа над другими задачами.</text>
+
+</svg>

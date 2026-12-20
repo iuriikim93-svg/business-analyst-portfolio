@@ -1,0 +1,49 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334C
+skinparam ArrowColor #365D79
+skinparam ArrowFontColor #224B6B
+skinparam ArrowFontSize 14
+skinparam ParticipantBorderColor #24516E
+skinparam ParticipantBackgroundColor #E1F1FA
+skinparam ActorBorderColor #24516E
+skinparam ActorBackgroundColor #DFF6F1
+skinparam SequenceGroupHeaderFontColor #0B425D
+skinparam SequenceGroupBorderColor #7EA2B6
+skinparam SequenceGroupBackgroundColor #E4F3F4
+skinparam NoteBackgroundColor #FFF5DB
+skinparam NoteBorderColor #B77D2E
+skinparam TitleFontColor #0D3852
+skinparam TitleFontSize 18
+skinparam ActivityBackgroundColor #EAF6FB
+skinparam ActivityBorderColor #2A6B90
+skinparam ActivityDiamondBackgroundColor #FFF1CF
+skinparam ActivityDiamondBorderColor #A76815
+title Два запуска · гипотеза и изменение мая 2025
+actor "Сотрудник А" as A
+participant "Процесс" as P
+database "Учёт" as D
+actor "Сотрудник Б" as B
+group Возможная причина повторной выдачи
+ A -> P : Первая сделка
+ P -> D : Найти свободную запись
+ D --> P : Запись доступна
+ B -> P : Вторая сделка
+ P -> D : Проверить доступность до фиксации
+ D --> P : Та же запись пока доступна
+ note over P,D : Две проверки могли увидеть\nодно и то же состояние
+end
+group После изменения
+ A -> P : Начать первый запуск
+ P -> D : Проверить доступность
+ B -> P : Запустить второй процесс
+ P --> B : Отказ и сообщение о повторе позже
+ P -> D : Завершить первую обработку
+ P --> A : Результат
+ B -> P : Повторная команда
+ P -> D : Новая проверка состояния
+end
+@enduml

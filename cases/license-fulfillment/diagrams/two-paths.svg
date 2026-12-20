@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="397" viewBox="0 0 1080 397" role="img" aria-labelledby="n d" font-family="Arial, sans-serif">
+<title id="n">Почему в письме оказалась одна лицензия</title><desc id="d">Устройство дало одну позицию. Вторую нужно было получить по прямой связи со сделкой.</desc>
+<rect width="1080" height="397" rx="14" fill="#F6F5EE"/>
+<path d="M0 66V14Q0 0 14 0H1066Q1080 0 1080 14V66Z" fill="#123E3C"/>
+<text x="30" y="43" fill="#FFFFFF" font-size="26" font-weight="700">Почему в письме оказалась одна лицензия</text>
+<rect x="26" y="95" width="320" height="212" rx="6" fill="#FFFFFF"/>
+<text x="44" y="138" font-size="24" font-weight="700" fill="#163C47" text-anchor="start">В заказе</text>
+<rect x="41" y="158" width="290" height="38" rx="6" fill="#D9EFE8"/>
+<text x="54" y="184" font-size="19" font-weight="600" fill="#096B61" text-anchor="start">Контроллер с ПО</text>
+<rect x="41" y="207" width="290" height="38" rx="6" fill="#F9EFDA"/>
+<text x="54" y="233" font-size="19" font-weight="600" fill="#9D4417" text-anchor="start">Дополнительное ПО</text>
+<text x="45" y="282" font-size="18" font-weight="700" fill="#163C47" text-anchor="start">Две позиции</text>
+<rect x="376" y="95" width="320" height="212" rx="6" fill="#FFFFFF"/>
+<text x="394" y="138" font-size="24" font-weight="700" fill="#163C47" text-anchor="start">Где искать</text>
+<rect x="391" y="158" width="290" height="38" rx="6" fill="#D9EFE8"/>
+<text x="404" y="184" font-size="19" font-weight="600" fill="#096B61" text-anchor="start">У контроллера</text>
+<rect x="391" y="207" width="290" height="38" rx="6" fill="#F9EFDA"/>
+<text x="404" y="233" font-size="19" font-weight="600" fill="#9D4417" text-anchor="start">В самой сделке</text>
+<text x="395" y="282" font-size="18" font-weight="700" fill="#163C47" text-anchor="start">Две разные связи</text>
+<rect x="726" y="95" width="320" height="212" rx="6" fill="#FFFFFF"/>
+<text x="744" y="138" font-size="24" font-weight="700" fill="#163C47" text-anchor="start">В первом письме</text>
+<rect x="741" y="158" width="290" height="38" rx="6" fill="#D9EFE8"/>
+<text x="754" y="184" font-size="19" font-weight="600" fill="#096B61" text-anchor="start">Есть в письме</text>
+<rect x="741" y="207" width="290" height="38" rx="6" fill="#FBE5D4"/>
+<text x="754" y="233" font-size="19" font-weight="600" fill="#9D4417" text-anchor="start">Отсутствует</text>
+<text x="745" y="282" font-size="18" font-weight="700" fill="#9D4417" text-anchor="start">Одна из двух</text>
+<path d="M348 177h20m-7 -7l7 7 -7 7" fill="none" stroke="#096B61" stroke-width="2.5"/>
+<path d="M348 226h20m-7 -7l7 7 -7 7" fill="none" stroke="#9D4417" stroke-width="2.5"/>
+<path d="M698 177h20m-7 -7l7 7 -7 7" fill="none" stroke="#096B61" stroke-width="2.5"/>
+<path d="M698 226h20m-7 -7l7 7 -7 7" fill="none" stroke="#9D4417" stroke-width="2.5"/>
+<text x="30" y="357" font-size="21" font-weight="700" fill="#163C47" text-anchor="start">Проверка начинается с проданных позиций. У каждой должен быть свой путь в письмо.</text>
+
+</svg>

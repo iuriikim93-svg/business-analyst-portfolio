@@ -1,0 +1,13 @@
+scenario,sale,product_ok,code_ok,known,warn
+missing,mixed,1,1,1,1
+linked,mixed,1,1,1,1
+duplicate,mixed,1,1,1,1
+pair,dual,1,1,1,0
+same,dual,1,1,1,0
+wrong_type,dual,1,1,1,0
+wrong_item,dual,0,1,1,0
+software,standalone,1,1,1,0
+receiver,device,1,1,1,0
+no_code,device,1,0,1,0
+kit,box,1,1,1,0
+unknown,box,1,1,0,0
