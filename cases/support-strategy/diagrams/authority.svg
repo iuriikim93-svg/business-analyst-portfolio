@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="868" viewBox="0 0 1000 868" role="img" aria-labelledby="n m" font-family="Arial, sans-serif">
+<title id="n">За что я отвечал лично и как привлекал коллег</title>
+<desc id="m">В 2022–2024 годах я руководил технической поддержкой и контролем оборудования. С мая 2023 года мне подчинялся руководитель сервисного центра. Со специалистами других служб я договаривался о помощи по конкретным вопросам. Временная передача координации не означала изменения должности.</desc>
+<rect width="1000" height="868" rx="14" fill="#F0F5F7"/>
+<path d="M14 0H986Q1000 0 1000 14V77H0V14Q0 0 14 0" fill="#142E4B"/>
+<text x="30" y="49" font-size="29" fill="white" font-weight="700">Как я распределял ответственность</text>
+<text x="968" y="47" font-size="21" fill="#96E6D5" font-weight="700" text-anchor="end">2022–2024</text>
+<g fill="#17344C">
+<rect x="30" y="101" width="940" height="105" rx="11" fill="#FFFFFF" stroke="#BACFD9"/>
+<text x="55" y="140" font-weight="700" font-size="24">Мои решения</text>
+<text x="55" y="176" font-size="21">График смен, подготовка людей, приоритеты и закупки в рамках бюджета ТП</text>
+<path d="M500 206V235H180V270M500 235V270M500 235H820V270" fill="none" stroke="#17675F" stroke-width="4" stroke-linejoin="round"/>
+<g fill="#17675F"><path d="M172 261H188L180 274Z"/><path d="M492 261H508L500 274Z"/><path d="M812 261H828L820 274Z"/></g>
+<g stroke="#BED5D6" fill="white">
+<rect x="30" y="275" width="300" height="204" rx="11"/>
+<rect x="350" y="275" width="300" height="204" rx="11"/>
+<rect x="670" y="275" width="300" height="204" rx="11"/>
+</g>
+<g fill="#06675C" font-weight="700" font-size="17">
+<text x="50" y="310">РУКОВОДИЛ ЛИЧНО</text>
+<text x="370" y="310">РУКОВОДИЛ ЛИЧНО</text>
+<text x="690" y="310">ЧЕРЕЗ РУКОВОДИТЕЛЯ</text>
+</g>
+<g font-size="23" font-weight="700">
+<text x="50" y="351">Техподдержка</text>
+<text x="370" y="351">Контроль техники</text>
+<text x="690" y="351">Сервисный центр</text>
+</g>
+<g font-size="20">
+<text x="50" y="394">Дежурства, обучение,</text><text x="50" y="423">качество ответов</text><text x="50" y="452">и работа с подрядчиками</text>
+<text x="370" y="394">Допуск к проверке</text><text x="370" y="423">перед отгрузкой,</text><text x="370" y="452">подмена и усиление</text>
+<text x="690" y="394">С мая 2023 года</text><text x="690" y="423">руководитель центра</text><text x="690" y="452">подчинялся мне</text>
+</g>
+<rect x="30" y="505" width="940" height="131" rx="11" fill="#E0ECF4" stroke="#4E748D" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="54" y="543" font-size="23" font-weight="700">Матричная работа с другими отделами</text>
+<text x="54" y="577" font-size="20">ИТ настраивает маршруты. Продажи принимают коммерческие решения.</text>
+<text x="54" y="606" font-size="20">Эксперты консультируют по продукту и подчиняются своим руководителям.</text>
+<rect x="30" y="658" width="940" height="126" rx="11" fill="#FFF6E5"/>
+<rect x="30" y="658" width="6" height="126" rx="3" fill="#AE691D"/>
+<text x="54" y="696" font-size="23" font-weight="700" fill="#754514">Временное замещение</text>
+<text x="54" y="731" font-size="20">На время отъезда я поручил инженеру координировать поддержку.</text>
+<text x="54" y="759" font-size="20">Доступ для настройки системы остался у другого специалиста.</text>
+<text x="32" y="823" font-size="18" fill="#3A5A6D">Стрелки показывают, как я руководил тремя направлениями с мая 2023 года.</text>
+<text x="32" y="848" font-size="18" fill="#3A5A6D">Роль в конкретной задаче и постоянное подчинение проверяются отдельно.</text>
+</g>
+</svg>

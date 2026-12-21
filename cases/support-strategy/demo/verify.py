@@ -25,6 +25,32 @@ def coverage(leave=(), trained=()):
     return count, SLOTS - slots, count >= 7 and SLOTS <= slots
 
 
+def transfer_decision(agent, *, consent, trial_accepted, handover_complete,
+                      receiving_team_ready, protected_time=False, trained=()):
+    """Учебная модель. Совмещение оставляет прежнюю смену за сотрудником.
+
+    protected_time означает согласованное время вне смены, правило
+    приоритетов и срок пересмотра. Готовность кандидата и подтверждение
+    передачи обязанностей устанавливают участники, а не скрипт.
+    """
+    team = load("skills.csv")
+    active = {r["agent"] for r in team if r["independent"] == "1"}
+    trainees = {r["agent"] for r in team if r["independent"] != "1"}
+    trained = set(trained)
+    if agent not in active or not trained <= trainees:
+        raise ValueError("Проверьте код инженера и допуски сменщиков")
+    if not consent:
+        return "Не начинать переход"
+    if not trial_accepted:
+        return "Обучение"
+    _, _, covered = coverage([agent], trained)
+    if covered and handover_complete and receiving_team_ready:
+        return "Согласовать перевод"
+    if protected_time:
+        return "Совмещение"
+    return "Отложить"
+
+
 def contacts(rows, cutoff=CUTOFF):
     """В выборке уже задан ключ эпизода. Строгий срез без будущих событий."""
     groups = defaultdict(list)
@@ -62,6 +88,38 @@ def rating(rows):
 
 
 class Tests(unittest.TestCase):
+    def decision(self, **changes):
+        options = dict(consent=True, trial_accepted=True, handover_complete=True,
+                       receiving_team_ready=True)
+        return transfer_decision("E1", **{**options, **changes})
+
+    def test_no_consent(self):
+        self.assertEqual(self.decision(consent=False, trained=["N1"]),
+                         "Не начинать переход")
+
+    def test_trial_before_transfer(self):
+        self.assertEqual(self.decision(trial_accepted=False, trained=["N1"]),
+                         "Обучение")
+
+    def test_protected_time_only(self):
+        self.assertEqual(self.decision(trained=["N2"], handover_complete=False,
+                                       protected_time=True), "Совмещение")
+        self.assertEqual(self.decision(trained=["N2"], handover_complete=False),
+                         "Отложить")
+
+    def test_coverage_is_not_handover(self):
+        self.assertEqual(self.decision(trained=["N1"], handover_complete=False),
+                         "Отложить")
+        self.assertEqual(self.decision(trained=["N1"], receiving_team_ready=False),
+                         "Отложить")
+
+    def test_ready_for_transfer(self):
+        self.assertEqual(self.decision(trained=["N1"]), "Согласовать перевод")
+
+    def test_unknown_trainee(self):
+        with self.assertRaises(ValueError):
+            self.decision(trained=["N9"])
+
     def test_staff_count_does_not_cover_skill(self):
         self.assertEqual(coverage(["E1"]), (7, {("early", "optics")}, False))
 
@@ -100,6 +158,11 @@ class Tests(unittest.TestCase):
 if __name__ == "__main__":
     for leave, trained in [(["E1"], []), (["E5"], []), (["E1", "E5"], ["N1"])]:
         print("Перевод", leave, "допуск", trained, "результат", coverage(leave, trained))
+    for trained, handover, protected in [(["N2"], False, True), (["N1"], True, False)]:
+        decision = transfer_decision(
+            "E1", consent=True, trial_accepted=True, trained=trained,
+            handover_complete=handover, receiving_team_ready=True, protected_time=protected)
+        print("E1, сменщик", trained[0], "решение:", decision)
     print("Контакт:", contacts(load("calls.csv")))
     print("Доля отличных оценок:", f"{rating(load('ratings.csv')):.1%}")
     unittest.main(verbosity=2)

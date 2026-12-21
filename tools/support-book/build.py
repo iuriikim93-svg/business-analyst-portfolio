@@ -207,7 +207,7 @@ def build():
             require(unquote(link[1:]) in ids, link)
     for el in tree.xpath("//*[@data-asset]"):
         require(el.get("data-asset") in assets, el.get("data-asset"))
-    require(len(assets) == 15, "Проверьте комплектность приложений")
+    require(len(assets) == 16, "Проверьте комплектность приложений")
     return book
 
 
