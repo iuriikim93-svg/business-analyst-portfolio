@@ -166,6 +166,14 @@ def render(page, assets):
         image.set("title", "Увеличить схему")
     for table in article.xpath(".//table"):
         div = html.Element("div", {"class": "table-scroll"})
+        if key == "demo-coverage":
+            # Stack the decision tables on narrow screens. Keep real column headers for assistive technology.
+            labels = [th.text_content().strip() for th in table.xpath("./thead/tr/th")]
+            if 2 <= len(labels) <= 4:
+                table.set("class", "mobile-records")
+                for row in table.xpath("./tbody/tr"):
+                    for cell, label in zip(row.xpath("./td"), labels):
+                        cell.set("data-field", label)
         table.addprevious(div)
         div.append(table)
     if key == "demo-coverage":

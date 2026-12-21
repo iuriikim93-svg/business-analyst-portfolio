@@ -49,3 +49,23 @@
   #readme td:first-child {color:var(--navy)}
   #readme td strong {color:#065349}
 }
+
+@media screen and (max-width:600px) {
+  #demo-coverage .table-scroll {overflow:visible}
+  #demo-coverage table.mobile-records,
+  #demo-coverage .mobile-records :is(tbody,tr,td) {
+    display:block; min-width:0; width:100%; box-sizing:border-box;
+  }
+  #demo-coverage .mobile-records thead {
+    position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
+  }
+  #demo-coverage .mobile-records tr {border-bottom:1px solid var(--rule); padding:12px 0}
+  #demo-coverage .mobile-records td {
+    padding:3px 6px; border:0; background:transparent; text-align:left; overflow-wrap:anywhere;
+  }
+  #demo-coverage .mobile-records td:first-child {font-weight:700; color:var(--navy)}
+  #demo-coverage .mobile-records td:not(:first-child)::before {
+    content:attr(data-field); display:block; margin:4px 0 2px; color:#065349;
+    font:600 13px/1.35 system-ui,sans-serif;
+  }
+}
