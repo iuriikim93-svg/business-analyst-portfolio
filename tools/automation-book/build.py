@@ -93,6 +93,7 @@ def render(p, assets):
     group = PAGES[k][0]
     source = p.read_text("utf-8")
     if k == "readme":
+        source = source.replace("**[Читать интерактивную книгу](https://kimyu.ru/books/support-automation/)** · ", "")
         source = re.sub(r"## Связанные кейсы[\s\S]*?(?=## Об источниках)", "", source)
     body = markdown.markdown(source, extensions=["tables", "fenced_code"])
     if k == "demo-answer-review":

@@ -121,7 +121,7 @@ def render(page, assets):
     source = page.read_text(encoding="utf-8")
     if key == "readme":
         source = source.replace("[Все кейсы](../../README.md) · ", "")
-        source = source.replace("**[Читать интерактивную книгу](https://iuriikim93-svg.github.io/business-analyst-portfolio/service-metrics/)** · ", "")
+        source = source.replace("**[Читать интерактивную книгу](https://kimyu.ru/books/service-metrics/)** · ", "")
         source = source.replace("**SLA и CSAT · Автоматизация отчётности поддержки · 2026**", "")
         source = source.replace("[общей истории развития поддержки](../support-strategy/README.md)",
                                 "общей истории развития поддержки")

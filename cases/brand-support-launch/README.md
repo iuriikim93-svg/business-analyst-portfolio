@@ -2,7 +2,7 @@
 
 **Запуск поддержки нового бренда · пилот 2022 года**
 
-[Все кейсы](../../README.md) · **[Читать интерактивную книгу](https://iuriikim93-svg.github.io/business-analyst-portfolio/brand-support-launch/)** · [Сразу к результатам](results.md) · [Читать историю](story/01-recipient.md) · [Проверить канал](demo/analysis.md)
+[Все кейсы](../../README.md) · **[Читать интерактивную книгу](https://kimyu.ru/books/brand-support-launch/)** · [Сразу к результатам](results.md) · [Читать историю](story/01-recipient.md) · [Проверить канал](demo/analysis.md)
 
 **7 офисов получили технику для испытаний** · **8 дней до подтверждения настройки** · **2 входа в одну линию**
 

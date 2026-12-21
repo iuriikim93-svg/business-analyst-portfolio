@@ -129,6 +129,7 @@ def render(page, assets):
     key = page_id(page)
     source = page.read_text(encoding="utf-8")
     if key == "readme":
+        source = source.replace("**[Читать интерактивную книгу](https://kimyu.ru/books/support-strategy/)** · ", "")
         source = source.replace("[Все кейсы](../../README.md) · ", "")
         # Не встраиваем другие кейсы в автономную копию.
         source = re.sub(r"## Связанные кейсы[\s\S]*?(?=## Что здесь историческое)", "", source)

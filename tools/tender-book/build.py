@@ -113,7 +113,7 @@ def render(page, assets):
     source = page.read_text(encoding="utf-8")
     if key == "readme":
         source = source.replace("[Все кейсы](../../README.md) · ", "")
-        source = source.replace("**[Читать интерактивную книгу](https://iuriikim93-svg.github.io/business-analyst-portfolio/tender-workflow/)** · ", "")
+        source = source.replace("**[Читать интерактивную книгу](https://kimyu.ru/books/tender-workflow/)** · ", "")
         source = source.replace("**Тендерный отдел и ИИ-агент · 2026**", "")
     body = markdown.markdown(source, extensions=["tables", "fenced_code"])
     article = html.fragment_fromstring(body, create_parent="article")

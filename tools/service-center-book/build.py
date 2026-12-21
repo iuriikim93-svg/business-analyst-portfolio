@@ -22,7 +22,7 @@ REFERENCES = (
     "https://www.iiba.org/",
     "https://scrumguides.org/",
     "https://kanbanguides.org/",
-    "https://iuriikim93-svg.github.io/business-analyst-portfolio/service-center-repairs/",
+    "https://kimyu.ru/books/service-center-repairs/",
 )
 
 

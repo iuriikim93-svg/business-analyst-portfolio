@@ -121,7 +121,7 @@ def render(page, assets):
     source = page.read_text(encoding="utf-8")
     if key == "readme":
         source = source.replace("[Все кейсы](../../README.md) · ", "")
-        source = source.replace("**[Читать интерактивную книгу](https://iuriikim93-svg.github.io/business-analyst-portfolio/quality-review/)** · ", "")
+        source = source.replace("**[Читать интерактивную книгу](https://kimyu.ru/books/quality-review/)** · ", "")
         source = source.replace("**Как я участвовал в создании отдела контроля качества поддержки · 2025–2026**", "")
     if key == "leadership-brief":
         # В автономной книге нет остальных томов портфолио.

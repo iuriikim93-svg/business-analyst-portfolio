@@ -2,7 +2,7 @@
 
 **Как я менял процесс отгрузки кодов и лицензий · 2024**
 
-[Все кейсы](../../README.md) · **[Читать интерактивную книгу](https://iuriikim93-svg.github.io/business-analyst-portfolio/license-fulfillment/)** · [Сразу к результатам](results.md) · [Читать историю](story/01-letter.md) · [Проверить сделку](demo/analysis.md)
+[Все кейсы](../../README.md) · **[Читать интерактивную книгу](https://kimyu.ru/books/license-fulfillment/)** · [Сразу к результатам](results.md) · [Читать историю](story/01-letter.md) · [Проверить сделку](demo/analysis.md)
 
 **10 из 13 менеджеров продавали ПО отдельно** · **7 критичных проверок в прототипе** · **2 доработки в июне**
 

@@ -2,7 +2,7 @@
 
 **Как я проектировал федеральную линию продаж · 2025–2026**
 
-[Все кейсы](../../README.md) · **[Читать интерактивную книгу](https://iuriikim93-svg.github.io/business-analyst-portfolio/inbound-routing/)** · [Сразу к результатам](results.md) · [Читать историю](story/01-minute.md) · [Проверить маршрут](demo/analysis.md)
+[Все кейсы](../../README.md) · **[Читать интерактивную книгу](https://kimyu.ru/books/inbound-routing/)** · [Сразу к результатам](results.md) · [Читать историю](story/01-minute.md) · [Проверить маршрут](demo/analysis.md)
 
 **124 373 строки журнала АТС** · **16 задач руководителям** · **27 проверок перед запуском**
 
