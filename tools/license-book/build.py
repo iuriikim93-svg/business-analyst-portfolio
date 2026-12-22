@@ -110,13 +110,11 @@ def cover(article):
     navigation, summary = article.xpath("./p")[:2]
     article.remove(navigation)
     numbers = html.Element("section", {"class": "numbers"})
-    targets = ("#discovery~опрос-менеджеров", "#results~мартовский-прототип", "#results~две-июньские-доработки")
+    targets = ("#discovery~два-разных-отказа", "#results~две-июньские-доработки", "#results~проверка-комплекта")
     facts = summary.findall("strong")
     require(len(facts) == len(targets), "Проверьте три показателя на обложке")
     for fact, href in zip(facts, targets):
         value, label = fact.text.split(" ", 1)
-        if label.startswith("из 13 "):
-            value, label = value + " из 13", label[6:]
         numbers.append(html.fragment_fromstring(f'<a href="{href}"><b>{value}</b>{label}</a>'))
     article.replace(summary, numbers)
 

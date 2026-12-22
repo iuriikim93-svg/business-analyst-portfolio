@@ -107,7 +107,7 @@ def cover(article):
     navigation, summary = article.xpath("./p")[:2]
     article.remove(navigation)
     numbers = html.Element("section", {"class": "numbers"})
-    targets = ("#results~объём-проверки", "#results~проверка-итога", "#calibration")
+    targets = ("#project-formation~как-мы-связали-обучение-с-проверкой", "#story-01-eighth", "#results~проверка-итога")
     facts = summary.findall("strong")
     require(len(facts) == len(targets), "Проверьте три показателя на обложке")
     for fact, href in zip(facts, targets):

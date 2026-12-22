@@ -1,4 +1,4 @@
-# Сборка книги «Перевожу на оператора»
+# Сборка книги «Чат-бот в поддержке. Кто решил вопрос клиента?»
 
 [Открыть начало кейса](../../cases/support-automation/README.md) · [Проверка передачи](../../cases/support-automation/demo/analysis.md) · [Проверка ответов ИИ](../../cases/support-automation/demo/answer-review.md)
 

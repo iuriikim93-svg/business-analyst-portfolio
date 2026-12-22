@@ -1,4 +1,4 @@
-"""Автономная книга «Перевожу на оператора». Python 3.10+, Markdown и lxml."""
+"""Автономная книга «Чат-бот в поддержке. Кто решил вопрос клиента?». Python 3.10+, Markdown и lxml."""
 import argparse
 import base64
 import json
@@ -17,7 +17,7 @@ CASE = ROOT / "cases" / "support-automation"
 TEMPLATE = HERE.parent / "service-center-book" / "reader.html"
 MIME = {".svg": "image/svg+xml", ".bpmn": "application/xml", ".csv": "text/csv", ".json": "application/json",
         ".py": "text/plain", ".sql": "text/plain", ".puml": "text/plain"}
-TITLE = "Перевожу на оператора"
+TITLE = "Чат-бот в поддержке. Кто решил вопрос клиента?"
 
 
 def require(ok, message):
